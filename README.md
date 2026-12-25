@@ -79,6 +79,16 @@ npm test
 
 [`integrations/chrome-extension`](integrations/chrome-extension) puts the five calculators in the browser toolbar. It works offline and asks for no permissions. Install steps are in its [README](integrations/chrome-extension/README.md).
 
+## Each calculator on its own
+
+The same code is also published as one small repository per calculator:
+
+- [nd-filter-calculator](https://github.com/fpvdroneracing/nd-filter-calculator)
+- [gsd-calculator](https://github.com/fpvdroneracing/gsd-calculator)
+- [fpv-range-calculator](https://github.com/fpvdroneracing/fpv-range-calculator)
+- [drone-flight-time-calculator](https://github.com/fpvdroneracing/drone-flight-time-calculator)
+- [motor-kv-calculator](https://github.com/fpvdroneracing/motor-kv-calculator)
+
 ## What is in the repository
 
 ```
