@@ -1,0 +1,26 @@
+{
+  "name": "fpv-calculators-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for five drone calculators: ND filter, GSD, FPV range, flight time and motor KV. Stdio and Streamable HTTP.",
+  "type": "module",
+  "license": "MIT",
+  "author": "fpvdrone.racing (https://fpvdrone.racing/)",
+  "homepage": "https://fpvdrone.racing/tools",
+  "repository": { "type": "git", "url": "git+https://github.com/fpvdroneracing/fpv-calculators.git", "directory": "packages/mcp" },
+  "bin": { "fpv-calculators-mcp": "./src/stdio.js" },
+  "main": "./src/server.js",
+  "exports": { ".": "./src/server.js", "./http": "./src/http.js" },
+  "files": ["src", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "keywords": ["mcp", "model-context-protocol", "fpv", "drone", "calculator", "nd-filter", "gsd", "flight-time"],
+  "scripts": {
+    "start": "node src/http.js",
+    "start:stdio": "node src/stdio.js",
+    "test": "node --test test/*.test.js",
+    "lint": "node --check src/server.js && node --check src/stdio.js && node --check src/http.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "fpv-calculators": "file:../core"
+  }
+}

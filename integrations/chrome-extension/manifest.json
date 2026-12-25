@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "FPV & Drone Calculators",
+  "short_name": "FPV Calc",
+  "version": "1.0.0",
+  "description": "ND filter, GSD, FPV range, flight time and motor KV calculators for drone pilots. Works offline, no account, no data collected.",
+  "homepage_url": "https://fpvdrone.racing/tools",
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "action": {
+    "default_title": "FPV & Drone Calculators",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png" }
+  }
+}

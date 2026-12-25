@@ -71,17 +71,27 @@ npm test
 - `test/site.test.ts` compares the package with the live calculators. `test/site-fixtures.json` holds the result lines that fpvdrone.racing showed for 14 inputs in each language; the package must return the same lines, character for character.
 - `test/compute.test.ts` covers the input checks.
 
+## MCP server
+
+[`packages/mcp`](packages/mcp) lets an AI assistant (Claude, Cursor and other MCP clients) run the same calculators. Five read-only tools, stdio and Streamable HTTP. Setup is in its [README](packages/mcp/README.md).
+
+## Chrome extension
+
+[`integrations/chrome-extension`](integrations/chrome-extension) puts the five calculators in the browser toolbar. It works offline and asks for no permissions. Install steps are in its [README](integrations/chrome-extension/README.md).
+
 ## What is in the repository
 
 ```
-packages/core/   the calculators (TypeScript, no runtime dependencies)
-examples/        one script that runs all five
-docs/            formulas and sources
+packages/core/                   the calculators (TypeScript, no runtime dependencies)
+packages/mcp/                    MCP server built on the core
+integrations/chrome-extension/   Chrome extension built on the core
+examples/                        one script that runs all five
+docs/                            formulas and sources
 ```
 
 ## Privacy
 
-The code runs where you run it. It makes no network requests, reads no files and stores nothing.
+The code runs where you run it. The core makes no network requests, reads no files and stores nothing. The MCP server logs counters only, never tool arguments. The extension keeps your language and last opened calculator on your computer and sends nothing.
 
 ## Licence
 

@@ -41,3 +41,17 @@ jobs:
         run: npm run build
       - name: Examples
         run: node examples/all.mjs
+      - name: MCP server, clean install from the lock file
+        working-directory: packages/mcp
+        run: npm ci --ignore-scripts
+      - name: MCP server, syntax check
+        working-directory: packages/mcp
+        run: npm run lint
+      - name: MCP server, tests
+        working-directory: packages/mcp
+        run: npm test
+      - name: Chrome extension, build and check
+        run: |
+          node scripts/build-extension.mjs
+          node --check integrations/chrome-extension/popup.js
+          node -e "const m=JSON.parse(require('fs').readFileSync('integrations/chrome-extension/manifest.json','utf8')); if(m.manifest_version!==3||m.permissions||m.host_permissions) process.exit(1)"

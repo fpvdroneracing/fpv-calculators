@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FPV &amp; Drone Calculators</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="icons/icon-48.png" alt="" width="24" height="24"><span>fpvdrone.racing</span></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-locale="en" aria-pressed="true">EN</button>
+      <button type="button" data-locale="ro" aria-pressed="false">RO</button>
+    </div>
+  </header>
+  <nav id="tabs" role="tablist" aria-label="Calculators"></nav>
+  <main id="panel" role="tabpanel" tabindex="-1">
+    <h1 id="title"></h1>
+    <form id="form" novalidate></form>
+    <section id="result" aria-live="polite"></section>
+    <details id="factors"><summary></summary><ul></ul></details>
+    <p id="disclaimer"></p>
+    <p class="more"><a id="open" target="_blank" rel="noopener"></a></p>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

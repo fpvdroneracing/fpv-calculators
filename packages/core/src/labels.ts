@@ -2,6 +2,8 @@
 export const LABELS = {
   "en": {
     "invalid": "Enter valid numbers in all fields to see the result.",
+    "openCalculator": "Open calculator",
+    "guideRead": "Read the guide",
     "nd": {
       "fps": "Frame rate (fps)",
       "angle": "Shutter angle (°)",
@@ -139,6 +141,8 @@ export const LABELS = {
   },
   "ro": {
     "invalid": "Introdu valori valide în toate câmpurile pentru a vedea rezultatul.",
+    "openCalculator": "Deschide calculatorul",
+    "guideRead": "Citește ghidul",
     "nd": {
       "fps": "Cadre pe secundă (fps)",
       "angle": "Unghiul obturatorului (°)",
