@@ -11,7 +11,10 @@
   "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./los": { "types": "./dist/los/index.d.ts", "import": "./dist/los/index.js" }
+  },
   "files": ["dist", "README.md", "LICENSE"],
   "engines": { "node": ">=20" },
   "keywords": ["fpv", "drone", "calculator", "nd-filter", "gsd", "link-budget", "flight-time", "motor-kv"],

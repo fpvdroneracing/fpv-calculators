@@ -73,6 +73,12 @@ npm test
 - `test/site.test.ts` compares the package with the live calculators. `test/site-fixtures.json` holds the result lines that fpvdrone.racing showed for 14 inputs in each language; the package must return the same lines, character for character.
 - `test/compute.test.ts` covers the input checks.
 
+## Line-of-sight maths
+
+The terrain calculation behind the [FPV Line of Sight Map](https://fpvdrone.racing/tools/fpv-line-of-sight-map) is in `packages/core/src/los` and is imported as `fpv-calculators/los`. It decodes Terrarium elevation tiles, builds a grid and marks every cell as clear, marginal (60% of the first Fresnel zone obstructed) or blocked, with Earth curvature at k = 4/3. It contains no map and makes no requests on its own: you pass a function that loads a tile.
+
+It is a terrain-only estimate. Trees, buildings and interference are not included, and radio line of sight is not the legal visual line of sight (VLOS) requirement.
+
 ## MCP server
 
 [`packages/mcp`](packages/mcp) lets an AI assistant (Claude, Cursor and other MCP clients) run the same calculators. Seven read-only tools, stdio and Streamable HTTP. Setup is in its [README](packages/mcp/README.md).
