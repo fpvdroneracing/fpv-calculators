@@ -5,9 +5,9 @@ import { BAND_NOTES } from "./range.js";
 import { LABELS } from "./labels.js";
 import { TOOL_TEXTS, type Locale, type ToolKey } from "./texts.js";
 import {
-  computeFlight, computeGsd, computeKv, computeNd, computeRange,
+  computeFlight, computeGsd, computeKv, computeLipo, computeNd, computeRange, computeThrust,
   type Computed, type FlightInput, type FlightResult, type GsdInput, type GsdResult, type KvInput, type KvResult,
-  type NdInput, type NdResult, type RangeInput, type RangeResult,
+  type LipoInput, type LipoResult, type NdInput, type NdResult, type RangeInput, type RangeResult, type ThrustInput, type ThrustResult,
 } from "./compute.js";
 
 export interface Row { label: string; value: string }
@@ -58,8 +58,16 @@ export function gsdLines(r: GsdResult, l: Locale): Lines {
       { label: t.lineSpacing, value: `${fmt(l, r.plan.lineSpacingM, 1)} m` },
       { label: t.perHectare, value: fmt(l, Math.round(r.plan.photosPerHectare), 0) },
       { label: t.photosTotal, value: fmt(l, r.photosTotal, 0) },
+      ...(r.mission
+        ? [
+            { label: t.photoInterval, value: `${fmt(l, r.mission.photoIntervalS, 1)} s` },
+            { label: t.pathLength, value: `${fmt(l, r.mission.pathKm, 2)} km` },
+            { label: t.missionTime, value: `${fmt(l, r.mission.flightMin, 1)} min` },
+            { label: t.batteries, value: fmt(l, r.mission.batteries, 0) },
+          ]
+        : []),
     ],
-    notes: r.approximatePreset ? [t.approximate] : [],
+    notes: [...(r.approximatePreset ? [t.approximate] : []), ...(r.mission ? [t.missionNote] : [])],
   };
 }
 
@@ -106,8 +114,48 @@ export function kvLines(r: KvResult, l: Locale): Lines {
   };
 }
 
-export interface InputMap { nd: NdInput; gsd: GsdInput; range: RangeInput; flight: FlightInput; kv: KvInput }
-export interface ResultMap { nd: NdResult; gsd: GsdResult; range: RangeResult; flight: FlightResult; kv: KvResult }
+export function lipoLines(r: LipoResult, l: Locale): Lines {
+  const t = LABELS[l].lipo;
+  const many = r.packs > 1;
+  const v = r.voltages;
+  return {
+    rows: [
+      { label: t.chargeCurrent, value: `${fmt(l, r.chargeA, 2)} A` },
+      ...(many ? [{ label: t.chargeCurrentOne, value: `${fmt(l, r.chargePerPackA, 2)} A` }] : []),
+      { label: t.chargerPower, value: `${fmt(l, r.chargerW, 0)} W` },
+      { label: t.maxCurrent, value: `${fmt(l, r.maxContinuousA, 1)} A` },
+      { label: t.fullVoltage, value: `${fmt(l, v.full, 2)} V` },
+      { label: t.nominalVoltage, value: `${fmt(l, v.nominal, 2)} V` },
+      { label: t.storageVoltage, value: `${fmt(l, v.storageLow, 2)}–${fmt(l, v.storageHigh, 2)} V` },
+      { label: t.landVoltage, value: `${fmt(l, v.land, 2)} V` },
+      { label: t.energy, value: `${fmt(l, r.wh, 1)} Wh` },
+      { label: t.air, value: t.airClass[r.air] },
+      ...(many ? [{ label: t.parallelDiff, value: `${fmt(l, v.parallelMaxDiff, 1)} V` }] : []),
+    ],
+    notes: many ? [t.parallelNote] : [],
+  };
+}
+
+export function thrustLines(r: ThrustResult, l: Locale): Lines {
+  const t = LABELS[l].thrust;
+  return {
+    rows: [
+      { label: t.ratio, value: `${fmt(l, r.ratio, 2)} : 1` },
+      { label: t.verdict, value: t.class[r.class] },
+      { label: t.total, value: `${fmt(l, r.totalG, 0)} g` },
+      { label: t.hover, value: `${fmt(l, r.hoverPct, 1)} %` },
+      ...(r.spareG > 0 ? [{ label: t.spare, value: `${fmt(l, r.spareG, 0)} g` }] : []),
+      { label: t.need.minimum, value: `${fmt(l, r.need.minimum, 0)} g` },
+      { label: t.need.cinematic, value: `${fmt(l, r.need.cinematic, 0)} g` },
+      { label: t.need.freestyle, value: `${fmt(l, r.need.freestyle, 0)} g` },
+      { label: t.need.racing, value: `${fmt(l, r.need.racing, 0)} g` },
+    ],
+    notes: [t.advice[r.class]],
+  };
+}
+
+export interface InputMap { nd: NdInput; gsd: GsdInput; range: RangeInput; flight: FlightInput; kv: KvInput; lipo: LipoInput; thrust: ThrustInput }
+export interface ResultMap { nd: NdResult; gsd: GsdResult; range: RangeResult; flight: FlightResult; kv: KvResult; lipo: LipoResult; thrust: ThrustResult }
 
 export interface Report<K extends ToolKey = ToolKey> {
   tool: K;
@@ -125,10 +173,10 @@ export interface Report<K extends ToolKey = ToolKey> {
 }
 
 const RUN: { [K in ToolKey]: (i: InputMap[K]) => Computed<ResultMap[K]> } = {
-  nd: computeNd, gsd: computeGsd, range: computeRange, flight: computeFlight, kv: computeKv,
+  nd: computeNd, gsd: computeGsd, range: computeRange, flight: computeFlight, kv: computeKv, lipo: computeLipo, thrust: computeThrust,
 };
 const LINES: { [K in ToolKey]: (r: ResultMap[K], l: Locale) => Lines } = {
-  nd: ndLines, gsd: gsdLines, range: rangeLines, flight: flightLines, kv: kvLines,
+  nd: ndLines, gsd: gsdLines, range: rangeLines, flight: flightLines, kv: kvLines, lipo: lipoLines, thrust: thrustLines,
 };
 
 /** One call per calculator: values, formatted lines, the factors that change real results and the no-liability note. */
@@ -145,7 +193,12 @@ export function report<K extends ToolKey>(tool: K, input: InputMap[K], locale: L
   const c: Computed<ResultMap[K]> = typeof input === "object" && input !== null ? RUN[tool](input) : { ok: false, error: "invalid" };
   if (!c.ok) {
     const L = LABELS[locale];
-    const message = c.error === "overlapInvalid" ? L.gsd.overlapInvalid : c.error === "usableInvalid" ? L.flight.usableInvalid : L.invalid;
+    const message =
+      c.error === "overlapInvalid" ? L.gsd.overlapInvalid
+      : c.error === "usableInvalid" ? L.flight.usableInvalid
+      : c.error === "rateInvalid" ? L.lipo.rateInvalid
+      : c.error === "packsInvalid" ? L.lipo.packsInvalid
+      : L.invalid;
     return { ...base, ok: false, message, rows: [], notes: [] };
   }
   return { ...base, ok: true, values: c.value, ...LINES[tool](c.value, locale) };

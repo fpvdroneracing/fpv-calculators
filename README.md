@@ -1,14 +1,16 @@
 # FPV and drone calculators
 
-Five calculators for drone pilots, as plain TypeScript functions with tests. This is the maths behind the free calculators at [fpvdrone.racing/tools](https://fpvdrone.racing/tools), published so anyone can read it, check it and reuse it.
+Seven calculators for drone pilots, as plain TypeScript functions with tests. This is the maths behind the free calculators at [fpvdrone.racing/tools](https://fpvdrone.racing/tools), published so anyone can read it, check it and reuse it.
 
 | Calculator | What it answers | Online version |
 |---|---|---|
 | ND filter | Which ND filter gives the shutter speed of the 180° rule at your frame rate | [open](https://fpvdrone.racing/tools/nd-filter-calculator) |
-| GSD | Ground sample distance for a camera and flight height, the height for a target GSD, photo footprint and spacing for your overlap | [open](https://fpvdrone.racing/tools/gsd-calculator) |
+| GSD and mapping mission | Ground sample distance for a camera and flight height, the height for a target GSD, photo footprint and spacing for your overlap; for an area: photo count, time between photos, length of the flight lines, time on the lines and batteries needed | [open](https://fpvdrone.racing/tools/gsd-calculator) |
 | FPV range | Theoretical line-of-sight range from frequency, power, antennas and receiver sensitivity, with Fresnel zone and EIRP | [open](https://fpvdrone.racing/tools/fpv-range-calculator) |
 | Flight time | Minutes in the air from battery capacity and average current, or from weight and hover efficiency | [open](https://fpvdrone.racing/tools/flight-time-calculator) |
 | Motor KV | No-load RPM from KV and voltage, propeller tip speed and its share of the speed of sound | [open](https://fpvdrone.racing/tools/motor-kv-calculator) |
+| LiPo battery | Charge current at a C rate, also for packs in parallel, maximum current by C rating, full, nominal and storage voltage, watt-hours and the air travel class | [open](https://fpvdrone.racing/tools/lipo-battery-calculator) |
+| Thrust to weight | Thrust-to-weight ratio from motor thrust and all-up weight, the share of thrust needed to hover, the flying style it suits and the thrust per motor for other styles | [open](https://fpvdrone.racing/tools/thrust-to-weight-calculator) |
 
 Texts and number formats are available in English and Romanian, the two languages of the site.
 
@@ -73,11 +75,11 @@ npm test
 
 ## MCP server
 
-[`packages/mcp`](packages/mcp) lets an AI assistant (Claude, Cursor and other MCP clients) run the same calculators. Five read-only tools, stdio and Streamable HTTP. Setup is in its [README](packages/mcp/README.md).
+[`packages/mcp`](packages/mcp) lets an AI assistant (Claude, Cursor and other MCP clients) run the same calculators. Seven read-only tools, stdio and Streamable HTTP. Setup is in its [README](packages/mcp/README.md).
 
 ## Chrome extension
 
-[`integrations/chrome-extension`](integrations/chrome-extension) puts the five calculators in the browser toolbar. It works offline and asks for no permissions. Install steps are in its [README](integrations/chrome-extension/README.md).
+[`integrations/chrome-extension`](integrations/chrome-extension) puts the seven calculators in the browser toolbar. It works offline and asks for no permissions. Install steps are in its [README](integrations/chrome-extension/README.md).
 
 ## Each calculator on its own
 
@@ -88,6 +90,8 @@ The same code is also published as one small repository per calculator:
 - [fpv-range-calculator](https://github.com/fpvdroneracing/fpv-range-calculator)
 - [drone-flight-time-calculator](https://github.com/fpvdroneracing/drone-flight-time-calculator)
 - [motor-kv-calculator](https://github.com/fpvdroneracing/motor-kv-calculator)
+- [lipo-battery-calculator](https://github.com/fpvdroneracing/lipo-battery-calculator)
+- [thrust-to-weight-calculator](https://github.com/fpvdroneracing/thrust-to-weight-calculator)
 
 ## What is in the repository
 
@@ -95,7 +99,7 @@ The same code is also published as one small repository per calculator:
 packages/core/                   the calculators (TypeScript, no runtime dependencies)
 packages/mcp/                    MCP server built on the core
 integrations/chrome-extension/   Chrome extension built on the core
-examples/                        one script that runs all five
+examples/                        one script that runs all seven
 docs/                            formulas and sources
 ```
 

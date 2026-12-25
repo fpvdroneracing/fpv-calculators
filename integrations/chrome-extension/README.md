@@ -1,6 +1,6 @@
 # FPV & Drone Calculators, Chrome extension
 
-The five calculators from [fpvdrone.racing/tools](https://fpvdrone.racing/tools) in the browser toolbar: ND filter, GSD, FPV range, flight time and motor KV. English and Romanian.
+The seven calculators from [fpvdrone.racing/tools](https://fpvdrone.racing/tools) in the browser toolbar: ND filter, GSD and mapping mission, FPV range, flight time, motor KV, LiPo battery and thrust-to-weight ratio. English and Romanian.
 
 - Works offline. The maths runs inside the popup.
 - Asks for no permissions and makes no network requests.

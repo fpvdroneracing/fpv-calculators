@@ -1,6 +1,6 @@
 # FPV calculators MCP server
 
-An MCP server that gives an AI assistant five drone calculators: ND filter, GSD, FPV range, flight time and motor KV. The numbers come from the same code as the calculators at [fpvdrone.racing/tools](https://fpvdrone.racing/tools).
+An MCP server that gives an AI assistant seven drone calculators: ND filter, GSD and mapping mission, FPV range, flight time, motor KV, LiPo battery and thrust-to-weight ratio. The numbers come from the same code as the calculators at [fpvdrone.racing/tools](https://fpvdrone.racing/tools).
 
 The tools only calculate. They read no files, call no other service and keep nothing between calls.
 
@@ -9,10 +9,12 @@ The tools only calculate. They read no files, call no other service and keep not
 | Tool | What it returns |
 |---|---|
 | `calculate_nd_filter` | The ND filter for the 180° shutter rule at a frame rate, from the shutter speed without a filter or from the light, aperture and ISO |
-| `calculate_gsd` | Ground sample distance at a flight height, or the height for a target GSD; photo footprint, spacing and photo count |
+| `calculate_gsd` | Ground sample distance at a flight height, or the height for a target GSD; photo footprint, spacing and photo count; with a speed and minutes per battery, the mission time and batteries needed |
 | `calculate_fpv_range` | Theoretical line-of-sight range, Fresnel zone radius and EIRP |
 | `calculate_flight_time` | Flight time from battery and average current, or from weight and hover efficiency |
 | `calculate_motor_kv` | No-load RPM, propeller tip speed and its share of the speed of sound |
+| `calculate_lipo_battery` | Charge current (also for packs in parallel), maximum current by C rating, full, nominal and storage voltage, watt-hours and the air travel class |
+| `calculate_thrust_to_weight` | Thrust-to-weight ratio, share of thrust needed to hover, the flying style it suits and the thrust per motor for other styles |
 
 Every tool takes `locale` (`"en"` or `"ro"`). Every answer carries the result lines, the list of factors that change the real result, a no-liability note and the link to the online calculator. If the input is not valid, the answer is an error with a message and no numbers.
 

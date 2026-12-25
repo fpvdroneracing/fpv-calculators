@@ -91,7 +91,8 @@ export const TOOL_TEXTS = {
       "howItWorks": [
         "GSD = sensor width (mm) × flight height (m) × 100 ÷ (real focal length (mm) × image width (px)). This is the formula published by photogrammetry software makers such as Pix4D.",
         "Use the real focal length of the lens, not the 35 mm equivalent printed in most drone brochures; the equivalent value gives a wrong GSD.",
-        "With front and side overlap, the distance between photos is the photo's ground height × (1 − front overlap), and between flight lines the ground width × (1 − side overlap). The calculator assumes the long side of the image runs across the flight line."
+        "With front and side overlap, the distance between photos is the photo's ground height × (1 − front overlap), and between flight lines the ground width × (1 − side overlap). The calculator assumes the long side of the image runs across the flight line.",
+        "For an area, the length of the flight lines is about the area ÷ the distance between lines. Time on the lines = that length ÷ flight speed, the time between photos = the distance between photos ÷ speed, and the batteries needed = that time ÷ the usable minutes of one battery, rounded up."
       ],
       "factorsTitle": "Real results can differ. They depend on:",
       "factors": [
@@ -102,7 +103,8 @@ export const TOOL_TEXTS = {
         "Motion blur, focus, light, lens distortion and image compression, which lower the detail you can actually use.",
         "Wind, GPS accuracy and how well the drone holds its height and line.",
         "Your mapping app and processing settings. GSD is not positional accuracy: that needs ground control points or RTK and a survey workflow.",
-        "The photo count is a rough minimum; edges, turns and extra lines add more."
+        "The photo count is a rough minimum; edges, turns and extra lines add more.",
+        "The mission time counts the flight lines only: turns, the flight to and from the area, wind and battery swaps add more, and your camera must be able to shoot at the interval shown."
       ],
       "disclaimer": "This calculator gives an estimate for planning only. Check the plan in your flight app and the camera maker's specifications. It is not a survey: cadastral and legal measurements require a licensed surveyor. fpvdrone.racing accepts no liability for decisions or results based on these numbers."
     },
@@ -112,7 +114,8 @@ export const TOOL_TEXTS = {
       "howItWorks": [
         "GSD = lățimea senzorului (mm) × înălțimea de zbor (m) × 100 ÷ (distanța focală reală (mm) × lățimea imaginii (px)). Este formula publicată de producătorii de software de fotogrametrie, precum Pix4D.",
         "Folosește distanța focală reală a obiectivului, nu echivalentul de 35 mm din majoritatea broșurilor de drone; valoarea echivalentă dă un GSD greșit.",
-        "Cu suprapunere frontală și laterală, distanța dintre fotografii este înălțimea fotografiei pe teren × (1 − suprapunerea frontală), iar dintre linii, lățimea pe teren × (1 − suprapunerea laterală). Calculatorul presupune că latura lungă a imaginii este perpendiculară pe linia de zbor."
+        "Cu suprapunere frontală și laterală, distanța dintre fotografii este înălțimea fotografiei pe teren × (1 − suprapunerea frontală), iar dintre linii, lățimea pe teren × (1 − suprapunerea laterală). Calculatorul presupune că latura lungă a imaginii este perpendiculară pe linia de zbor.",
+        "Pentru o suprafață, lungimea liniilor de zbor este aproximativ suprafața ÷ distanța dintre linii. Timpul pe linii = această lungime ÷ viteza de zbor, timpul între fotografii = distanța dintre fotografii ÷ viteză, iar bateriile necesare = acest timp ÷ minutele utilizabile ale unei baterii, rotunjit în sus."
       ],
       "factorsTitle": "Rezultatele reale pot diferi. Ele depind de:",
       "factors": [
@@ -123,7 +126,8 @@ export const TOOL_TEXTS = {
         "Neclaritatea de mișcare, focalizarea, lumina, distorsiunea obiectivului și compresia imaginii, care reduc detaliul utilizabil.",
         "Vântul, precizia GPS și cât de bine își păstrează drona înălțimea și linia.",
         "Aplicația de cartografiere și setările de procesare. GSD nu înseamnă precizie de poziționare: pentru asta e nevoie de puncte de control la sol sau RTK și de un flux de lucru topografic.",
-        "Numărul de fotografii este un minim aproximativ; marginile, virajele și liniile suplimentare adaugă altele."
+        "Numărul de fotografii este un minim aproximativ; marginile, virajele și liniile suplimentare adaugă altele.",
+        "Timpul misiunii numără doar liniile de zbor: întoarcerile, drumul până la zonă și înapoi, vântul și schimbarea bateriilor adaugă timp, iar camera ta trebuie să poată fotografia la intervalul afișat."
       ],
       "disclaimer": "Calculatorul oferă o estimare doar pentru planificare. Verifică planul în aplicația de zbor și specificațiile producătorului camerei. Nu este o măsurătoare topografică: lucrările cadastrale și măsurătorile cu valoare juridică cer un topograf autorizat. fpvdrone.racing nu își asumă răspunderea pentru decizii sau rezultate bazate pe aceste cifre."
     }
@@ -311,6 +315,130 @@ export const TOOL_TEXTS = {
         "Temperatura aerului și altitudinea, care schimbă viteza sunetului și densitatea aerului."
       ],
       "disclaimer": "Calculatorul oferă o estimare doar pentru comparație și planificare, nu o valoare măsurată. Verifică limitele date de producătorii motorului și elicei. fpvdrone.racing nu își asumă răspunderea pentru decizii sau rezultate bazate pe aceste cifre."
+    }
+  },
+  "lipo": {
+    "slug": "lipo-battery-calculator",
+    "url": {
+      "en": "https://fpvdrone.racing/tools/lipo-battery-calculator",
+      "ro": "https://fpvdrone.racing/ro/tools/lipo-battery-calculator"
+    },
+    "sources": [
+      {
+        "label": "Oscar Liang: how to use LiPo batteries for FPV drones",
+        "url": "https://oscarliang.com/lipo-battery-guide/"
+      },
+      {
+        "label": "Oscar Liang: LiPo parallel charging safety guide",
+        "url": "https://oscarliang.com/parallel-charging-multiple-lipo/"
+      },
+      {
+        "label": "IATA: safe travel with lithium batteries",
+        "url": "https://www.iata.org/en/youandiata/travelers/batteries/"
+      },
+      {
+        "label": "Rotorama LiPo manual (cell voltages)",
+        "url": "https://www.rotorama.com/assets/docs/d606636e562cad741a5c4abb5aff7849/51869-1/manual-lipo-8s-en_6b0adbfb8c113.pdf"
+      }
+    ],
+    "en": {
+      "title": "LiPo Battery Calculator",
+      "intro": "Enter the capacity, cell count and C rating of your pack. The calculator returns the charge current to set on the charger, also for several packs in parallel, the maximum continuous current, the full, nominal and storage voltages and the energy in watt-hours.",
+      "howItWorks": [
+        "Charge current in amps = capacity in amp-hours × charge rate in C. At 1C a 1500 mAh pack charges at 1.5 A. For identical packs charged in parallel the capacities add up: three 1500 mAh packs at 1C need 4.5 A.",
+        "Maximum continuous current = capacity in amp-hours × the C rating on the label. A 1500 mAh 100C pack is rated for 150 A. Makers measure C ratings in different ways, so treat the figure as an upper bound.",
+        "Pack voltage = cells × cell voltage: 4.20 V per cell when full (4.35 V for LiHV), 3.70 V nominal (3.80 V for LiHV), 3.80–3.85 V for storage, and about 3.5 V per cell as the point to land.",
+        "Energy in watt-hours = capacity in amp-hours × nominal pack voltage. Airlines use this number: up to 100 Wh per battery in carry-on, 100–160 Wh only with airline approval."
+      ],
+      "factorsTitle": "Real values can differ. They depend on:",
+      "factors": [
+        "The battery maker's own limits for charge rate and voltage, which always come first.",
+        "The real capacity and health of the pack; old, puffed or damaged packs must not be charged.",
+        "C ratings on labels, which are often optimistic and are not measured to one common standard.",
+        "Temperature: cold or hot packs accept less current and deliver less.",
+        "Your charger: its power limit, balance current and accuracy. A charger that cannot give the power will charge more slowly.",
+        "Parallel charging adds risk: the packs must have the same cell count, similar capacity and nearly the same voltage before they are joined.",
+        "Airline and country rules for lithium batteries, which can be stricter than the IATA guidance and change over time."
+      ],
+      "disclaimer": "This calculator gives an estimate for planning only. Follow the battery and charger maker's instructions, charge in a fire-safe place and never leave a charge unattended. fpvdrone.racing accepts no liability for decisions or results based on these numbers."
+    },
+    "ro": {
+      "title": "Calculator baterii LiPo",
+      "intro": "Introdu capacitatea, numărul de celule și rata C a acumulatorului. Calculatorul îți arată curentul de încărcare de setat pe încărcător, inclusiv pentru mai mulți acumulatori în paralel, curentul continuu maxim, tensiunile la încărcare completă, nominală și de depozitare și energia în wați-oră.",
+      "howItWorks": [
+        "Curentul de încărcare în amperi = capacitatea în amperi-oră × rata de încărcare în C. La 1C, un acumulator de 1500 mAh se încarcă la 1,5 A. La acumulatori identici încărcați în paralel capacitățile se adună: trei acumulatori de 1500 mAh la 1C cer 4,5 A.",
+        "Curentul continuu maxim = capacitatea în amperi-oră × rata C de pe etichetă. Un acumulator de 1500 mAh 100C este dat pentru 150 A. Producătorii măsoară rata C în moduri diferite, așa că privește cifra ca pe o limită superioară.",
+        "Tensiunea acumulatorului = numărul de celule × tensiunea pe celulă: 4,20 V pe celulă la încărcare completă (4,35 V la LiHV), 3,70 V nominal (3,80 V la LiHV), 3,80–3,85 V pentru depozitare și aproximativ 3,5 V pe celulă ca moment de aterizare.",
+        "Energia în wați-oră = capacitatea în amperi-oră × tensiunea nominală. Companiile aeriene folosesc această cifră: până la 100 Wh pe baterie în bagajul de mână, 100–160 Wh doar cu aprobarea companiei."
+      ],
+      "factorsTitle": "Valorile reale pot diferi. Ele depind de:",
+      "factors": [
+        "Limitele producătorului bateriei pentru rata de încărcare și tensiune, care au întotdeauna prioritate.",
+        "Capacitatea reală și starea acumulatorului; acumulatorii vechi, umflați sau deteriorați nu se încarcă.",
+        "Ratele C de pe etichete, adesea optimiste și nemăsurate după un standard comun.",
+        "Temperatura: acumulatorii reci sau fierbinți acceptă mai puțin curent și dau mai puțin.",
+        "Încărcătorul tău: limita de putere, curentul de echilibrare și precizia. Un încărcător care nu poate da puterea necesară va încărca mai încet.",
+        "Încărcarea în paralel adaugă risc: acumulatorii trebuie să aibă același număr de celule, capacitate apropiată și aproape aceeași tensiune înainte de a fi conectați.",
+        "Regulile companiilor aeriene și ale țărilor pentru bateriile cu litiu, care pot fi mai stricte decât recomandările IATA și se schimbă în timp."
+      ],
+      "disclaimer": "Calculatorul oferă o estimare doar pentru planificare. Urmează instrucțiunile producătorului bateriei și al încărcătorului, încarcă într-un loc ferit de foc și nu lăsa niciodată încărcarea nesupravegheată. fpvdrone.racing nu își asumă răspunderea pentru decizii sau rezultate bazate pe aceste cifre."
+    }
+  },
+  "thrust": {
+    "slug": "thrust-to-weight-calculator",
+    "url": {
+      "en": "https://fpvdrone.racing/tools/thrust-to-weight-calculator",
+      "ro": "https://fpvdrone.racing/ro/tools/thrust-to-weight-calculator"
+    },
+    "sources": [
+      {
+        "label": "Oscar Liang: how to choose FPV drone motors (thrust requirements)",
+        "url": "https://oscarliang.com/motors/"
+      },
+      {
+        "label": "Thrust-to-weight ratio (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Thrust-to-weight_ratio"
+      }
+    ],
+    "en": {
+      "title": "Thrust-to-Weight Ratio Calculator for Drones",
+      "intro": "Enter the maximum thrust of one motor with your propeller, the number of motors and the all-up weight. The calculator returns the thrust-to-weight ratio, the share of thrust needed to hover, the flying style the ratio suits and the thrust per motor you would need for other styles.",
+      "howItWorks": [
+        "Thrust-to-weight ratio = total maximum thrust ÷ all-up weight. Total thrust is the maximum thrust of one motor, taken from its thrust table for your propeller and battery, multiplied by the number of motors. Four motors at 1500 g on a 650 g quad give 6000 ÷ 650 = 9.2:1.",
+        "The share of maximum thrust needed to hover is 1 ÷ ratio. At 2:1 the motors work at half of their maximum thrust just to hold the craft in the air; at 5:1 they need a fifth.",
+        "The verdict follows published rules of thumb: at least 2:1 to fly at all, 3:1 to 5:1 for cinematic flying and cruising, 5:1 and more for freestyle, 10:1 and more for racing."
+      ],
+      "factorsTitle": "Real results can differ. They depend on:",
+      "factors": [
+        "Thrust tables are measured on a bench in still air. In flight, thrust falls as speed rises, and frame arms block part of the airflow.",
+        "Battery voltage: thrust figures are given for a set voltage and drop as the pack sags and empties.",
+        "The exact propeller. A different pitch, blade count or brand changes thrust and current a lot.",
+        "Whether the battery and ESCs can deliver the current that maximum thrust needs.",
+        "Air density: altitude and heat reduce thrust.",
+        "The real all-up weight, including the battery, camera, mounts and filters.",
+        "Pilot skill and tuning. A high ratio is harder to control precisely, and the style limits are rules of thumb, not standards."
+      ],
+      "disclaimer": "This calculator gives an estimate for planning only. Test a new build carefully in a safe, open place before you fly near people or property. fpvdrone.racing accepts no liability for decisions or results based on these numbers."
+    },
+    "ro": {
+      "title": "Calculator raport tracțiune-greutate pentru drone",
+      "intro": "Introdu tracțiunea maximă a unui motor cu elicea ta, numărul de motoare și greutatea totală. Calculatorul îți arată raportul tracțiune-greutate, partea din tracțiune necesară la staționare, stilul de zbor pentru care se potrivește raportul și tracțiunea pe motor de care ai avea nevoie pentru alte stiluri.",
+      "howItWorks": [
+        "Raportul tracțiune-greutate = tracțiunea maximă totală ÷ greutatea totală. Tracțiunea totală este tracțiunea maximă a unui motor, luată din tabelul lui de tracțiune pentru elicea și bateria ta, înmulțită cu numărul de motoare. Patru motoare a câte 1500 g pe o dronă de 650 g dau 6000 ÷ 650 = 9,2:1.",
+        "Partea din tracțiunea maximă necesară la staționare este 1 ÷ raport. La 2:1 motoarele lucrează la jumătate din tracțiunea maximă doar ca să țină aparatul în aer; la 5:1 au nevoie de o cincime.",
+        "Verdictul urmează reguli practice publicate: cel puțin 2:1 ca să zboare, 3:1 până la 5:1 pentru zbor cinematic și croazieră, 5:1 și peste pentru freestyle, 10:1 și peste pentru curse."
+      ],
+      "factorsTitle": "Rezultatele reale pot diferi. Ele depind de:",
+      "factors": [
+        "Tabelele de tracțiune se măsoară pe stand, în aer liniștit. În zbor, tracțiunea scade odată cu viteza, iar brațele cadrului blochează o parte din fluxul de aer.",
+        "Tensiunea bateriei: cifrele de tracțiune sunt date pentru o anumită tensiune și scad pe măsură ce acumulatorul se descarcă.",
+        "Elicea exactă. Alt pas, alt număr de pale sau altă marcă schimbă mult tracțiunea și curentul.",
+        "Dacă bateria și ESC-urile pot da curentul cerut de tracțiunea maximă.",
+        "Densitatea aerului: altitudinea și căldura reduc tracțiunea.",
+        "Greutatea totală reală, cu baterie, cameră, suporturi și filtre.",
+        "Experiența pilotului și reglajele. Un raport mare este mai greu de controlat precis, iar limitele pe stiluri sunt reguli practice, nu standarde."
+      ],
+      "disclaimer": "Calculatorul oferă o estimare doar pentru planificare. Testează cu grijă o construcție nouă într-un loc sigur și deschis, înainte să zbori aproape de oameni sau bunuri. fpvdrone.racing nu își asumă răspunderea pentru decizii sau rezultate bazate pe aceste cifre."
     }
   }
 } as const;

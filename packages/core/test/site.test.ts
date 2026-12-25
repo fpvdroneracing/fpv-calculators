@@ -13,8 +13,8 @@ describe(`same numbers as the site (captured ${fixtures.captured})`, () => {
       expect(r.notes).toEqual(c.notes);
     });
   }
-  it("covers all five calculators in both languages", () => {
+  it("covers all seven calculators in both languages", () => {
     const seen = new Set(fixtures.cases.map((c) => `${c.tool}/${c.locale}`));
-    expect(seen.size).toBe(10);
+    expect(seen.size).toBe(14);
   });
 });

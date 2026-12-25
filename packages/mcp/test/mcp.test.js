@@ -13,16 +13,18 @@ import { startHttpServer } from '../src/http.js';
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 // Result lines that the calculators on fpvdrone.racing showed for these inputs.
 const { cases } = JSON.parse(readFileSync(here('../../core/test/site-fixtures.json'), 'utf8'));
-const NAMES = ['calculate_nd_filter', 'calculate_gsd', 'calculate_fpv_range', 'calculate_flight_time', 'calculate_motor_kv'];
-const NAME_OF = { nd: NAMES[0], gsd: NAMES[1], range: NAMES[2], flight: NAMES[3], kv: NAMES[4] };
+const NAMES = ['calculate_nd_filter', 'calculate_gsd', 'calculate_fpv_range', 'calculate_flight_time', 'calculate_motor_kv', 'calculate_lipo_battery', 'calculate_thrust_to_weight'];
+const NAME_OF = { nd: NAMES[0], gsd: NAMES[1], range: NAMES[2], flight: NAMES[3], kv: NAMES[4], lipo: NAMES[5], thrust: NAMES[6] };
 
 /** Core input of a fixture case, written as the flat arguments of the MCP tool. */
 const ARGS = {
   nd: (i) => ({ mode: i.mode, fps: i.fps, shutter_angle: i.angle, shutter_denominator: i.shutterDenominator, light: i.light, aperture: i.aperture, iso: i.iso }),
-  gsd: (i) => ({ camera_preset: i.camera, mode: i.mode, height_m: i.heightM, target_gsd_cm: i.targetGsdCm, front_overlap_pct: i.frontOverlapPct, side_overlap_pct: i.sideOverlapPct, area_ha: i.areaHa }),
+  gsd: (i) => ({ camera_preset: i.camera, mode: i.mode, height_m: i.heightM, target_gsd_cm: i.targetGsdCm, front_overlap_pct: i.frontOverlapPct, side_overlap_pct: i.sideOverlapPct, area_ha: i.areaHa, speed_ms: i.speedMs, minutes_per_battery: i.minutesPerBattery }),
   range: (i) => ({ frequency_mhz: i.freqMhz, tx_power_mw: i.txPowerMw, tx_gain_dbi: i.txGainDbi, rx_gain_dbi: i.rxGainDbi, rx_sensitivity_dbm: i.rxSensitivityDbm, fade_margin_db: i.fadeMarginDb }),
   flight: (i) => ({ capacity_mah: i.capacityMah, cells: i.cells, chemistry: i.chemistry, usable_pct: i.usablePct, mode: i.mode, avg_current_a: i.avgCurrentA, weight_g: i.weightG, efficiency_g_per_w: i.efficiencyGPerW }),
   kv: (i) => ({ kv: i.kv, cells: i.cells, cell_voltage: i.cellVoltage, prop_inch: i.propInch }),
+  lipo: (i) => ({ capacity_mah: i.capacityMah, cells: i.cells, chemistry: i.chemistry, c_rating: i.cRating, charge_rate_c: i.chargeRateC, packs: i.packs }),
+  thrust: (i) => ({ thrust_per_motor_g: i.thrustPerMotorG, motors: i.motors, weight_g: i.weightG }),
 };
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
 
@@ -51,7 +53,7 @@ before(async () => {
 after(async () => { await stdio?.close(); await viaHttp?.close(); await http?.close(); });
 const clients = () => [['stdio', stdio], ['http', viaHttp]];
 
-test('both transports list the five read-only tools with closed schemas', async () => {
+test('both transports list the seven read-only tools with closed schemas', async () => {
   for (const [label, client] of clients()) {
     assert.equal(client.getServerVersion().name, 'fpv-calculators', label);
     const { tools } = await client.listTools();
@@ -68,7 +70,7 @@ test('both transports list the five read-only tools with closed schemas', async 
 });
 
 test('every site case returns the same lines as the live calculator, with the note and factors', async () => {
-  assert.equal(cases.length, 28);
+  assert.equal(cases.length, 48);
   for (const [label, client] of clients()) {
     for (const c of cases) {
       const res = await client.callTool({ name: NAME_OF[c.tool], arguments: clean({ ...ARGS[c.tool](c.input), locale: c.locale }) });
@@ -113,7 +115,7 @@ test('HTTP: health, method, host, origin and size checks', async () => {
   const port = http.port, host = `127.0.0.1:${port}`;
   const health = await raw(port, { method: 'GET', path: '/healthz', headers: { host } });
   assert.equal(health.status, 200);
-  assert.deepEqual(health.json, { status: 'ok', name: 'fpv-calculators', version: '1.0.0', tools: 5 });
+  assert.deepEqual(health.json, { status: 'ok', name: 'fpv-calculators', version: '1.1.0', tools: 7 });
   assert.equal((await raw(port, { method: 'GET', headers: { host } })).status, 405);
   assert.equal((await raw(port, { method: 'GET', path: '/other', headers: { host } })).status, 404);
   assert.equal((await raw(port, { headers: { host: 'evil.example' }, body: rpc(1, 'tools/list') })).status, 403);
@@ -122,7 +124,7 @@ test('HTTP: health, method, host, origin and size checks', async () => {
   assert.equal((await raw(port, { headers: { host }, body: '{not json' })).status, 400);
   assert.equal((await raw(port, { headers: { host }, body: JSON.stringify({ pad: 'x'.repeat(70000) }) })).status, 413);
   const list = await raw(port, { headers: { host }, body: rpc(7, 'tools/list') });
-  assert.equal(list.json.result.tools.length, 5);
+  assert.equal(list.json.result.tools.length, 7);
   assert.equal(list.headers['cache-control'], 'no-store');
 });
 

@@ -1,13 +1,15 @@
-// Input checks and result sets for the five calculators. They follow the calculator forms on
+// Input checks and result sets for the seven calculators. They follow the calculator forms on
 // fpvdrone.racing/tools: the same limits, the same values, so an app built on this file shows the same numbers.
 import { LIGHT_EV100, meteredShutterFromEv, pickNd, targetShutter, type LightPreset, type NdPick } from "./nd.js";
-import { flightPlan, footprint, gsdCm, heightForGsd, type CameraSpec, type FlightPlan } from "./gsd.js";
+import { flightPlan, footprint, gsdCm, heightForGsd, missionEstimate, type CameraSpec, type FlightPlan, type MissionEstimate } from "./gsd.js";
 import { BAND_NOTES, allowedLossDb, eirpMw, fresnelMidRadiusM, maxRangeKm } from "./range.js";
 import { flightMinutes, hoverCurrentA, packVoltage, packWh, type Chemistry } from "./flighttime.js";
 import { machFraction, noLoadRpm, tipSpeedMs } from "./kv.js";
+import { airClass, chargeCurrentA, chargerPowerW, lipoWh, maxContinuousA, packVoltages, type AirClass, type LipoChemistry, type PackVoltages } from "./lipo.js";
+import { TWR_LIMITS, hoverThrustShare, spareWeightG, thrustPerMotorForRatio, thrustToWeight, totalThrustG, twrClass, type TwrClass } from "./thrust.js";
 import { cameraPresets } from "./camera-presets.js";
 
-export type ComputeError = "invalid" | "overlapInvalid" | "usableInvalid";
+export type ComputeError = "invalid" | "overlapInvalid" | "usableInvalid" | "rateInvalid" | "packsInvalid";
 export type Computed<T> = { ok: true; value: T } | { ok: false; error: ComputeError };
 
 const bad = (error: ComputeError = "invalid"): { ok: false; error: ComputeError } => ({ ok: false, error });
@@ -70,6 +72,8 @@ export interface GsdInput {
   frontOverlapPct?: number; // 0–94, default 75
   sideOverlapPct?: number; // 0–94, default 65
   areaHa?: number; // default 1
+  speedMs?: number; // flight speed; with minutesPerBattery it adds the mission estimate
+  minutesPerBattery?: number; // usable minutes of one battery
 }
 
 export interface GsdResult {
@@ -79,6 +83,7 @@ export interface GsdResult {
   plan: FlightPlan;
   areaHa: number;
   photosTotal: number;
+  mission: MissionEstimate | null; // null when area, speed or minutes per battery is missing
   approximatePreset: boolean; // true when the preset's focal length is not an official figure
 }
 
@@ -114,6 +119,7 @@ export function computeGsd(i: GsdInput): Computed<GsdResult> {
       plan,
       areaHa,
       photosTotal: Math.round(plan.photosPerHectare * areaHa),
+      mission: areaHa > 0 && pos(i.speedMs) && pos(i.minutesPerBattery) ? missionEstimate(areaHa, plan, i.speedMs, i.minutesPerBattery) : null,
       approximatePreset: preset?.approximate ?? false,
     },
   };
@@ -242,4 +248,98 @@ export function computeKv(i: KvInput): Computed<KvResult> {
   const rpm = noLoadRpm(i.kv, packV);
   const tipMs = tipSpeedMs(rpm, i.propInch);
   return { ok: true, value: { packV, rpm, tipMs, tipKmh: tipMs * 3.6, machPct: machFraction(tipMs) * 100 } };
+}
+
+// LiPo battery
+
+export const LIPO_MAX_CHARGE_RATE_C = 5;
+export const LIPO_MAX_PARALLEL_PACKS = 12;
+
+export interface LipoInput {
+  capacityMah: number; // of one pack
+  cells: number; // cells in series, 1–14
+  chemistry?: LipoChemistry; // default "lipo"
+  cRating: number; // continuous discharge rating printed on the pack
+  chargeRateC?: number; // above 0, at most 5; default 1
+  packs?: number; // identical packs charged in parallel, 1–12; default 1
+}
+
+export interface LipoResult {
+  packs: number;
+  chargeA: number; // current to set on the charger for all packs together
+  chargePerPackA: number;
+  chargerW: number;
+  maxContinuousA: number;
+  voltages: PackVoltages;
+  wh: number; // per pack
+  air: AirClass;
+}
+
+export function computeLipo(i: LipoInput): Computed<LipoResult> {
+  const rate = i.chargeRateC ?? 1;
+  const packs = i.packs ?? 1;
+  const chemistry = i.chemistry ?? "lipo";
+  const rateOk = num(rate) && rate > 0 && rate <= LIPO_MAX_CHARGE_RATE_C;
+  const packsOk = num(packs) && Number.isInteger(packs) && packs >= 1 && packs <= LIPO_MAX_PARALLEL_PACKS;
+  if (num(rate) && !rateOk) return bad("rateInvalid");
+  if (num(packs) && !packsOk) return bad("packsInvalid");
+  if (!rateOk || !packsOk || !pos(i.capacityMah) || !pos(i.cRating)) return bad();
+  if (chemistry !== "lipo" && chemistry !== "lihv") return bad();
+  let voltages: PackVoltages;
+  try {
+    voltages = packVoltages(i.cells, chemistry);
+  } catch {
+    return bad();
+  }
+  const chargeA = chargeCurrentA(i.capacityMah, rate, packs);
+  const wh = lipoWh(i.capacityMah, i.cells, chemistry);
+  return {
+    ok: true,
+    value: {
+      packs,
+      chargeA,
+      chargePerPackA: chargeCurrentA(i.capacityMah, rate, 1),
+      chargerW: chargerPowerW(chargeA, i.cells, chemistry),
+      maxContinuousA: maxContinuousA(i.capacityMah, i.cRating),
+      voltages,
+      wh,
+      air: airClass(wh),
+    },
+  };
+}
+
+// Thrust to weight
+
+export interface ThrustInput {
+  thrustPerMotorG: number; // maximum thrust of one motor with its propeller, in grams
+  motors?: number; // 1–12, default 4
+  weightG: number; // all-up weight in grams
+}
+
+export interface ThrustResult {
+  totalG: number;
+  ratio: number;
+  hoverPct: number; // share of maximum thrust needed to hover
+  class: TwrClass;
+  spareG: number; // weight that can be added before the ratio falls to 2:1 (negative: already below)
+  need: { minimum: number; cinematic: number; freestyle: number; racing: number }; // thrust per motor for 2:1, 3:1, 5:1, 10:1
+}
+
+export function computeThrust(i: ThrustInput): Computed<ThrustResult> {
+  const motors = i.motors ?? 4;
+  if (!pos(i.thrustPerMotorG) || !pos(i.weightG)) return bad();
+  if (!num(motors) || !Number.isInteger(motors) || motors < 1 || motors > 12) return bad();
+  const ratio = thrustToWeight(i.thrustPerMotorG, motors, i.weightG);
+  const need = (r: number) => thrustPerMotorForRatio(i.weightG, motors, r);
+  return {
+    ok: true,
+    value: {
+      totalG: totalThrustG(i.thrustPerMotorG, motors),
+      ratio,
+      hoverPct: hoverThrustShare(ratio) * 100,
+      class: twrClass(ratio),
+      spareG: spareWeightG(i.thrustPerMotorG, motors, i.weightG),
+      need: { minimum: need(TWR_LIMITS.minimum), cinematic: need(TWR_LIMITS.cinematic), freestyle: need(TWR_LIMITS.freestyle), racing: need(TWR_LIMITS.racing) },
+    },
+  };
 }

@@ -3,6 +3,8 @@ export * from "./gsd.js";
 export * from "./range.js";
 export * from "./flighttime.js";
 export * from "./kv.js";
+export * from "./lipo.js";
+export * from "./thrust.js";
 export * from "./camera-presets.js";
 export * from "./compute.js";
 export * from "./format.js";

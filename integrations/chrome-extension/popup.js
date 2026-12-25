@@ -1,10 +1,16 @@
 // Popup of the extension. All numbers come from the core package copied to ./lib by scripts/build-extension.mjs.
 // Nothing is sent anywhere. Only the chosen language and the last open calculator are kept, in localStorage.
-import { CELL_NOMINAL_V, LABELS, LIGHT_EV100, TOOL_TEXTS, cameraPresets, report } from './lib/index.js';
+import { CELL_NOMINAL_V, LABELS, LIGHT_EV100, LIPO_CELL, TOOL_TEXTS, cameraPresets, report } from './lib/index.js';
 
-const TOOLS = ['nd', 'gsd', 'range', 'flight', 'kv'];
-const TAB = { en: { nd: 'ND', gsd: 'GSD', range: 'Range', flight: 'Time', kv: 'KV' }, ro: { nd: 'ND', gsd: 'GSD', range: 'Rază', flight: 'Timp', kv: 'KV' } };
-const STRONG = { nd: ['recommended'], gsd: ['gsdResult', 'heightResult'], range: ['range'], flight: ['time', 'timeClock'], kv: ['rpm', 'tipMs'] };
+const TOOLS = ['nd', 'gsd', 'range', 'flight', 'kv', 'lipo', 'thrust'];
+const TAB = {
+  en: { nd: 'ND', gsd: 'GSD', range: 'Range', flight: 'Time', kv: 'KV', lipo: 'LiPo', thrust: 'Thrust' },
+  ro: { nd: 'ND', gsd: 'GSD', range: 'Rază', flight: 'Timp', kv: 'KV', lipo: 'LiPo', thrust: 'Tracțiune' },
+};
+const STRONG = {
+  nd: ['recommended'], gsd: ['gsdResult', 'heightResult', 'missionTime', 'batteries'], range: ['range'], flight: ['time', 'timeClock'], kv: ['rpm', 'tipMs'],
+  lipo: ['chargeCurrent', 'maxCurrent', 'storageVoltage', 'energy'], thrust: ['ratio', 'verdict'],
+};
 const CUSTOM = 'custom';
 const UTM = '?utm_source=chrome_extension&utm_medium=referral';
 
@@ -34,7 +40,7 @@ const FORMS = {
   gsd: {
     defaults: {
       camera: first.id, sw: String(first.sensorWidthMm), sh: String(first.sensorHeightMm), focal: String(first.focalMm), iw: String(first.imageWidthPx), ih: String(first.imageHeightPx),
-      mode: 'height', height: '100', targetGsd: '2', front: '75', side: '65', area: '1',
+      mode: 'height', height: '100', targetGsd: '2', front: '75', side: '65', area: '1', speed: '8', batteryMin: '25',
     },
     fields: (t) => [
       { key: 'camera', label: t.camera, wide: true, select: [...cameraPresets.map((p) => ({ value: p.id, label: p.name })), { value: CUSTOM, label: t.custom }] },
@@ -48,7 +54,9 @@ const FORMS = {
       { key: 'targetGsd', label: t.targetGsd, wide: true, show: (s) => s.mode === 'gsd' },
       { key: 'front', label: t.frontOverlap, hint: t.overlapHint },
       { key: 'side', label: t.sideOverlap, hint: t.overlapHint },
-      { key: 'area', label: t.area },
+      { key: 'area', label: t.area, wide: true },
+      { key: 'speed', label: t.speed, hint: t.speedHint },
+      { key: 'batteryMin', label: t.batteryMin, hint: t.batteryMinHint },
     ],
     // Choosing a camera fills its numbers in; editing a number switches the list to "Custom camera".
     onChange(s, key) {
@@ -62,7 +70,7 @@ const FORMS = {
     },
     input: (s) => ({
       camera: s.camera !== CUSTOM ? s.camera : { sensorWidthMm: num(s.sw), sensorHeightMm: num(s.sh), focalMm: num(s.focal), imageWidthPx: num(s.iw), imageHeightPx: num(s.ih) },
-      mode: s.mode, heightM: num(s.height), targetGsdCm: num(s.targetGsd), frontOverlapPct: num(s.front), sideOverlapPct: num(s.side), areaHa: num(s.area),
+      mode: s.mode, heightM: num(s.height), targetGsdCm: num(s.targetGsd), frontOverlapPct: num(s.front), sideOverlapPct: num(s.side), areaHa: num(s.area), speedMs: num(s.speed), minutesPerBattery: num(s.batteryMin),
     }),
   },
   range: {
@@ -109,6 +117,27 @@ const FORMS = {
       { key: 'prop', label: t.prop, wide: true, chips: ['2.5', '3', '3.5', '5', '7', '10'], chipsLabel: t.propPresets, chipSuffix: '″' },
     ],
     input: (s) => ({ kv: num(s.kv), cells: Number(s.cells), cellVoltage: s.cellV === CUSTOM ? num(s.cellCustom) : Number(s.cellV), propInch: num(s.prop) }),
+  },
+  lipo: {
+    defaults: { capacity: '1500', cells: '6', chem: 'lipo', cRating: '100', chargeRate: '1', packs: '1' },
+    fields: (t) => [
+      { key: 'capacity', label: t.capacity, hint: t.capacityHint },
+      { key: 'cells', label: t.cells, select: opts([1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14], (n) => `${n}S`) },
+      { key: 'chem', label: t.chemistry, select: Object.keys(LIPO_CELL).map((c) => ({ value: c, label: t.chem[c] })) },
+      { key: 'cRating', label: t.cRating, hint: t.cRatingHint },
+      { key: 'chargeRate', label: t.chargeRate, hint: t.chargeRateHint },
+      { key: 'packs', label: t.packs, hint: t.packsHint },
+    ],
+    input: (s) => ({ capacityMah: num(s.capacity), cells: Number(s.cells), chemistry: s.chem, cRating: num(s.cRating), chargeRateC: num(s.chargeRate), packs: num(s.packs) }),
+  },
+  thrust: {
+    defaults: { thrust: '1500', motors: '4', weight: '650' },
+    fields: (t) => [
+      { key: 'thrust', label: t.thrust, hint: t.thrustHint, wide: true },
+      { key: 'motors', label: t.motors, select: opts([3, 4, 6, 8]) },
+      { key: 'weight', label: t.weight, hint: t.weightHint },
+    ],
+    input: (s) => ({ thrustPerMotorG: num(s.thrust), motors: Number(s.motors), weightG: num(s.weight) }),
   },
 };
 

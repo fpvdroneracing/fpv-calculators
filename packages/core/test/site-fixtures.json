@@ -150,7 +150,204 @@
         "heightM": 100,
         "frontOverlapPct": 75,
         "sideOverlapPct": 65,
-        "areaHa": 1
+        "areaHa": 1,
+        "speedMs": 8,
+        "minutesPerBattery": 25
+      },
+      "rows": [
+        {
+          "label": "GSD",
+          "value": "2.74 cm/px"
+        },
+        {
+          "label": "Flight height",
+          "value": "100.0 m"
+        },
+        {
+          "label": "Photo footprint on the ground",
+          "value": "150.0 × 100.0 m"
+        },
+        {
+          "label": "Distance between photos",
+          "value": "25.0 m"
+        },
+        {
+          "label": "Distance between flight lines",
+          "value": "52.5 m"
+        },
+        {
+          "label": "Photos per hectare (≈)",
+          "value": "8"
+        },
+        {
+          "label": "Photos for the area (≈)",
+          "value": "8"
+        },
+        {
+          "label": "Time between photos",
+          "value": "3.1 s"
+        },
+        {
+          "label": "Flight lines length (≈)",
+          "value": "0.19 km"
+        },
+        {
+          "label": "Time on the lines (≈)",
+          "value": "0.4 min"
+        },
+        {
+          "label": "Batteries needed (≈)",
+          "value": "1"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "The mission estimate counts the flight lines only. Turns, the flight to and from the area and edge margins come on top, so plan a reserve."
+      ]
+    },
+    {
+      "id": "gsd-target",
+      "tool": "gsd",
+      "locale": "en",
+      "input": {
+        "camera": "mavic3e",
+        "mode": "gsd",
+        "targetGsdCm": 1.5,
+        "frontOverlapPct": 80,
+        "sideOverlapPct": 70,
+        "areaHa": 12.5,
+        "speedMs": 8,
+        "minutesPerBattery": 25
+      },
+      "rows": [
+        {
+          "label": "GSD",
+          "value": "1.50 cm/px"
+        },
+        {
+          "label": "Flight height",
+          "value": "56.1 m"
+        },
+        {
+          "label": "Photo footprint on the ground",
+          "value": "79.2 × 59.3 m"
+        },
+        {
+          "label": "Distance between photos",
+          "value": "11.9 m"
+        },
+        {
+          "label": "Distance between flight lines",
+          "value": "23.8 m"
+        },
+        {
+          "label": "Photos per hectare (≈)",
+          "value": "35"
+        },
+        {
+          "label": "Photos for the area (≈)",
+          "value": "443"
+        },
+        {
+          "label": "Time between photos",
+          "value": "1.5 s"
+        },
+        {
+          "label": "Flight lines length (≈)",
+          "value": "5.26 km"
+        },
+        {
+          "label": "Time on the lines (≈)",
+          "value": "11.0 min"
+        },
+        {
+          "label": "Batteries needed (≈)",
+          "value": "1"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Approximate published values — check your camera",
+        "The mission estimate counts the flight lines only. Turns, the flight to and from the area and edge margins come on top, so plan a reserve."
+      ]
+    },
+    {
+      "id": "gsd-mission-40ha",
+      "tool": "gsd",
+      "locale": "en",
+      "input": {
+        "camera": "phantom4rtk",
+        "mode": "height",
+        "heightM": 100,
+        "frontOverlapPct": 75,
+        "sideOverlapPct": 65,
+        "areaHa": 40,
+        "speedMs": 12,
+        "minutesPerBattery": 18
+      },
+      "rows": [
+        {
+          "label": "GSD",
+          "value": "2.74 cm/px"
+        },
+        {
+          "label": "Flight height",
+          "value": "100.0 m"
+        },
+        {
+          "label": "Photo footprint on the ground",
+          "value": "150.0 × 100.0 m"
+        },
+        {
+          "label": "Distance between photos",
+          "value": "25.0 m"
+        },
+        {
+          "label": "Distance between flight lines",
+          "value": "52.5 m"
+        },
+        {
+          "label": "Photos per hectare (≈)",
+          "value": "8"
+        },
+        {
+          "label": "Photos for the area (≈)",
+          "value": "305"
+        },
+        {
+          "label": "Time between photos",
+          "value": "2.1 s"
+        },
+        {
+          "label": "Flight lines length (≈)",
+          "value": "7.62 km"
+        },
+        {
+          "label": "Time on the lines (≈)",
+          "value": "10.6 min"
+        },
+        {
+          "label": "Batteries needed (≈)",
+          "value": "1"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "The mission estimate counts the flight lines only. Turns, the flight to and from the area and edge margins come on top, so plan a reserve."
+      ]
+    },
+    {
+      "id": "gsd-no-speed",
+      "tool": "gsd",
+      "locale": "en",
+      "input": {
+        "camera": "phantom4rtk",
+        "mode": "height",
+        "heightM": 100,
+        "frontOverlapPct": 75,
+        "sideOverlapPct": 65,
+        "areaHa": 1,
+        "minutesPerBattery": 25
       },
       "rows": [
         {
@@ -184,53 +381,6 @@
       ],
       "message": null,
       "notes": []
-    },
-    {
-      "id": "gsd-target",
-      "tool": "gsd",
-      "locale": "en",
-      "input": {
-        "camera": "mavic3e",
-        "mode": "gsd",
-        "targetGsdCm": 1.5,
-        "frontOverlapPct": 80,
-        "sideOverlapPct": 70,
-        "areaHa": 12.5
-      },
-      "rows": [
-        {
-          "label": "GSD",
-          "value": "1.50 cm/px"
-        },
-        {
-          "label": "Flight height",
-          "value": "56.1 m"
-        },
-        {
-          "label": "Photo footprint on the ground",
-          "value": "79.2 × 59.3 m"
-        },
-        {
-          "label": "Distance between photos",
-          "value": "11.9 m"
-        },
-        {
-          "label": "Distance between flight lines",
-          "value": "23.8 m"
-        },
-        {
-          "label": "Photos per hectare (≈)",
-          "value": "35"
-        },
-        {
-          "label": "Photos for the area (≈)",
-          "value": "443"
-        }
-      ],
-      "message": null,
-      "notes": [
-        "Approximate published values — check your camera"
-      ]
     },
     {
       "id": "gsd-overlap-invalid",
@@ -485,6 +635,352 @@
       "notes": []
     },
     {
+      "id": "lipo-default",
+      "tool": "lipo",
+      "locale": "en",
+      "input": {
+        "capacityMah": 1500,
+        "cells": 6,
+        "chemistry": "lipo",
+        "cRating": 100,
+        "chargeRateC": 1,
+        "packs": 1
+      },
+      "rows": [
+        {
+          "label": "Charge current to set",
+          "value": "1.50 A"
+        },
+        {
+          "label": "Charger power needed (≈)",
+          "value": "38 W"
+        },
+        {
+          "label": "Max continuous current (by C rating)",
+          "value": "150.0 A"
+        },
+        {
+          "label": "Full charge voltage",
+          "value": "25.20 V"
+        },
+        {
+          "label": "Nominal voltage",
+          "value": "22.20 V"
+        },
+        {
+          "label": "Storage voltage",
+          "value": "22.80–23.10 V"
+        },
+        {
+          "label": "Land at about",
+          "value": "21.00 V"
+        },
+        {
+          "label": "Energy per pack",
+          "value": "33.3 Wh"
+        },
+        {
+          "label": "Air travel (per battery, IATA)",
+          "value": "Up to 100 Wh: carry-on"
+        }
+      ],
+      "message": null,
+      "notes": []
+    },
+    {
+      "id": "lipo-parallel-4s-lihv",
+      "tool": "lipo",
+      "locale": "en",
+      "input": {
+        "capacityMah": 850,
+        "cells": 4,
+        "chemistry": "lihv",
+        "cRating": 75,
+        "chargeRateC": 2,
+        "packs": 6
+      },
+      "rows": [
+        {
+          "label": "Charge current to set",
+          "value": "10.20 A"
+        },
+        {
+          "label": "Charge current per pack",
+          "value": "1.70 A"
+        },
+        {
+          "label": "Charger power needed (≈)",
+          "value": "177 W"
+        },
+        {
+          "label": "Max continuous current (by C rating)",
+          "value": "63.8 A"
+        },
+        {
+          "label": "Full charge voltage",
+          "value": "17.40 V"
+        },
+        {
+          "label": "Nominal voltage",
+          "value": "15.20 V"
+        },
+        {
+          "label": "Storage voltage",
+          "value": "15.20–15.40 V"
+        },
+        {
+          "label": "Land at about",
+          "value": "14.00 V"
+        },
+        {
+          "label": "Energy per pack",
+          "value": "12.9 Wh"
+        },
+        {
+          "label": "Air travel (per battery, IATA)",
+          "value": "Up to 100 Wh: carry-on"
+        },
+        {
+          "label": "Max voltage gap between packs before connecting",
+          "value": "0.4 V"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Parallel charging: join only packs with the same cell count and similar capacity, check every pack's voltage first, and never leave the charge unattended."
+      ]
+    },
+    {
+      "id": "lipo-over-160wh",
+      "tool": "lipo",
+      "locale": "en",
+      "input": {
+        "capacityMah": 8000,
+        "cells": 6,
+        "cRating": 25
+      },
+      "rows": [
+        {
+          "label": "Charge current to set",
+          "value": "8.00 A"
+        },
+        {
+          "label": "Charger power needed (≈)",
+          "value": "202 W"
+        },
+        {
+          "label": "Max continuous current (by C rating)",
+          "value": "200.0 A"
+        },
+        {
+          "label": "Full charge voltage",
+          "value": "25.20 V"
+        },
+        {
+          "label": "Nominal voltage",
+          "value": "22.20 V"
+        },
+        {
+          "label": "Storage voltage",
+          "value": "22.80–23.10 V"
+        },
+        {
+          "label": "Land at about",
+          "value": "21.00 V"
+        },
+        {
+          "label": "Energy per pack",
+          "value": "177.6 Wh"
+        },
+        {
+          "label": "Air travel (per battery, IATA)",
+          "value": "Over 160 Wh: not allowed for passengers"
+        }
+      ],
+      "message": null,
+      "notes": []
+    },
+    {
+      "id": "lipo-rate-invalid",
+      "tool": "lipo",
+      "locale": "en",
+      "input": {
+        "capacityMah": 1500,
+        "cells": 6,
+        "cRating": 100,
+        "chargeRateC": 8
+      },
+      "rows": [],
+      "message": "Charge rate must be above 0 and at most 5C.",
+      "notes": []
+    },
+    {
+      "id": "lipo-packs-invalid",
+      "tool": "lipo",
+      "locale": "en",
+      "input": {
+        "capacityMah": 1500,
+        "cells": 6,
+        "cRating": 100,
+        "packs": 2.5
+      },
+      "rows": [],
+      "message": "Packs must be a whole number from 1 to 12.",
+      "notes": []
+    },
+    {
+      "id": "thrust-default",
+      "tool": "thrust",
+      "locale": "en",
+      "input": {
+        "thrustPerMotorG": 1500,
+        "motors": 4,
+        "weightG": 650
+      },
+      "rows": [
+        {
+          "label": "Thrust-to-weight ratio",
+          "value": "9.23 : 1"
+        },
+        {
+          "label": "Fits",
+          "value": "Freestyle"
+        },
+        {
+          "label": "Total max thrust",
+          "value": "6,000 g"
+        },
+        {
+          "label": "Share of max thrust needed to hover",
+          "value": "10.8 %"
+        },
+        {
+          "label": "Weight you can add and stay at 2:1",
+          "value": "2,350 g"
+        },
+        {
+          "label": "Per motor for 2:1 (minimum)",
+          "value": "325 g"
+        },
+        {
+          "label": "Per motor for 3:1 (cinematic)",
+          "value": "488 g"
+        },
+        {
+          "label": "Per motor for 5:1 (freestyle)",
+          "value": "813 g"
+        },
+        {
+          "label": "Per motor for 10:1 (racing)",
+          "value": "1,625 g"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Between 5:1 and 10:1 there is plenty of punch for freestyle tricks and fast recoveries."
+      ]
+    },
+    {
+      "id": "thrust-hex-too-low",
+      "tool": "thrust",
+      "locale": "en",
+      "input": {
+        "thrustPerMotorG": 900,
+        "motors": 6,
+        "weightG": 3200
+      },
+      "rows": [
+        {
+          "label": "Thrust-to-weight ratio",
+          "value": "1.69 : 1"
+        },
+        {
+          "label": "Fits",
+          "value": "Too low to fly well"
+        },
+        {
+          "label": "Total max thrust",
+          "value": "5,400 g"
+        },
+        {
+          "label": "Share of max thrust needed to hover",
+          "value": "59.3 %"
+        },
+        {
+          "label": "Per motor for 2:1 (minimum)",
+          "value": "1,067 g"
+        },
+        {
+          "label": "Per motor for 3:1 (cinematic)",
+          "value": "1,600 g"
+        },
+        {
+          "label": "Per motor for 5:1 (freestyle)",
+          "value": "2,667 g"
+        },
+        {
+          "label": "Per motor for 10:1 (racing)",
+          "value": "5,333 g"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Below 2:1 the craft has little or no power in reserve. It may lift off, but it will struggle to climb, stop a descent or hold position in wind."
+      ]
+    },
+    {
+      "id": "thrust-cinematic",
+      "tool": "thrust",
+      "locale": "en",
+      "input": {
+        "thrustPerMotorG": 600,
+        "motors": 4,
+        "weightG": 700
+      },
+      "rows": [
+        {
+          "label": "Thrust-to-weight ratio",
+          "value": "3.43 : 1"
+        },
+        {
+          "label": "Fits",
+          "value": "Cinematic and cruising"
+        },
+        {
+          "label": "Total max thrust",
+          "value": "2,400 g"
+        },
+        {
+          "label": "Share of max thrust needed to hover",
+          "value": "29.2 %"
+        },
+        {
+          "label": "Weight you can add and stay at 2:1",
+          "value": "500 g"
+        },
+        {
+          "label": "Per motor for 2:1 (minimum)",
+          "value": "350 g"
+        },
+        {
+          "label": "Per motor for 3:1 (cinematic)",
+          "value": "525 g"
+        },
+        {
+          "label": "Per motor for 5:1 (freestyle)",
+          "value": "875 g"
+        },
+        {
+          "label": "Per motor for 10:1 (racing)",
+          "value": "1,750 g"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Between 3:1 and 5:1 there is a comfortable reserve for smooth cinematic flying, cruising and carrying a camera."
+      ]
+    },
+    {
       "id": "nd-default",
       "tool": "nd",
       "locale": "ro",
@@ -632,7 +1128,204 @@
         "heightM": 100,
         "frontOverlapPct": 75,
         "sideOverlapPct": 65,
-        "areaHa": 1
+        "areaHa": 1,
+        "speedMs": 8,
+        "minutesPerBattery": 25
+      },
+      "rows": [
+        {
+          "label": "GSD",
+          "value": "2,74 cm/px"
+        },
+        {
+          "label": "Înălțime de zbor",
+          "value": "100,0 m"
+        },
+        {
+          "label": "Suprafața acoperită de o fotografie",
+          "value": "150,0 × 100,0 m"
+        },
+        {
+          "label": "Distanța dintre fotografii",
+          "value": "25,0 m"
+        },
+        {
+          "label": "Distanța dintre liniile de zbor",
+          "value": "52,5 m"
+        },
+        {
+          "label": "Fotografii pe hectar (≈)",
+          "value": "8"
+        },
+        {
+          "label": "Fotografii pentru suprafață (≈)",
+          "value": "8"
+        },
+        {
+          "label": "Timp între fotografii",
+          "value": "3,1 s"
+        },
+        {
+          "label": "Lungimea liniilor de zbor (≈)",
+          "value": "0,19 km"
+        },
+        {
+          "label": "Timp pe linii (≈)",
+          "value": "0,4 min"
+        },
+        {
+          "label": "Baterii necesare (≈)",
+          "value": "1"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Estimarea misiunii numără doar liniile de zbor. Întoarcerile, drumul până la zonă și înapoi și marginile se adaugă, așa că planifică o rezervă."
+      ]
+    },
+    {
+      "id": "gsd-target",
+      "tool": "gsd",
+      "locale": "ro",
+      "input": {
+        "camera": "mavic3e",
+        "mode": "gsd",
+        "targetGsdCm": 1.5,
+        "frontOverlapPct": 80,
+        "sideOverlapPct": 70,
+        "areaHa": 12.5,
+        "speedMs": 8,
+        "minutesPerBattery": 25
+      },
+      "rows": [
+        {
+          "label": "GSD",
+          "value": "1,50 cm/px"
+        },
+        {
+          "label": "Înălțime de zbor",
+          "value": "56,1 m"
+        },
+        {
+          "label": "Suprafața acoperită de o fotografie",
+          "value": "79,2 × 59,3 m"
+        },
+        {
+          "label": "Distanța dintre fotografii",
+          "value": "11,9 m"
+        },
+        {
+          "label": "Distanța dintre liniile de zbor",
+          "value": "23,8 m"
+        },
+        {
+          "label": "Fotografii pe hectar (≈)",
+          "value": "35"
+        },
+        {
+          "label": "Fotografii pentru suprafață (≈)",
+          "value": "443"
+        },
+        {
+          "label": "Timp între fotografii",
+          "value": "1,5 s"
+        },
+        {
+          "label": "Lungimea liniilor de zbor (≈)",
+          "value": "5,26 km"
+        },
+        {
+          "label": "Timp pe linii (≈)",
+          "value": "11,0 min"
+        },
+        {
+          "label": "Baterii necesare (≈)",
+          "value": "1"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Valori publicate aproximative — verifică-ți camera",
+        "Estimarea misiunii numără doar liniile de zbor. Întoarcerile, drumul până la zonă și înapoi și marginile se adaugă, așa că planifică o rezervă."
+      ]
+    },
+    {
+      "id": "gsd-mission-40ha",
+      "tool": "gsd",
+      "locale": "ro",
+      "input": {
+        "camera": "phantom4rtk",
+        "mode": "height",
+        "heightM": 100,
+        "frontOverlapPct": 75,
+        "sideOverlapPct": 65,
+        "areaHa": 40,
+        "speedMs": 12,
+        "minutesPerBattery": 18
+      },
+      "rows": [
+        {
+          "label": "GSD",
+          "value": "2,74 cm/px"
+        },
+        {
+          "label": "Înălțime de zbor",
+          "value": "100,0 m"
+        },
+        {
+          "label": "Suprafața acoperită de o fotografie",
+          "value": "150,0 × 100,0 m"
+        },
+        {
+          "label": "Distanța dintre fotografii",
+          "value": "25,0 m"
+        },
+        {
+          "label": "Distanța dintre liniile de zbor",
+          "value": "52,5 m"
+        },
+        {
+          "label": "Fotografii pe hectar (≈)",
+          "value": "8"
+        },
+        {
+          "label": "Fotografii pentru suprafață (≈)",
+          "value": "305"
+        },
+        {
+          "label": "Timp între fotografii",
+          "value": "2,1 s"
+        },
+        {
+          "label": "Lungimea liniilor de zbor (≈)",
+          "value": "7,62 km"
+        },
+        {
+          "label": "Timp pe linii (≈)",
+          "value": "10,6 min"
+        },
+        {
+          "label": "Baterii necesare (≈)",
+          "value": "1"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Estimarea misiunii numără doar liniile de zbor. Întoarcerile, drumul până la zonă și înapoi și marginile se adaugă, așa că planifică o rezervă."
+      ]
+    },
+    {
+      "id": "gsd-no-speed",
+      "tool": "gsd",
+      "locale": "ro",
+      "input": {
+        "camera": "phantom4rtk",
+        "mode": "height",
+        "heightM": 100,
+        "frontOverlapPct": 75,
+        "sideOverlapPct": 65,
+        "areaHa": 1,
+        "minutesPerBattery": 25
       },
       "rows": [
         {
@@ -666,53 +1359,6 @@
       ],
       "message": null,
       "notes": []
-    },
-    {
-      "id": "gsd-target",
-      "tool": "gsd",
-      "locale": "ro",
-      "input": {
-        "camera": "mavic3e",
-        "mode": "gsd",
-        "targetGsdCm": 1.5,
-        "frontOverlapPct": 80,
-        "sideOverlapPct": 70,
-        "areaHa": 12.5
-      },
-      "rows": [
-        {
-          "label": "GSD",
-          "value": "1,50 cm/px"
-        },
-        {
-          "label": "Înălțime de zbor",
-          "value": "56,1 m"
-        },
-        {
-          "label": "Suprafața acoperită de o fotografie",
-          "value": "79,2 × 59,3 m"
-        },
-        {
-          "label": "Distanța dintre fotografii",
-          "value": "11,9 m"
-        },
-        {
-          "label": "Distanța dintre liniile de zbor",
-          "value": "23,8 m"
-        },
-        {
-          "label": "Fotografii pe hectar (≈)",
-          "value": "35"
-        },
-        {
-          "label": "Fotografii pentru suprafață (≈)",
-          "value": "443"
-        }
-      ],
-      "message": null,
-      "notes": [
-        "Valori publicate aproximative — verifică-ți camera"
-      ]
     },
     {
       "id": "gsd-overlap-invalid",
@@ -965,6 +1611,352 @@
       ],
       "message": null,
       "notes": []
+    },
+    {
+      "id": "lipo-default",
+      "tool": "lipo",
+      "locale": "ro",
+      "input": {
+        "capacityMah": 1500,
+        "cells": 6,
+        "chemistry": "lipo",
+        "cRating": 100,
+        "chargeRateC": 1,
+        "packs": 1
+      },
+      "rows": [
+        {
+          "label": "Curentul de încărcare de setat",
+          "value": "1,50 A"
+        },
+        {
+          "label": "Puterea necesară a încărcătorului (≈)",
+          "value": "38 W"
+        },
+        {
+          "label": "Curent continuu maxim (după rata C)",
+          "value": "150,0 A"
+        },
+        {
+          "label": "Tensiune la încărcare completă",
+          "value": "25,20 V"
+        },
+        {
+          "label": "Tensiune nominală",
+          "value": "22,20 V"
+        },
+        {
+          "label": "Tensiune de depozitare",
+          "value": "22,80–23,10 V"
+        },
+        {
+          "label": "Aterizează la aproximativ",
+          "value": "21,00 V"
+        },
+        {
+          "label": "Energie pe acumulator",
+          "value": "33,3 Wh"
+        },
+        {
+          "label": "Transport cu avionul (pe baterie, IATA)",
+          "value": "Până la 100 Wh: bagaj de mână"
+        }
+      ],
+      "message": null,
+      "notes": []
+    },
+    {
+      "id": "lipo-parallel-4s-lihv",
+      "tool": "lipo",
+      "locale": "ro",
+      "input": {
+        "capacityMah": 850,
+        "cells": 4,
+        "chemistry": "lihv",
+        "cRating": 75,
+        "chargeRateC": 2,
+        "packs": 6
+      },
+      "rows": [
+        {
+          "label": "Curentul de încărcare de setat",
+          "value": "10,20 A"
+        },
+        {
+          "label": "Curent de încărcare pe acumulator",
+          "value": "1,70 A"
+        },
+        {
+          "label": "Puterea necesară a încărcătorului (≈)",
+          "value": "177 W"
+        },
+        {
+          "label": "Curent continuu maxim (după rata C)",
+          "value": "63,8 A"
+        },
+        {
+          "label": "Tensiune la încărcare completă",
+          "value": "17,40 V"
+        },
+        {
+          "label": "Tensiune nominală",
+          "value": "15,20 V"
+        },
+        {
+          "label": "Tensiune de depozitare",
+          "value": "15,20–15,40 V"
+        },
+        {
+          "label": "Aterizează la aproximativ",
+          "value": "14,00 V"
+        },
+        {
+          "label": "Energie pe acumulator",
+          "value": "12,9 Wh"
+        },
+        {
+          "label": "Transport cu avionul (pe baterie, IATA)",
+          "value": "Până la 100 Wh: bagaj de mână"
+        },
+        {
+          "label": "Diferența maximă de tensiune între acumulatori înainte de conectare",
+          "value": "0,4 V"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Încărcare în paralel: conectează doar acumulatori cu același număr de celule și capacitate apropiată, verifică mai întâi tensiunea fiecăruia și nu lăsa niciodată încărcarea nesupravegheată."
+      ]
+    },
+    {
+      "id": "lipo-over-160wh",
+      "tool": "lipo",
+      "locale": "ro",
+      "input": {
+        "capacityMah": 8000,
+        "cells": 6,
+        "cRating": 25
+      },
+      "rows": [
+        {
+          "label": "Curentul de încărcare de setat",
+          "value": "8,00 A"
+        },
+        {
+          "label": "Puterea necesară a încărcătorului (≈)",
+          "value": "202 W"
+        },
+        {
+          "label": "Curent continuu maxim (după rata C)",
+          "value": "200,0 A"
+        },
+        {
+          "label": "Tensiune la încărcare completă",
+          "value": "25,20 V"
+        },
+        {
+          "label": "Tensiune nominală",
+          "value": "22,20 V"
+        },
+        {
+          "label": "Tensiune de depozitare",
+          "value": "22,80–23,10 V"
+        },
+        {
+          "label": "Aterizează la aproximativ",
+          "value": "21,00 V"
+        },
+        {
+          "label": "Energie pe acumulator",
+          "value": "177,6 Wh"
+        },
+        {
+          "label": "Transport cu avionul (pe baterie, IATA)",
+          "value": "Peste 160 Wh: interzis pasagerilor"
+        }
+      ],
+      "message": null,
+      "notes": []
+    },
+    {
+      "id": "lipo-rate-invalid",
+      "tool": "lipo",
+      "locale": "ro",
+      "input": {
+        "capacityMah": 1500,
+        "cells": 6,
+        "cRating": 100,
+        "chargeRateC": 8
+      },
+      "rows": [],
+      "message": "Rata de încărcare trebuie să fie peste 0 și cel mult 5C.",
+      "notes": []
+    },
+    {
+      "id": "lipo-packs-invalid",
+      "tool": "lipo",
+      "locale": "ro",
+      "input": {
+        "capacityMah": 1500,
+        "cells": 6,
+        "cRating": 100,
+        "packs": 2.5
+      },
+      "rows": [],
+      "message": "Numărul de acumulatori trebuie să fie un număr întreg între 1 și 12.",
+      "notes": []
+    },
+    {
+      "id": "thrust-default",
+      "tool": "thrust",
+      "locale": "ro",
+      "input": {
+        "thrustPerMotorG": 1500,
+        "motors": 4,
+        "weightG": 650
+      },
+      "rows": [
+        {
+          "label": "Raport tracțiune-greutate",
+          "value": "9,23 : 1"
+        },
+        {
+          "label": "Potrivit pentru",
+          "value": "Freestyle"
+        },
+        {
+          "label": "Tracțiune maximă totală",
+          "value": "6.000 g"
+        },
+        {
+          "label": "Parte din tracțiunea maximă necesară la staționare",
+          "value": "10,8 %"
+        },
+        {
+          "label": "Greutate pe care o poți adăuga rămânând la 2:1",
+          "value": "2.350 g"
+        },
+        {
+          "label": "Pe motor pentru 2:1 (minim)",
+          "value": "325 g"
+        },
+        {
+          "label": "Pe motor pentru 3:1 (cinematic)",
+          "value": "488 g"
+        },
+        {
+          "label": "Pe motor pentru 5:1 (freestyle)",
+          "value": "813 g"
+        },
+        {
+          "label": "Pe motor pentru 10:1 (curse)",
+          "value": "1.625 g"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Între 5:1 și 10:1 este destulă forță pentru figuri de freestyle și redresări rapide."
+      ]
+    },
+    {
+      "id": "thrust-hex-too-low",
+      "tool": "thrust",
+      "locale": "ro",
+      "input": {
+        "thrustPerMotorG": 900,
+        "motors": 6,
+        "weightG": 3200
+      },
+      "rows": [
+        {
+          "label": "Raport tracțiune-greutate",
+          "value": "1,69 : 1"
+        },
+        {
+          "label": "Potrivit pentru",
+          "value": "Prea mic pentru un zbor bun"
+        },
+        {
+          "label": "Tracțiune maximă totală",
+          "value": "5.400 g"
+        },
+        {
+          "label": "Parte din tracțiunea maximă necesară la staționare",
+          "value": "59,3 %"
+        },
+        {
+          "label": "Pe motor pentru 2:1 (minim)",
+          "value": "1.067 g"
+        },
+        {
+          "label": "Pe motor pentru 3:1 (cinematic)",
+          "value": "1.600 g"
+        },
+        {
+          "label": "Pe motor pentru 5:1 (freestyle)",
+          "value": "2.667 g"
+        },
+        {
+          "label": "Pe motor pentru 10:1 (curse)",
+          "value": "5.333 g"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Sub 2:1 aparatul are puțină rezervă de putere sau deloc. Poate decola, dar urcă greu, oprește greu o coborâre și se ține greu pe loc în vânt."
+      ]
+    },
+    {
+      "id": "thrust-cinematic",
+      "tool": "thrust",
+      "locale": "ro",
+      "input": {
+        "thrustPerMotorG": 600,
+        "motors": 4,
+        "weightG": 700
+      },
+      "rows": [
+        {
+          "label": "Raport tracțiune-greutate",
+          "value": "3,43 : 1"
+        },
+        {
+          "label": "Potrivit pentru",
+          "value": "Cinematic și croazieră"
+        },
+        {
+          "label": "Tracțiune maximă totală",
+          "value": "2.400 g"
+        },
+        {
+          "label": "Parte din tracțiunea maximă necesară la staționare",
+          "value": "29,2 %"
+        },
+        {
+          "label": "Greutate pe care o poți adăuga rămânând la 2:1",
+          "value": "500 g"
+        },
+        {
+          "label": "Pe motor pentru 2:1 (minim)",
+          "value": "350 g"
+        },
+        {
+          "label": "Pe motor pentru 3:1 (cinematic)",
+          "value": "525 g"
+        },
+        {
+          "label": "Pe motor pentru 5:1 (freestyle)",
+          "value": "875 g"
+        },
+        {
+          "label": "Pe motor pentru 10:1 (curse)",
+          "value": "1.750 g"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Între 3:1 și 5:1 există o rezervă comodă pentru zbor cinematic lin, croazieră și transportul unei camere."
+      ]
     }
   ]
 }

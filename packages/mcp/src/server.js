@@ -1,11 +1,11 @@
 // MCP server for the drone calculators of fpvdrone.racing: https://fpvdrone.racing/tools
-// Five read-only tools. Every number comes from the core package; this file holds no formulas.
+// Seven read-only tools. Every number comes from the core package; this file holds no formulas.
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { CallToolRequestSchema, ErrorCode, ListToolsRequestSchema, McpError } from '@modelcontextprotocol/sdk/types.js';
-import { cameraPresets, report, LIGHT_EV100, CELL_NOMINAL_V } from 'fpv-calculators';
+import { cameraPresets, report, LIGHT_EV100, CELL_NOMINAL_V, LIPO_CELL } from 'fpv-calculators';
 
 export const SERVER_NAME = 'fpv-calculators';
-export const SERVER_VERSION = '1.0.0';
+export const SERVER_VERSION = '1.1.0';
 export const CATALOG_URL = 'https://fpvdrone.racing/tools';
 
 const number = (description, extra = {}) => ({ type: 'number', description, ...extra });
@@ -39,8 +39,8 @@ const TOOLS = [
     name: 'calculate_gsd',
     key: 'gsd',
     title: 'GSD calculator for drone mapping',
-    when: 'Use when someone plans a mapping or photogrammetry flight and asks for the ground sample distance at a height, the height for a target GSD, the ground footprint of a photo or the spacing between photos and flight lines.',
-    limits: `Give camera_preset or all five camera fields. Presets: ${PRESET_LIST}. focal_mm is the real focal length, not the 35 mm equivalent. Height is above the ground being mapped. GSD is not positional accuracy and the result is not a survey.`,
+    when: 'Use when someone plans a mapping or photogrammetry flight and asks for the ground sample distance at a height, the height for a target GSD, the ground footprint of a photo, the spacing between photos and flight lines, or how long a mapping mission over an area takes and how many batteries it needs.',
+    limits: `Give camera_preset or all five camera fields. Presets: ${PRESET_LIST}. focal_mm is the real focal length, not the 35 mm equivalent. Height is above the ground being mapped. GSD is not positional accuracy and the result is not a survey. The mission estimate counts the flight lines only: turns and the flight to and from the area are not included. Do not invent the speed or the minutes per battery: ask for them.`,
     properties: {
       camera_preset: { type: 'string', enum: PRESET_IDS, description: 'A built-in camera. Leave out to describe the camera with the five fields below.' },
       sensor_width_mm: number('Sensor width in millimetres.', { exclusiveMinimum: 0 }),
@@ -54,11 +54,13 @@ const TOOLS = [
       front_overlap_pct: number('Front overlap in percent, 0 to 94. Default 75.', { minimum: 0, maximum: 94 }),
       side_overlap_pct: number('Side overlap in percent, 0 to 94. Default 65.', { minimum: 0, maximum: 94 }),
       area_ha: number('Area to map in hectares. Default 1.', { minimum: 0 }),
+      speed_ms: number('Flight speed on the lines in metres per second. With minutes_per_battery it adds the mission estimate: time between photos, length of the flight lines, time on the lines and batteries needed.', { exclusiveMinimum: 0 }),
+      minutes_per_battery: number('Usable flight minutes of one battery, with the landing reserve already taken off.', { exclusiveMinimum: 0 }),
     },
     required: ['mode'],
     toInput: (a) => ({
       camera: a.camera_preset ?? { sensorWidthMm: a.sensor_width_mm, sensorHeightMm: a.sensor_height_mm, focalMm: a.focal_mm, imageWidthPx: a.image_width_px, imageHeightPx: a.image_height_px },
-      mode: a.mode, heightM: a.height_m, targetGsdCm: a.target_gsd_cm, frontOverlapPct: a.front_overlap_pct, sideOverlapPct: a.side_overlap_pct, areaHa: a.area_ha,
+      mode: a.mode, heightM: a.height_m, targetGsdCm: a.target_gsd_cm, frontOverlapPct: a.front_overlap_pct, sideOverlapPct: a.side_overlap_pct, areaHa: a.area_ha, speedMs: a.speed_ms, minutesPerBattery: a.minutes_per_battery,
     }),
   },
   {
@@ -112,6 +114,37 @@ const TOOLS = [
     required: ['kv', 'cells', 'prop_inch'],
     toInput: (a) => ({ kv: a.kv, cells: a.cells, cellVoltage: a.cell_voltage, propInch: a.prop_inch }),
   },
+  {
+    name: 'calculate_lipo_battery',
+    key: 'lipo',
+    title: 'LiPo battery calculator',
+    when: 'Use when someone asks what charge current to set for a LiPo pack, how to set the charger for several packs in parallel, what current a pack can deliver for its C rating, what the full, nominal or storage voltage of a pack is, or how many watt-hours it holds for air travel.',
+    limits: 'For LiPo and LiHV packs only. charge_rate_c defaults to 1C; use a higher rate only when the user says the battery maker allows it. The storage, landing and parallel-charging voltages are common rules of thumb, and the air travel line follows IATA guidance for one battery: the battery maker, the charger maker and the airline always come first. It does not judge the health of a pack.',
+    properties: {
+      capacity_mah: number('Capacity of one pack in mAh.', { exclusiveMinimum: 0 }),
+      cells: { type: 'integer', minimum: 1, maximum: 14, description: 'Cells in series: 6 for a 6S pack.' },
+      chemistry: { type: 'string', enum: Object.keys(LIPO_CELL), description: 'lipo (4.20 V per cell full) or lihv (4.35 V). Default lipo.' },
+      c_rating: number('Continuous discharge C rating printed on the pack, for example 100.', { exclusiveMinimum: 0 }),
+      charge_rate_c: number('Charge rate in C, above 0 and at most 5. Default 1.', { exclusiveMinimum: 0, maximum: 5 }),
+      packs: { type: 'integer', minimum: 1, maximum: 12, description: 'Identical packs charged in parallel. Default 1.' },
+    },
+    required: ['capacity_mah', 'cells', 'c_rating'],
+    toInput: (a) => ({ capacityMah: a.capacity_mah, cells: a.cells, chemistry: a.chemistry, cRating: a.c_rating, chargeRateC: a.charge_rate_c, packs: a.packs }),
+  },
+  {
+    name: 'calculate_thrust_to_weight',
+    key: 'thrust',
+    title: 'Thrust-to-weight ratio calculator for drones',
+    when: 'Use when someone asks for the thrust-to-weight ratio of a multirotor, whether motors are strong enough for a build or a payload, what flying style a ratio suits, or how much thrust per motor a weight needs.',
+    limits: 'thrust_per_motor_g is the maximum thrust of one motor with the user\'s propeller and battery, from a thrust table: do not invent it, ask for it. Bench thrust is higher than thrust in flight. The style classes (2:1 minimum, 3:1 cinematic, 5:1 freestyle, 10:1 racing) are rules of thumb, not standards.',
+    properties: {
+      thrust_per_motor_g: number('Maximum thrust of one motor in grams.', { exclusiveMinimum: 0 }),
+      motors: { type: 'integer', minimum: 1, maximum: 12, description: 'Number of motors. Default 4.' },
+      weight_g: number('All-up weight in grams, ready to fly.', { exclusiveMinimum: 0 }),
+    },
+    required: ['thrust_per_motor_g', 'weight_g'],
+    toInput: (a) => ({ thrustPerMotorG: a.thrust_per_motor_g, motors: a.motors, weightG: a.weight_g }),
+  },
 ];
 
 const RESULT_NOTE = 'Returns the result lines rounded as on the web calculator, the unrounded values, the factors that make real results differ and a no-liability note. '
@@ -161,7 +194,7 @@ export function resultText(s) {
   return lines.join('\n');
 }
 
-/** Runs one tool call and shapes the MCP result. Returns undefined for a name that is not one of the five tools. */
+/** Runs one tool call and shapes the MCP result. Returns undefined for a name that is not one of the tools. */
 export function callTool(name, args) {
   const t = byName.get(name);
   if (!t) return undefined;
@@ -186,7 +219,7 @@ export function callTool(name, args) {
 }
 
 /**
- * Creates a server with the five tools. It keeps no state between calls.
+ * Creates a server with the seven tools. It keeps no state between calls.
  * @param {{ onCall?: (event: { tool: string, status: 'ok' | 'error', ms: number }) => void }} [options]
  *   onCall receives the tool name, status and duration only. Arguments and results are never passed to it.
  */
@@ -195,7 +228,7 @@ export function createServer(options = {}) {
     { name: SERVER_NAME, title: 'FPV and drone calculators by fpvdrone.racing', version: SERVER_VERSION, websiteUrl: CATALOG_URL },
     {
       capabilities: { tools: {} },
-      instructions: 'Five deterministic drone calculators: ND filter, GSD, FPV range, flight time and motor KV. Each call only computes numbers from its arguments: nothing is stored, fetched or sent anywhere else. '
+      instructions: 'Seven deterministic drone calculators: ND filter, GSD and mapping mission, FPV range, flight time, motor KV, LiPo battery and thrust-to-weight ratio. Each call only computes numbers from its arguments: nothing is stored, fetched or sent anywhere else. '
         + 'Pass the numbers the user gave and ask for missing required values instead of inventing them. Every result is an estimate for planning: show the user the no-liability note and the factors that apply. '
         + `The same calculators are available as web pages at ${CATALOG_URL}`,
     },

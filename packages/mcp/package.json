@@ -1,7 +1,7 @@
 {
   "name": "fpv-calculators-mcp",
-  "version": "1.0.0",
-  "description": "MCP server for five drone calculators: ND filter, GSD, FPV range, flight time and motor KV. Stdio and Streamable HTTP.",
+  "version": "1.1.0",
+  "description": "MCP server for seven drone calculators: ND filter, GSD, FPV range, flight time, motor KV, LiPo battery and thrust-to-weight. Stdio and Streamable HTTP.",
   "type": "module",
   "license": "MIT",
   "author": "fpvdrone.racing (https://fpvdrone.racing/)",

@@ -54,3 +54,33 @@ export function flightPlan(c: CameraSpec, heightM: number, frontOverlap: number,
   const lineSpacingM = fp.widthM * (1 - sideOverlap);
   return { photoSpacingM, lineSpacingM, photosPerHectare: 10_000 / (photoSpacingM * lineSpacingM) };
 }
+
+export interface MissionEstimate {
+  pathKm: number; // length of the flight lines over the area
+  flightMin: number; // time on the lines at the given speed
+  photoIntervalS: number; // time between shots
+  batteries: number; // whole batteries, by usable minutes per battery
+}
+
+/**
+ * Rough mission size for an area. Path length = area ÷ line spacing; turns between lines,
+ * the flight to and from the area and edge margins are NOT included.
+ */
+export function missionEstimate(
+  areaHa: number,
+  plan: FlightPlan,
+  speedMs: number,
+  minutesPerBattery: number,
+): MissionEstimate {
+  if (!(areaHa > 0)) throw new RangeError("area must be > 0");
+  if (!(speedMs > 0)) throw new RangeError("speed must be > 0");
+  if (!(minutesPerBattery > 0)) throw new RangeError("minutes per battery must be > 0");
+  const pathM = (areaHa * 10_000) / plan.lineSpacingM;
+  const flightMin = pathM / speedMs / 60;
+  return {
+    pathKm: pathM / 1000,
+    flightMin,
+    photoIntervalS: plan.photoSpacingM / speedMs,
+    batteries: Math.ceil(flightMin / minutesPerBattery - 1e-9),
+  };
+}

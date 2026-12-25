@@ -67,7 +67,16 @@ export const LABELS = {
       "lineSpacing": "Distance between flight lines",
       "perHectare": "Photos per hectare (≈)",
       "photosTotal": "Photos for the area (≈)",
-      "overlapInvalid": "Overlap must be between 0 and 94 %."
+      "overlapInvalid": "Overlap must be between 0 and 94 %.",
+      "speed": "Flight speed (m/s)",
+      "speedHint": "Leave empty to skip the mission estimate",
+      "batteryMin": "Usable minutes per battery",
+      "batteryMinHint": "With your landing reserve taken off",
+      "photoInterval": "Time between photos",
+      "pathLength": "Flight lines length (≈)",
+      "missionTime": "Time on the lines (≈)",
+      "batteries": "Batteries needed (≈)",
+      "missionNote": "The mission estimate counts the flight lines only. Turns, the flight to and from the area and edge margins come on top, so plan a reserve."
     },
     "range": {
       "frequency": "Frequency",
@@ -137,6 +146,76 @@ export const LABELS = {
       "tipMs": "Propeller tip speed",
       "tipKmh": "Propeller tip speed (km/h)",
       "mach": "Share of the speed of sound"
+    },
+    "lipo": {
+      "capacity": "Battery capacity (mAh)",
+      "capacityHint": "Of one pack, from the label",
+      "cells": "Cells in series",
+      "chemistry": "Chemistry",
+      "chem": {
+        "lipo": "LiPo (4.20 V full)",
+        "lihv": "LiHV (4.35 V full)"
+      },
+      "cRating": "Discharge C rating",
+      "cRatingHint": "Continuous rating printed on the pack",
+      "chargeRate": "Charge rate (C)",
+      "chargeRateHint": "1C unless the maker allows more",
+      "packs": "Packs charged in parallel",
+      "packsHint": "1 for a single pack; same cell count and capacity only",
+      "rateInvalid": "Charge rate must be above 0 and at most 5C.",
+      "packsInvalid": "Packs must be a whole number from 1 to 12.",
+      "resultsHeading": "Result",
+      "chargeCurrent": "Charge current to set",
+      "chargeCurrentOne": "Charge current per pack",
+      "chargerPower": "Charger power needed (≈)",
+      "maxCurrent": "Max continuous current (by C rating)",
+      "fullVoltage": "Full charge voltage",
+      "nominalVoltage": "Nominal voltage",
+      "storageVoltage": "Storage voltage",
+      "landVoltage": "Land at about",
+      "energy": "Energy per pack",
+      "air": "Air travel (per battery, IATA)",
+      "airClass": {
+        "free": "Up to 100 Wh: carry-on",
+        "approval": "100–160 Wh: airline approval needed",
+        "forbidden": "Over 160 Wh: not allowed for passengers"
+      },
+      "parallelDiff": "Max voltage gap between packs before connecting",
+      "parallelNote": "Parallel charging: join only packs with the same cell count and similar capacity, check every pack's voltage first, and never leave the charge unattended."
+    },
+    "thrust": {
+      "thrust": "Max thrust per motor (g)",
+      "thrustHint": "From the motor's thrust table, with your propeller and battery",
+      "motors": "Number of motors",
+      "weight": "All-up weight (g)",
+      "weightHint": "Ready to fly: battery, camera, props, everything",
+      "resultsHeading": "Result",
+      "ratio": "Thrust-to-weight ratio",
+      "verdict": "Fits",
+      "total": "Total max thrust",
+      "hover": "Share of max thrust needed to hover",
+      "spare": "Weight you can add and stay at 2:1",
+      "class": {
+        "tooLow": "Too low to fly well",
+        "minimum": "Slow cruising only",
+        "cinematic": "Cinematic and cruising",
+        "freestyle": "Freestyle",
+        "racing": "Racing"
+      },
+      "advice": {
+        "tooLow": "Below 2:1 the craft has little or no power in reserve. It may lift off, but it will struggle to climb, stop a descent or hold position in wind.",
+        "minimum": "Between 2:1 and 3:1 the craft flies, with a small reserve. Good enough for gentle cruising with a light load; add weight carefully.",
+        "cinematic": "Between 3:1 and 5:1 there is a comfortable reserve for smooth cinematic flying, cruising and carrying a camera.",
+        "freestyle": "Between 5:1 and 10:1 there is plenty of punch for freestyle tricks and fast recoveries.",
+        "racing": "At 10:1 and above the craft accelerates very hard. This is racing territory and needs a fine throttle hand."
+      },
+      "needHeading": "Max thrust per motor needed for this weight",
+      "need": {
+        "minimum": "Per motor for 2:1 (minimum)",
+        "cinematic": "Per motor for 3:1 (cinematic)",
+        "freestyle": "Per motor for 5:1 (freestyle)",
+        "racing": "Per motor for 10:1 (racing)"
+      }
     }
   },
   "ro": {
@@ -206,7 +285,16 @@ export const LABELS = {
       "lineSpacing": "Distanța dintre liniile de zbor",
       "perHectare": "Fotografii pe hectar (≈)",
       "photosTotal": "Fotografii pentru suprafață (≈)",
-      "overlapInvalid": "Suprapunerea trebuie să fie între 0 și 94 %."
+      "overlapInvalid": "Suprapunerea trebuie să fie între 0 și 94 %.",
+      "speed": "Viteza de zbor (m/s)",
+      "speedHint": "Lasă gol ca să sari peste estimarea misiunii",
+      "batteryMin": "Minute utilizabile pe baterie",
+      "batteryMinHint": "După ce ai scăzut rezerva de aterizare",
+      "photoInterval": "Timp între fotografii",
+      "pathLength": "Lungimea liniilor de zbor (≈)",
+      "missionTime": "Timp pe linii (≈)",
+      "batteries": "Baterii necesare (≈)",
+      "missionNote": "Estimarea misiunii numără doar liniile de zbor. Întoarcerile, drumul până la zonă și înapoi și marginile se adaugă, așa că planifică o rezervă."
     },
     "range": {
       "frequency": "Frecvența",
@@ -276,6 +364,76 @@ export const LABELS = {
       "tipMs": "Viteza vârfului elicei",
       "tipKmh": "Viteza vârfului elicei (km/h)",
       "mach": "Procent din viteza sunetului"
+    },
+    "lipo": {
+      "capacity": "Capacitatea bateriei (mAh)",
+      "capacityHint": "A unui acumulator, de pe etichetă",
+      "cells": "Celule în serie",
+      "chemistry": "Chimie",
+      "chem": {
+        "lipo": "LiPo (4,20 V încărcat)",
+        "lihv": "LiHV (4,35 V încărcat)"
+      },
+      "cRating": "Rata de descărcare (C)",
+      "cRatingHint": "Valoarea continuă scrisă pe acumulator",
+      "chargeRate": "Rata de încărcare (C)",
+      "chargeRateHint": "1C, dacă producătorul nu permite mai mult",
+      "packs": "Acumulatori încărcați în paralel",
+      "packsHint": "1 pentru un singur acumulator; doar cu același număr de celule și aceeași capacitate",
+      "rateInvalid": "Rata de încărcare trebuie să fie peste 0 și cel mult 5C.",
+      "packsInvalid": "Numărul de acumulatori trebuie să fie un număr întreg între 1 și 12.",
+      "resultsHeading": "Rezultat",
+      "chargeCurrent": "Curentul de încărcare de setat",
+      "chargeCurrentOne": "Curent de încărcare pe acumulator",
+      "chargerPower": "Puterea necesară a încărcătorului (≈)",
+      "maxCurrent": "Curent continuu maxim (după rata C)",
+      "fullVoltage": "Tensiune la încărcare completă",
+      "nominalVoltage": "Tensiune nominală",
+      "storageVoltage": "Tensiune de depozitare",
+      "landVoltage": "Aterizează la aproximativ",
+      "energy": "Energie pe acumulator",
+      "air": "Transport cu avionul (pe baterie, IATA)",
+      "airClass": {
+        "free": "Până la 100 Wh: bagaj de mână",
+        "approval": "100–160 Wh: e nevoie de aprobarea companiei aeriene",
+        "forbidden": "Peste 160 Wh: interzis pasagerilor"
+      },
+      "parallelDiff": "Diferența maximă de tensiune între acumulatori înainte de conectare",
+      "parallelNote": "Încărcare în paralel: conectează doar acumulatori cu același număr de celule și capacitate apropiată, verifică mai întâi tensiunea fiecăruia și nu lăsa niciodată încărcarea nesupravegheată."
+    },
+    "thrust": {
+      "thrust": "Tracțiune maximă pe motor (g)",
+      "thrustHint": "Din tabelul de tracțiune al motorului, cu elicea și bateria ta",
+      "motors": "Număr de motoare",
+      "weight": "Greutate totală (g)",
+      "weightHint": "Gata de zbor: baterie, cameră, elice, tot",
+      "resultsHeading": "Rezultat",
+      "ratio": "Raport tracțiune-greutate",
+      "verdict": "Potrivit pentru",
+      "total": "Tracțiune maximă totală",
+      "hover": "Parte din tracțiunea maximă necesară la staționare",
+      "spare": "Greutate pe care o poți adăuga rămânând la 2:1",
+      "class": {
+        "tooLow": "Prea mic pentru un zbor bun",
+        "minimum": "Doar zbor lent de croazieră",
+        "cinematic": "Cinematic și croazieră",
+        "freestyle": "Freestyle",
+        "racing": "Curse"
+      },
+      "advice": {
+        "tooLow": "Sub 2:1 aparatul are puțină rezervă de putere sau deloc. Poate decola, dar urcă greu, oprește greu o coborâre și se ține greu pe loc în vânt.",
+        "minimum": "Între 2:1 și 3:1 aparatul zboară, cu o rezervă mică. Suficient pentru croazieră lină cu sarcină ușoară; adaugă greutate cu grijă.",
+        "cinematic": "Între 3:1 și 5:1 există o rezervă comodă pentru zbor cinematic lin, croazieră și transportul unei camere.",
+        "freestyle": "Între 5:1 și 10:1 este destulă forță pentru figuri de freestyle și redresări rapide.",
+        "racing": "De la 10:1 în sus aparatul accelerează foarte puternic. Este zona curselor și cere o mână fină pe accelerație."
+      },
+      "needHeading": "Tracțiunea maximă pe motor necesară pentru această greutate",
+      "need": {
+        "minimum": "Pe motor pentru 2:1 (minim)",
+        "cinematic": "Pe motor pentru 3:1 (cinematic)",
+        "freestyle": "Pe motor pentru 5:1 (freestyle)",
+        "racing": "Pe motor pentru 10:1 (curse)"
+      }
     }
   }
 } as const;
