@@ -1,0 +1,88 @@
+# FPV and drone calculators
+
+Five calculators for drone pilots, as plain TypeScript functions with tests. This is the maths behind the free calculators at [fpvdrone.racing/tools](https://fpvdrone.racing/tools), published so anyone can read it, check it and reuse it.
+
+| Calculator | What it answers | Online version |
+|---|---|---|
+| ND filter | Which ND filter gives the shutter speed of the 180° rule at your frame rate | [open](https://fpvdrone.racing/tools/nd-filter-calculator) |
+| GSD | Ground sample distance for a camera and flight height, the height for a target GSD, photo footprint and spacing for your overlap | [open](https://fpvdrone.racing/tools/gsd-calculator) |
+| FPV range | Theoretical line-of-sight range from frequency, power, antennas and receiver sensitivity, with Fresnel zone and EIRP | [open](https://fpvdrone.racing/tools/fpv-range-calculator) |
+| Flight time | Minutes in the air from battery capacity and average current, or from weight and hover efficiency | [open](https://fpvdrone.racing/tools/flight-time-calculator) |
+| Motor KV | No-load RPM from KV and voltage, propeller tip speed and its share of the speed of sound | [open](https://fpvdrone.racing/tools/motor-kv-calculator) |
+
+Texts and number formats are available in English and Romanian, the two languages of the site.
+
+## Estimates only
+
+Every result is an estimate for planning. Real flights differ: light changes, batteries age, terrain and interference shorten radio range, and so on. Each calculator returns the list of factors that change the real result and a short no-liability note, and any app built on this code should show them next to the numbers, as the site does.
+
+The range calculator gives a theoretical figure, not a safe flying distance. It does not check the power limits of your country. The GSD calculator is not a survey. fpvdrone.racing accepts no liability for decisions or results based on these numbers.
+
+## Use it
+
+The package is not on npm. Clone the repository and build the core:
+
+```sh
+git clone https://github.com/fpvdroneracing/fpv-calculators.git
+cd fpv-calculators/packages/core
+npm install
+npm run build
+cd ../..
+node examples/all.mjs
+```
+
+```js
+import { report } from "./packages/core/dist/index.js";
+
+const r = report("kv", { kv: 1950, cells: 6, propInch: 5 });
+for (const row of r.rows) console.log(`${row.label}: ${row.value}`);
+console.log(r.disclaimer);
+```
+
+Output:
+
+```
+Pack voltage: 25.20 V
+No-load RPM: 49,140 RPM
+Propeller tip speed: 326.8 m/s
+Propeller tip speed (km/h): 1,176 km/h
+Share of the speed of sound: 95.3 %
+This calculator gives an estimate for comparison and planning only, not a measured value. Check your motor and propeller makers' limits. fpvdrone.racing accepts no liability for decisions or results based on these numbers.
+```
+
+`report(tool, input, locale)` checks the input, runs the maths and returns the values, the formatted lines, the factors and the note. `tool` is `"nd"`, `"gsd"`, `"range"`, `"flight"` or `"kv"`; `locale` is `"en"` (default) or `"ro"`. If the input is not valid, `ok` is `false` and `message` says what to fix; no number is returned.
+
+The lower layers are exported too:
+
+- `computeNd`, `computeGsd`, `computeRange`, `computeFlight`, `computeKv` return raw values without rounding.
+- The single formulas (`targetShutter`, `pickNd`, `gsdCm`, `heightForGsd`, `flightPlan`, `fsplDb`, `maxRangeKm`, `fresnelMidRadiusM`, `eirpMw`, `flightMinutes`, `hoverCurrentA`, `noLoadRpm`, `tipSpeedMs` and others) are pure functions with no dependencies.
+- `cameraPresets` holds four DJI cameras for the GSD calculator. Three of them carry `approximate: true`: DJI does not publish their real focal length, so the value comes from photo metadata in published tests. Check your own camera.
+
+Inputs for each calculator are described by the types in [`packages/core/src/compute.ts`](packages/core/src/compute.ts). The formulas and their sources are in [`docs/formulas.md`](docs/formulas.md).
+
+## How the numbers are checked
+
+```sh
+cd packages/core
+npm test
+```
+
+- `src/calculators.test.ts` checks the formulas against published reference values: the Pix4D worked example for GSD, free-space path loss figures including a Campbell Scientific example, the Sunny 16 rule and others.
+- `test/site.test.ts` compares the package with the live calculators. `test/site-fixtures.json` holds the result lines that fpvdrone.racing showed for 14 inputs in each language; the package must return the same lines, character for character.
+- `test/compute.test.ts` covers the input checks.
+
+## What is in the repository
+
+```
+packages/core/   the calculators (TypeScript, no runtime dependencies)
+examples/        one script that runs all five
+docs/            formulas and sources
+```
+
+## Privacy
+
+The code runs where you run it. It makes no network requests, reads no files and stores nothing.
+
+## Licence
+
+[MIT](LICENSE). The regulatory notes for radio bands were checked on 12 December 2026 against CEPT ERC/REC 70-03 and ANCOM RO-IR 01; rules change and differ by country, so check the ones that apply where you fly.

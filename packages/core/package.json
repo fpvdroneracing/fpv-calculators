@@ -1,0 +1,24 @@
+{
+  "name": "fpv-calculators",
+  "version": "1.0.0",
+  "description": "Five drone calculators as pure functions: ND filter, GSD, FPV range, flight time and motor KV. The same maths as fpvdrone.racing/tools.",
+  "type": "module",
+  "license": "MIT",
+  "author": "fpvdrone.racing (https://fpvdrone.racing/)",
+  "homepage": "https://fpvdrone.racing/tools",
+  "repository": { "type": "git", "url": "git+https://github.com/fpvdroneracing/fpv-calculators.git", "directory": "packages/core" },
+  "bugs": "https://github.com/fpvdroneracing/fpv-calculators/issues",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "keywords": ["fpv", "drone", "calculator", "nd-filter", "gsd", "link-budget", "flight-time", "motor-kv"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": { "typescript": "6.0.3", "vitest": "4.1.9" }
+}

@@ -1,0 +1,970 @@
+{
+  "source": "Result lines shown by the calculators on fpvdrone.racing/tools for these inputs",
+  "captured": "2026-12-25",
+  "cases": [
+    {
+      "id": "nd-default",
+      "tool": "nd",
+      "locale": "en",
+      "input": {
+        "mode": "known",
+        "fps": 30,
+        "angle": 180,
+        "shutterDenominator": 2000
+      },
+      "rows": [
+        {
+          "label": "Target shutter speed",
+          "value": "1/60"
+        },
+        {
+          "label": "Stops of light to remove",
+          "value": "5.1 stops"
+        },
+        {
+          "label": "Recommended filter",
+          "value": "ND32 — 5 stops"
+        },
+        {
+          "label": "Shutter speed with this filter",
+          "value": "1/63"
+        },
+        {
+          "label": "Weaker filter",
+          "value": "ND16 — 4 stops"
+        },
+        {
+          "label": "Stronger filter",
+          "value": "ND64 — 6 stops"
+        }
+      ],
+      "message": null,
+      "notes": []
+    },
+    {
+      "id": "nd-light",
+      "tool": "nd",
+      "locale": "en",
+      "input": {
+        "mode": "light",
+        "fps": 30,
+        "angle": 180,
+        "light": "sun",
+        "aperture": 2.8,
+        "iso": 100
+      },
+      "rows": [
+        {
+          "label": "Target shutter speed",
+          "value": "1/60"
+        },
+        {
+          "label": "Estimated shutter without a filter",
+          "value": "1/4180"
+        },
+        {
+          "label": "Stops of light to remove",
+          "value": "6.1 stops"
+        },
+        {
+          "label": "Recommended filter",
+          "value": "ND64 — 6 stops"
+        },
+        {
+          "label": "Shutter speed with this filter",
+          "value": "1/65"
+        },
+        {
+          "label": "Weaker filter",
+          "value": "ND32 — 5 stops"
+        },
+        {
+          "label": "Stronger filter",
+          "value": "ND128 — 7 stops"
+        }
+      ],
+      "message": null,
+      "notes": []
+    },
+    {
+      "id": "nd-24fps-slow",
+      "tool": "nd",
+      "locale": "en",
+      "input": {
+        "mode": "known",
+        "fps": 24,
+        "shutterDenominator": 50
+      },
+      "rows": [
+        {
+          "label": "Target shutter speed",
+          "value": "1/48"
+        },
+        {
+          "label": "Stops of light to remove",
+          "value": "0.1 stops"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "No ND filter needed: your shutter is already within a third of a stop of the target."
+      ]
+    },
+    {
+      "id": "nd-snow-iso400",
+      "tool": "nd",
+      "locale": "en",
+      "input": {
+        "mode": "light",
+        "fps": 24,
+        "light": "snow",
+        "aperture": 1.7,
+        "iso": 400
+      },
+      "rows": [
+        {
+          "label": "Target shutter speed",
+          "value": "1/48"
+        },
+        {
+          "label": "Estimated shutter without a filter",
+          "value": "1/90707"
+        },
+        {
+          "label": "Stops of light to remove",
+          "value": "10.9 stops"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "More than ND1000 is needed. Stack filters or lower the frame rate."
+      ]
+    },
+    {
+      "id": "gsd-default",
+      "tool": "gsd",
+      "locale": "en",
+      "input": {
+        "camera": "phantom4rtk",
+        "mode": "height",
+        "heightM": 100,
+        "frontOverlapPct": 75,
+        "sideOverlapPct": 65,
+        "areaHa": 1
+      },
+      "rows": [
+        {
+          "label": "GSD",
+          "value": "2.74 cm/px"
+        },
+        {
+          "label": "Flight height",
+          "value": "100.0 m"
+        },
+        {
+          "label": "Photo footprint on the ground",
+          "value": "150.0 × 100.0 m"
+        },
+        {
+          "label": "Distance between photos",
+          "value": "25.0 m"
+        },
+        {
+          "label": "Distance between flight lines",
+          "value": "52.5 m"
+        },
+        {
+          "label": "Photos per hectare (≈)",
+          "value": "8"
+        },
+        {
+          "label": "Photos for the area (≈)",
+          "value": "8"
+        }
+      ],
+      "message": null,
+      "notes": []
+    },
+    {
+      "id": "gsd-target",
+      "tool": "gsd",
+      "locale": "en",
+      "input": {
+        "camera": "mavic3e",
+        "mode": "gsd",
+        "targetGsdCm": 1.5,
+        "frontOverlapPct": 80,
+        "sideOverlapPct": 70,
+        "areaHa": 12.5
+      },
+      "rows": [
+        {
+          "label": "GSD",
+          "value": "1.50 cm/px"
+        },
+        {
+          "label": "Flight height",
+          "value": "56.1 m"
+        },
+        {
+          "label": "Photo footprint on the ground",
+          "value": "79.2 × 59.3 m"
+        },
+        {
+          "label": "Distance between photos",
+          "value": "11.9 m"
+        },
+        {
+          "label": "Distance between flight lines",
+          "value": "23.8 m"
+        },
+        {
+          "label": "Photos per hectare (≈)",
+          "value": "35"
+        },
+        {
+          "label": "Photos for the area (≈)",
+          "value": "443"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Approximate published values — check your camera"
+      ]
+    },
+    {
+      "id": "gsd-overlap-invalid",
+      "tool": "gsd",
+      "locale": "en",
+      "input": {
+        "camera": "phantom4rtk",
+        "mode": "height",
+        "heightM": 100,
+        "frontOverlapPct": 97
+      },
+      "rows": [],
+      "message": "Overlap must be between 0 and 94 %.",
+      "notes": []
+    },
+    {
+      "id": "range-default",
+      "tool": "range",
+      "locale": "en",
+      "input": {
+        "freqMhz": 5800,
+        "txPowerMw": 25,
+        "txGainDbi": 2,
+        "rxGainDbi": 2,
+        "rxSensitivityDbm": -90,
+        "fadeMarginDb": 10
+      },
+      "rows": [
+        {
+          "label": "Allowed path loss",
+          "value": "98.0 dB"
+        },
+        {
+          "label": "Theoretical line-of-sight range",
+          "value": "0.33 km (≈ 326 m)"
+        },
+        {
+          "label": "First Fresnel zone radius at mid-path",
+          "value": "2.1 m"
+        },
+        {
+          "label": "60 % of that radius (keep this clear)",
+          "value": "1.2 m"
+        },
+        {
+          "label": "EIRP",
+          "value": "39.6 mW"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "EU (CEPT ERC/REC 70-03) and Romania (ANCOM): 5725–5875 MHz short-range devices may radiate up to 25 mW EIRP without a licence. Check your national rules."
+      ]
+    },
+    {
+      "id": "range-2400-600mw",
+      "tool": "range",
+      "locale": "en",
+      "input": {
+        "freqMhz": 2400,
+        "txPowerMw": 600,
+        "txGainDbi": 5,
+        "rxGainDbi": 2,
+        "rxSensitivityDbm": -105,
+        "fadeMarginDb": 20
+      },
+      "rows": [
+        {
+          "label": "Allowed path loss",
+          "value": "119.8 dB"
+        },
+        {
+          "label": "Theoretical line-of-sight range",
+          "value": "9.69 km"
+        },
+        {
+          "label": "First Fresnel zone radius at mid-path",
+          "value": "17.4 m"
+        },
+        {
+          "label": "60 % of that radius (keep this clear)",
+          "value": "10.4 m"
+        },
+        {
+          "label": "EIRP",
+          "value": "1,897 mW"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "EU and Romania: 2400–2483.5 MHz non-specific short-range devices up to 10 mW EIRP; CEPT allows up to 100 mW EIRP for wideband data systems with adaptive access (ERC/REC 70-03 Annex 3). Check your national rules."
+      ]
+    },
+    {
+      "id": "flight-default",
+      "tool": "flight",
+      "locale": "en",
+      "input": {
+        "mode": "current",
+        "capacityMah": 1300,
+        "cells": 6,
+        "chemistry": "lipo",
+        "usablePct": 80,
+        "avgCurrentA": 20
+      },
+      "rows": [
+        {
+          "label": "Flight time",
+          "value": "3.1 min"
+        },
+        {
+          "label": "Flight time (mm:ss)",
+          "value": "3:07 min:s"
+        },
+        {
+          "label": "Pack nominal voltage",
+          "value": "22.2 V"
+        },
+        {
+          "label": "Energy",
+          "value": "28.9 Wh"
+        },
+        {
+          "label": "Current used",
+          "value": "20.0 A"
+        }
+      ],
+      "message": null,
+      "notes": []
+    },
+    {
+      "id": "flight-weight",
+      "tool": "flight",
+      "locale": "en",
+      "input": {
+        "mode": "weight",
+        "capacityMah": 3000,
+        "cells": 4,
+        "chemistry": "liion",
+        "usablePct": 80,
+        "weightG": 650,
+        "efficiencyGPerW": 6.5
+      },
+      "rows": [
+        {
+          "label": "Flight time",
+          "value": "20.7 min"
+        },
+        {
+          "label": "Flight time (mm:ss)",
+          "value": "20:44 min:s"
+        },
+        {
+          "label": "Pack nominal voltage",
+          "value": "14.4 V"
+        },
+        {
+          "label": "Energy",
+          "value": "43.2 Wh"
+        },
+        {
+          "label": "Current used",
+          "value": "6.9 A"
+        }
+      ],
+      "message": null,
+      "notes": []
+    },
+    {
+      "id": "flight-usable-invalid",
+      "tool": "flight",
+      "locale": "en",
+      "input": {
+        "mode": "current",
+        "capacityMah": 1300,
+        "cells": 6,
+        "usablePct": 5,
+        "avgCurrentA": 20
+      },
+      "rows": [],
+      "message": "Usable capacity must be between 10 and 100 %.",
+      "notes": []
+    },
+    {
+      "id": "kv-default",
+      "tool": "kv",
+      "locale": "en",
+      "input": {
+        "kv": 1950,
+        "cells": 6,
+        "cellVoltage": 4.2,
+        "propInch": 5
+      },
+      "rows": [
+        {
+          "label": "Pack voltage",
+          "value": "25.20 V"
+        },
+        {
+          "label": "No-load RPM",
+          "value": "49,140 RPM"
+        },
+        {
+          "label": "Propeller tip speed",
+          "value": "326.8 m/s"
+        },
+        {
+          "label": "Propeller tip speed (km/h)",
+          "value": "1,176 km/h"
+        },
+        {
+          "label": "Share of the speed of sound",
+          "value": "95.3 %"
+        }
+      ],
+      "message": null,
+      "notes": []
+    },
+    {
+      "id": "kv-4s-7inch",
+      "tool": "kv",
+      "locale": "en",
+      "input": {
+        "kv": 2400,
+        "cells": 4,
+        "cellVoltage": 3.7,
+        "propInch": 7
+      },
+      "rows": [
+        {
+          "label": "Pack voltage",
+          "value": "14.80 V"
+        },
+        {
+          "label": "No-load RPM",
+          "value": "35,520 RPM"
+        },
+        {
+          "label": "Propeller tip speed",
+          "value": "330.7 m/s"
+        },
+        {
+          "label": "Propeller tip speed (km/h)",
+          "value": "1,190 km/h"
+        },
+        {
+          "label": "Share of the speed of sound",
+          "value": "96.4 %"
+        }
+      ],
+      "message": null,
+      "notes": []
+    },
+    {
+      "id": "nd-default",
+      "tool": "nd",
+      "locale": "ro",
+      "input": {
+        "mode": "known",
+        "fps": 30,
+        "angle": 180,
+        "shutterDenominator": 2000
+      },
+      "rows": [
+        {
+          "label": "Timp de expunere țintă",
+          "value": "1/60"
+        },
+        {
+          "label": "Stopuri de lumină de eliminat",
+          "value": "5,1 stopuri"
+        },
+        {
+          "label": "Filtru recomandat",
+          "value": "ND32 — 5 stopuri"
+        },
+        {
+          "label": "Timp de expunere cu acest filtru",
+          "value": "1/63"
+        },
+        {
+          "label": "Filtru mai slab",
+          "value": "ND16 — 4 stopuri"
+        },
+        {
+          "label": "Filtru mai puternic",
+          "value": "ND64 — 6 stopuri"
+        }
+      ],
+      "message": null,
+      "notes": []
+    },
+    {
+      "id": "nd-light",
+      "tool": "nd",
+      "locale": "ro",
+      "input": {
+        "mode": "light",
+        "fps": 30,
+        "angle": 180,
+        "light": "sun",
+        "aperture": 2.8,
+        "iso": 100
+      },
+      "rows": [
+        {
+          "label": "Timp de expunere țintă",
+          "value": "1/60"
+        },
+        {
+          "label": "Timp de expunere estimat fără filtru",
+          "value": "1/4180"
+        },
+        {
+          "label": "Stopuri de lumină de eliminat",
+          "value": "6,1 stopuri"
+        },
+        {
+          "label": "Filtru recomandat",
+          "value": "ND64 — 6 stopuri"
+        },
+        {
+          "label": "Timp de expunere cu acest filtru",
+          "value": "1/65"
+        },
+        {
+          "label": "Filtru mai slab",
+          "value": "ND32 — 5 stopuri"
+        },
+        {
+          "label": "Filtru mai puternic",
+          "value": "ND128 — 7 stopuri"
+        }
+      ],
+      "message": null,
+      "notes": []
+    },
+    {
+      "id": "nd-24fps-slow",
+      "tool": "nd",
+      "locale": "ro",
+      "input": {
+        "mode": "known",
+        "fps": 24,
+        "shutterDenominator": 50
+      },
+      "rows": [
+        {
+          "label": "Timp de expunere țintă",
+          "value": "1/48"
+        },
+        {
+          "label": "Stopuri de lumină de eliminat",
+          "value": "0,1 stopuri"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Nu ai nevoie de filtru ND: timpul tău de expunere este deja la o treime de stop de țintă."
+      ]
+    },
+    {
+      "id": "nd-snow-iso400",
+      "tool": "nd",
+      "locale": "ro",
+      "input": {
+        "mode": "light",
+        "fps": 24,
+        "light": "snow",
+        "aperture": 1.7,
+        "iso": 400
+      },
+      "rows": [
+        {
+          "label": "Timp de expunere țintă",
+          "value": "1/48"
+        },
+        {
+          "label": "Timp de expunere estimat fără filtru",
+          "value": "1/90707"
+        },
+        {
+          "label": "Stopuri de lumină de eliminat",
+          "value": "10,9 stopuri"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Ai nevoie de mai mult de ND1000. Combină filtre sau scade rata de cadre."
+      ]
+    },
+    {
+      "id": "gsd-default",
+      "tool": "gsd",
+      "locale": "ro",
+      "input": {
+        "camera": "phantom4rtk",
+        "mode": "height",
+        "heightM": 100,
+        "frontOverlapPct": 75,
+        "sideOverlapPct": 65,
+        "areaHa": 1
+      },
+      "rows": [
+        {
+          "label": "GSD",
+          "value": "2,74 cm/px"
+        },
+        {
+          "label": "Înălțime de zbor",
+          "value": "100,0 m"
+        },
+        {
+          "label": "Suprafața acoperită de o fotografie",
+          "value": "150,0 × 100,0 m"
+        },
+        {
+          "label": "Distanța dintre fotografii",
+          "value": "25,0 m"
+        },
+        {
+          "label": "Distanța dintre liniile de zbor",
+          "value": "52,5 m"
+        },
+        {
+          "label": "Fotografii pe hectar (≈)",
+          "value": "8"
+        },
+        {
+          "label": "Fotografii pentru suprafață (≈)",
+          "value": "8"
+        }
+      ],
+      "message": null,
+      "notes": []
+    },
+    {
+      "id": "gsd-target",
+      "tool": "gsd",
+      "locale": "ro",
+      "input": {
+        "camera": "mavic3e",
+        "mode": "gsd",
+        "targetGsdCm": 1.5,
+        "frontOverlapPct": 80,
+        "sideOverlapPct": 70,
+        "areaHa": 12.5
+      },
+      "rows": [
+        {
+          "label": "GSD",
+          "value": "1,50 cm/px"
+        },
+        {
+          "label": "Înălțime de zbor",
+          "value": "56,1 m"
+        },
+        {
+          "label": "Suprafața acoperită de o fotografie",
+          "value": "79,2 × 59,3 m"
+        },
+        {
+          "label": "Distanța dintre fotografii",
+          "value": "11,9 m"
+        },
+        {
+          "label": "Distanța dintre liniile de zbor",
+          "value": "23,8 m"
+        },
+        {
+          "label": "Fotografii pe hectar (≈)",
+          "value": "35"
+        },
+        {
+          "label": "Fotografii pentru suprafață (≈)",
+          "value": "443"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Valori publicate aproximative — verifică-ți camera"
+      ]
+    },
+    {
+      "id": "gsd-overlap-invalid",
+      "tool": "gsd",
+      "locale": "ro",
+      "input": {
+        "camera": "phantom4rtk",
+        "mode": "height",
+        "heightM": 100,
+        "frontOverlapPct": 97
+      },
+      "rows": [],
+      "message": "Suprapunerea trebuie să fie între 0 și 94 %.",
+      "notes": []
+    },
+    {
+      "id": "range-default",
+      "tool": "range",
+      "locale": "ro",
+      "input": {
+        "freqMhz": 5800,
+        "txPowerMw": 25,
+        "txGainDbi": 2,
+        "rxGainDbi": 2,
+        "rxSensitivityDbm": -90,
+        "fadeMarginDb": 10
+      },
+      "rows": [
+        {
+          "label": "Pierderea admisă pe traseu",
+          "value": "98,0 dB"
+        },
+        {
+          "label": "Raza teoretică în vedere directă",
+          "value": "0,33 km (≈ 326 m)"
+        },
+        {
+          "label": "Raza primei zone Fresnel la mijlocul traseului",
+          "value": "2,1 m"
+        },
+        {
+          "label": "60 % din această rază (ține-o liberă)",
+          "value": "1,2 m"
+        },
+        {
+          "label": "EIRP",
+          "value": "39,6 mW"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "UE (CEPT ERC/REC 70-03) și România (ANCOM): în 5725–5875 MHz, dispozitivele cu rază scurtă pot radia până la 25 mW p.e.i.r. fără licență. Verifică regulile naționale."
+      ]
+    },
+    {
+      "id": "range-2400-600mw",
+      "tool": "range",
+      "locale": "ro",
+      "input": {
+        "freqMhz": 2400,
+        "txPowerMw": 600,
+        "txGainDbi": 5,
+        "rxGainDbi": 2,
+        "rxSensitivityDbm": -105,
+        "fadeMarginDb": 20
+      },
+      "rows": [
+        {
+          "label": "Pierderea admisă pe traseu",
+          "value": "119,8 dB"
+        },
+        {
+          "label": "Raza teoretică în vedere directă",
+          "value": "9,69 km"
+        },
+        {
+          "label": "Raza primei zone Fresnel la mijlocul traseului",
+          "value": "17,4 m"
+        },
+        {
+          "label": "60 % din această rază (ține-o liberă)",
+          "value": "10,4 m"
+        },
+        {
+          "label": "EIRP",
+          "value": "1.897 mW"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "UE și România: în 2400–2483,5 MHz, dispozitivele nespecifice cu rază scurtă până la 10 mW p.e.i.r.; CEPT permite până la 100 mW p.e.i.r. pentru sisteme de date de bandă largă cu acces adaptiv (ERC/REC 70-03 Anexa 3). Verifică regulile naționale."
+      ]
+    },
+    {
+      "id": "flight-default",
+      "tool": "flight",
+      "locale": "ro",
+      "input": {
+        "mode": "current",
+        "capacityMah": 1300,
+        "cells": 6,
+        "chemistry": "lipo",
+        "usablePct": 80,
+        "avgCurrentA": 20
+      },
+      "rows": [
+        {
+          "label": "Timp de zbor",
+          "value": "3,1 min"
+        },
+        {
+          "label": "Timp de zbor (mm:ss)",
+          "value": "3:07 min:s"
+        },
+        {
+          "label": "Tensiunea nominală a pachetului",
+          "value": "22,2 V"
+        },
+        {
+          "label": "Energie",
+          "value": "28,9 Wh"
+        },
+        {
+          "label": "Curent folosit",
+          "value": "20,0 A"
+        }
+      ],
+      "message": null,
+      "notes": []
+    },
+    {
+      "id": "flight-weight",
+      "tool": "flight",
+      "locale": "ro",
+      "input": {
+        "mode": "weight",
+        "capacityMah": 3000,
+        "cells": 4,
+        "chemistry": "liion",
+        "usablePct": 80,
+        "weightG": 650,
+        "efficiencyGPerW": 6.5
+      },
+      "rows": [
+        {
+          "label": "Timp de zbor",
+          "value": "20,7 min"
+        },
+        {
+          "label": "Timp de zbor (mm:ss)",
+          "value": "20:44 min:s"
+        },
+        {
+          "label": "Tensiunea nominală a pachetului",
+          "value": "14,4 V"
+        },
+        {
+          "label": "Energie",
+          "value": "43,2 Wh"
+        },
+        {
+          "label": "Curent folosit",
+          "value": "6,9 A"
+        }
+      ],
+      "message": null,
+      "notes": []
+    },
+    {
+      "id": "flight-usable-invalid",
+      "tool": "flight",
+      "locale": "ro",
+      "input": {
+        "mode": "current",
+        "capacityMah": 1300,
+        "cells": 6,
+        "usablePct": 5,
+        "avgCurrentA": 20
+      },
+      "rows": [],
+      "message": "Capacitatea utilizabilă trebuie să fie între 10 și 100 %.",
+      "notes": []
+    },
+    {
+      "id": "kv-default",
+      "tool": "kv",
+      "locale": "ro",
+      "input": {
+        "kv": 1950,
+        "cells": 6,
+        "cellVoltage": 4.2,
+        "propInch": 5
+      },
+      "rows": [
+        {
+          "label": "Tensiunea pachetului",
+          "value": "25,20 V"
+        },
+        {
+          "label": "RPM fără sarcină",
+          "value": "49.140 RPM"
+        },
+        {
+          "label": "Viteza vârfului elicei",
+          "value": "326,8 m/s"
+        },
+        {
+          "label": "Viteza vârfului elicei (km/h)",
+          "value": "1.176 km/h"
+        },
+        {
+          "label": "Procent din viteza sunetului",
+          "value": "95,3 %"
+        }
+      ],
+      "message": null,
+      "notes": []
+    },
+    {
+      "id": "kv-4s-7inch",
+      "tool": "kv",
+      "locale": "ro",
+      "input": {
+        "kv": 2400,
+        "cells": 4,
+        "cellVoltage": 3.7,
+        "propInch": 7
+      },
+      "rows": [
+        {
+          "label": "Tensiunea pachetului",
+          "value": "14,80 V"
+        },
+        {
+          "label": "RPM fără sarcină",
+          "value": "35.520 RPM"
+        },
+        {
+          "label": "Viteza vârfului elicei",
+          "value": "330,7 m/s"
+        },
+        {
+          "label": "Viteza vârfului elicei (km/h)",
+          "value": "1.190 km/h"
+        },
+        {
+          "label": "Procent din viteza sunetului",
+          "value": "96,4 %"
+        }
+      ],
+      "message": null,
+      "notes": []
+    }
+  ]
+}

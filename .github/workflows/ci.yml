@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Build and test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Repository hygiene (secrets, private paths, stray files)
+        run: node scripts/check-public.mjs
+      - name: Core, clean install from the lock file
+        working-directory: packages/core
+        run: npm ci --ignore-scripts
+      - name: Core, type check
+        working-directory: packages/core
+        run: npm run typecheck
+      - name: Core, tests
+        working-directory: packages/core
+        run: npm test
+      - name: Core, build
+        working-directory: packages/core
+        run: npm run build
+      - name: Examples
+        run: node examples/all.mjs
