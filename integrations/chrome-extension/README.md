@@ -33,7 +33,7 @@ The popup is checked against the live calculators before each release: the 28 in
 
 ## Privacy
 
-The extension collects nothing and sends nothing. The link at the bottom of the popup opens the matching calculator on fpvdrone.racing in a new tab; the address carries `utm_source=chrome_extension`, which tells the site the visit came from the extension and nothing about you or your input.
+The extension collects nothing and sends nothing. The full policy is at [fpvdrone.racing/privacy](https://fpvdrone.racing/privacy). The link at the bottom of the popup opens the matching calculator on fpvdrone.racing in a new tab; the address carries `utm_source=chrome_extension`, which tells the site the visit came from the extension and nothing about you or your input.
 
 ## Licence
 
