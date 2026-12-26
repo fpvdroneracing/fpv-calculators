@@ -1,11 +1,17 @@
 // Popup of the extension. All numbers come from the core package copied to ./lib by scripts/build-extension.mjs.
 // Nothing is sent anywhere. Only the chosen language and the last open calculator are kept, in localStorage.
 import { CELL_NOMINAL_V, LABELS, LIGHT_EV100, LIPO_CELL, TOOL_TEXTS, cameraPresets, report } from './lib/index.js';
+import { PAGE as LOS } from './lib/los/page.js';
+import * as imd from './panel-imd.js';
+import * as noise from './panel-noise.js';
+import { el } from './ui.js';
 
-const TOOLS = ['nd', 'gsd', 'range', 'flight', 'kv', 'lipo', 'thrust'];
+/** Calculators with a form of their own; the others share the field list below. */
+const PANELS = { imd, noise };
+const TOOLS = ['nd', 'gsd', 'range', 'flight', 'kv', 'lipo', 'thrust', 'imd', 'noise'];
 const TAB = {
-  en: { nd: 'ND', gsd: 'GSD', range: 'Range', flight: 'Time', kv: 'KV', lipo: 'LiPo', thrust: 'Thrust' },
-  ro: { nd: 'ND', gsd: 'GSD', range: 'Rază', flight: 'Timp', kv: 'KV', lipo: 'LiPo', thrust: 'Tracțiune' },
+  en: { nd: 'ND', gsd: 'GSD', range: 'Range', flight: 'Time', kv: 'KV', lipo: 'LiPo', thrust: 'Thrust', imd: 'Channels', noise: 'Noise' },
+  ro: { nd: 'ND', gsd: 'GSD', range: 'Rază', flight: 'Timp', kv: 'KV', lipo: 'LiPo', thrust: 'Tracțiune', imd: 'Canale', noise: 'Zgomot' },
 };
 const STRONG = {
   nd: ['recommended'], gsd: ['gsdResult', 'heightResult', 'missionTime', 'batteries'], range: ['range'], flight: ['time', 'timeClock'], kv: ['rpm', 'tipMs'],
@@ -144,14 +150,19 @@ const FORMS = {
 const stored = (k, allowed, fallback) => { try { const v = localStorage.getItem(k); return allowed.includes(v) ? v : fallback; } catch { return fallback; } };
 const remember = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage can be unavailable; the popup still works */ } };
 
-const state = { locale: stored('locale', ['en', 'ro'], 'en'), tool: stored('tool', TOOLS, 'nd'), values: Object.fromEntries(TOOLS.map((k) => [k, { ...FORMS[k].defaults }])) };
+const state = { locale: stored('locale', ['en', 'ro'], 'en'), tool: stored('tool', TOOLS, 'nd'), values: Object.fromEntries(Object.keys(FORMS).map((k) => [k, { ...FORMS[k].defaults }])) };
 const $ = (id) => document.getElementById(id);
-const el = (tag, props = {}, ...children) => { const n = Object.assign(document.createElement(tag), props); n.append(...children); return n; };
+/** Title, factors, note and address of a calculator in the chosen language. */
+const textOf = (tool, locale) => {
+  if (!PANELS[tool]) return { ...TOOL_TEXTS[tool][locale], url: TOOL_TEXTS[tool].url[locale] };
+  const page = PANELS[tool].PAGE, p = page[locale];
+  return { title: p.title, factorsTitle: p.limitationsTitle, factors: p.limitations, disclaimer: p.disclaimer, url: page.url[locale] };
+};
 let fieldNodes = [];
 
 function renderTabs() {
   $('tabs').replaceChildren(...TOOLS.map((k) => {
-    const b = el('button', { type: 'button', id: `tab-${k}`, textContent: TAB[state.locale][k], title: TOOL_TEXTS[k][state.locale].title });
+    const b = el('button', { type: 'button', id: `tab-${k}`, textContent: TAB[state.locale][k], title: textOf(k, state.locale).title });
     b.setAttribute('role', 'tab');
     b.setAttribute('aria-selected', String(k === state.tool));
     b.setAttribute('aria-controls', 'panel');
@@ -243,7 +254,7 @@ function refresh() {
 }
 
 function render() {
-  const { tool, locale } = state, text = TOOL_TEXTS[tool][locale];
+  const { tool, locale } = state, text = textOf(tool, locale);
   document.documentElement.lang = locale;
   for (const b of document.querySelectorAll('[data-locale]')) b.setAttribute('aria-pressed', String(b.dataset.locale === locale));
   renderTabs();
@@ -252,8 +263,10 @@ function render() {
   $('factors').querySelector('summary').textContent = text.factorsTitle;
   $('factors').querySelector('ul').replaceChildren(...text.factors.map((f) => el('li', { textContent: f })));
   $('disclaimer').textContent = text.disclaimer;
-  Object.assign($('open'), { href: TOOL_TEXTS[tool].url[locale] + UTM, textContent: `${LABELS[locale].openCalculator}: fpvdrone.racing` });
-  renderForm();
+  Object.assign($('open'), { href: text.url + UTM, textContent: `${LABELS[locale].openCalculator}: fpvdrone.racing` });
+  Object.assign($('map'), { href: LOS.url[locale] + UTM, textContent: LOS[locale].title });
+  for (const p of Object.values(PANELS)) p.stop();
+  if (PANELS[tool]) PANELS[tool].render($('form'), $('result'), locale); else renderForm();
 }
 
 for (const b of document.querySelectorAll('[data-locale]')) b.addEventListener('click', () => { state.locale = b.dataset.locale; remember('locale', state.locale); render(); });

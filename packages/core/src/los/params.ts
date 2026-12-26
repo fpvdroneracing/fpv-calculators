@@ -113,10 +113,14 @@ export type Units = "metric" | "imperial";
 const FT_PER_M = 3.280839895;
 const MI_PER_KM = 0.621371192;
 
-export function formatHeight(metres: number, units: Units): string {
-  return units === "imperial" ? `${Math.round(metres * FT_PER_M).toLocaleString("en-GB")} ft` : `${Math.round(metres).toLocaleString("en-GB")} m`;
+const numberLocale = (locale: string) => (locale === "ro" ? "ro-RO" : "en-GB");
+
+export function formatHeight(metres: number, units: Units, locale: string = "en"): string {
+  const value = Math.round(units === "imperial" ? metres * FT_PER_M : metres).toLocaleString(numberLocale(locale));
+  return `${value} ${units === "imperial" ? "ft" : "m"}`;
 }
-export function formatDistance(metres: number, units: Units): string {
+export function formatDistance(metres: number, units: Units, locale: string = "en"): string {
   const km = metres / 1000;
-  return units === "imperial" ? `${(km * MI_PER_KM).toFixed(1)} mi` : `${km.toFixed(1)} km`;
+  const value = (units === "imperial" ? km * MI_PER_KM : km).toFixed(1);
+  return `${locale === "ro" ? value.replace(".", ",") : value} ${units === "imperial" ? "mi" : "km"}`;
 }

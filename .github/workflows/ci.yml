@@ -53,5 +53,5 @@ jobs:
       - name: Chrome extension, build and check
         run: |
           node scripts/build-extension.mjs
-          node --check integrations/chrome-extension/popup.js
+          for f in integrations/chrome-extension/*.js; do node --check "$f"; done
           node -e "const m=JSON.parse(require('fs').readFileSync('integrations/chrome-extension/manifest.json','utf8')); if(m.manifest_version!==3||m.permissions||m.host_permissions) process.exit(1)"

@@ -1,6 +1,6 @@
 # FPV & Drone Calculators, Chrome extension
 
-The seven calculators from [fpvdrone.racing/tools](https://fpvdrone.racing/tools) in the browser toolbar: ND filter, GSD and mapping mission, FPV range, flight time, motor KV, LiPo battery and thrust-to-weight ratio. English and Romanian.
+The nine calculators from [fpvdrone.racing/tools](https://fpvdrone.racing/tools) in the browser toolbar: ND filter, GSD and mapping mission, FPV range, flight time, motor KV, LiPo battery, thrust-to-weight ratio, FPV channels with intermodulation, and motor noise with the Betaflight RPM filter. English and Romanian.
 
 - Works offline. The maths runs inside the popup.
 - Asks for no permissions and makes no network requests.
@@ -25,15 +25,19 @@ Then open `chrome://extensions`, turn on Developer mode, choose "Load unpacked" 
 manifest.json   Manifest V3, a popup and icons, nothing else
 popup.html      markup
 popup.css       styles
-popup.js        forms and rendering; all numbers come from lib/
+popup.js        tabs and the seven calculators with a simple form; all numbers come from lib/
+panel-imd.js    FPV channels and intermodulation
+panel-noise.js  motor noise and RPM filter
+search-worker.js  search for the best channel sets, off the main thread
+ui.js           small DOM helpers
 icons/          icon.svg and the PNG sizes made from it
 ```
 
-The popup is checked against the live calculators before each release: the 28 inputs from `packages/core/test/site-fixtures.json` are typed into the popup and it must show the same result lines as the site did.
+The popup is checked against the live calculators before each release: the inputs from the fixture files in `packages/core/test` are typed into the popup in both languages (78 cases), and it must show the same result lines as the site did.
 
 ## Privacy
 
-The extension collects nothing and sends nothing. The full policy is at [fpvdrone.racing/privacy](https://fpvdrone.racing/privacy). The link at the bottom of the popup opens the matching calculator on fpvdrone.racing in a new tab; the address carries `utm_source=chrome_extension`, which tells the site the visit came from the extension and nothing about you or your input.
+The extension collects nothing and sends nothing. The full policy is at [fpvdrone.racing/privacy](https://fpvdrone.racing/privacy). The links at the bottom of the popup open the matching calculator and the [FPV Line of Sight Map](https://fpvdrone.racing/tools/fpv-line-of-sight-map) on fpvdrone.racing in a new tab. The map is not built in, because it has to download map and elevation tiles. The address carries `utm_source=chrome_extension`, which tells the site the visit came from the extension and nothing about you or your input.
 
 ## Licence
 

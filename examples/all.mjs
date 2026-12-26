@@ -1,5 +1,7 @@
 // Run after building the core: cd packages/core && npm install && npm run build && cd ../.. && node examples/all.mjs
 import { report } from "../packages/core/dist/index.js";
+import { bestSetsReport, imdReport, newRow } from "../packages/core/dist/imd/index.js";
+import { noiseReport } from "../packages/core/dist/motor-noise/index.js";
 
 const runs = [
   ["nd", { mode: "known", fps: 30, shutterDenominator: 2000 }],
@@ -18,3 +20,14 @@ for (const [tool, input] of runs) {
   for (const note of r.notes) console.log(`  Note: ${note}`);
   console.log(`  ${r.disclaimer}`);
 }
+
+const imd = imdReport({ rows: [newRow("an", "R1"), newRow("an", "R2"), newRow("an", "R3")] });
+console.log(`\n${imd.title}\n  R1 + R2 + R3: ${imd.headline}\n  ${imd.changes.join("\n  ")}`);
+for (const s of bestSetsReport({ pilots: 4 }).sets) console.log(`  Best for 4 pilots: ${s.channels}: ${s.result}`);
+console.log(`  ${imd.disclaimer}`);
+
+const noise = noiseReport({ kv: 1950, cells: 6, loop: 3200 });
+console.log(`\n${noise.title}`);
+for (const line of [noise.tableHead, ...noise.table]) console.log(`  ${line.join(" | ")}`);
+for (const c of noise.checks) console.log(`  ${c.text}`);
+console.log(`  ${noise.disclaimer}`);

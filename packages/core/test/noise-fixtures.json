@@ -1,0 +1,660 @@
+{
+ "source": "https://fpvdrone.racing/tools/motor-noise-filter-calculator, captured from the live page",
+ "captured": "2026-12-26",
+ "cases": [
+  {
+   "id": "noise-default",
+   "locale": "en",
+   "input": {},
+   "shown": {
+    "table": [
+     [
+      "1× (fundamental)",
+      "50",
+      "276",
+      "614",
+      "Yes",
+      "OK"
+     ],
+     [
+      "2×",
+      "100",
+      "551",
+      "1,229",
+      "Yes",
+      "OK"
+     ],
+     [
+      "3× · blade pass",
+      "150",
+      "827",
+      "1,843",
+      "Yes",
+      "OK"
+     ]
+    ],
+    "rows": [
+     {
+      "label": "No-load RPM",
+      "value": "49,140"
+     },
+     {
+      "label": "Max RPM",
+      "value": "36,855"
+     },
+     {
+      "label": "Idle RPM",
+      "value": "3,000"
+     },
+     {
+      "label": "eRPM at max",
+      "value": "257,985"
+     },
+     {
+      "label": "DShot telemetry value at max (eRPM / 100)",
+      "value": "2,580"
+     }
+    ],
+    "checks": [
+     "R1 RPM filter is on. The base settings are in the CLI block below.",
+     "R2 At idle the fundamental is below 100 Hz, where the RPM filter does not act. The notch starts at 6,000 RPM and reaches full strength at 9,000 RPM. This is normal for most builds."
+    ],
+    "cli": "set dshot_bidir = ON\nset motor_poles = 14\nset rpm_filter_harmonics = 3\nsave"
+   }
+  },
+  {
+   "id": "noise-default",
+   "locale": "ro",
+   "input": {},
+   "shown": {
+    "table": [
+     [
+      "1× (fundamentala)",
+      "50",
+      "276",
+      "614",
+      "Da",
+      "OK"
+     ],
+     [
+      "2×",
+      "100",
+      "551",
+      "1.229",
+      "Da",
+      "OK"
+     ],
+     [
+      "3× · trecerea palelor",
+      "150",
+      "827",
+      "1.843",
+      "Da",
+      "OK"
+     ]
+    ],
+    "rows": [
+     {
+      "label": "Turația fără sarcină (rot/min)",
+      "value": "49.140"
+     },
+     {
+      "label": "Turația maximă (rot/min)",
+      "value": "36.855"
+     },
+     {
+      "label": "Turația la ralanti (rot/min)",
+      "value": "3.000"
+     },
+     {
+      "label": "eRPM la maximum",
+      "value": "257.985"
+     },
+     {
+      "label": "Valoarea din telemetria DShot la maximum (eRPM / 100)",
+      "value": "2.580"
+     }
+    ],
+    "checks": [
+     "R1 Filtrul RPM este pornit. Setările de bază sunt în blocul CLI de mai jos.",
+     "R2 La ralanti, fundamentala este sub 100 Hz, unde filtrul RPM nu acționează. Filtrul începe să lucreze la 6.000 rot/min și ajunge la putere maximă la 9.000 rot/min. Este normal pentru cele mai multe drone."
+    ],
+    "cli": "set dshot_bidir = ON\nset motor_poles = 14\nset rpm_filter_harmonics = 3\nsave"
+   }
+  },
+  {
+   "id": "noise-3200",
+   "locale": "en",
+   "input": {
+    "loop": 3200
+   },
+   "shown": {
+    "table": [
+     [
+      "1× (fundamental)",
+      "50",
+      "276",
+      "614",
+      "Yes",
+      "OK"
+     ],
+     [
+      "2×",
+      "100",
+      "551",
+      "1,229",
+      "Yes",
+      "OK"
+     ],
+     [
+      "3× · blade pass",
+      "150",
+      "827",
+      "1,843",
+      "Yes",
+      "ALIAS, max at 1,357 Hz"
+     ]
+    ],
+    "rows": [
+     {
+      "label": "No-load RPM",
+      "value": "49,140"
+     },
+     {
+      "label": "Max RPM",
+      "value": "36,855"
+     },
+     {
+      "label": "Idle RPM",
+      "value": "3,000"
+     },
+     {
+      "label": "eRPM at max",
+      "value": "257,985"
+     },
+     {
+      "label": "DShot telemetry value at max (eRPM / 100)",
+      "value": "2,580"
+     }
+    ],
+    "checks": [
+     "R1 RPM filter is on. The base settings are in the CLI block below.",
+     "R2 At idle the fundamental is below 100 Hz, where the RPM filter does not act. The notch starts at 6,000 RPM and reaches full strength at 9,000 RPM. This is normal for most builds.",
+     "R3 Warning: The top of 3× goes above the Nyquist limit of 1,600 Hz. At max RPM it is reflected to about 1357 Hz, where the notch does not look for it. A higher PID loop rate moves the limit up, if your gyro and flight controller support it."
+    ],
+    "cli": "set dshot_bidir = ON\nset motor_poles = 14\nset rpm_filter_harmonics = 3\nsave"
+   }
+  },
+  {
+   "id": "noise-3200",
+   "locale": "ro",
+   "input": {
+    "loop": 3200
+   },
+   "shown": {
+    "table": [
+     [
+      "1× (fundamentala)",
+      "50",
+      "276",
+      "614",
+      "Da",
+      "OK"
+     ],
+     [
+      "2×",
+      "100",
+      "551",
+      "1.229",
+      "Da",
+      "OK"
+     ],
+     [
+      "3× · trecerea palelor",
+      "150",
+      "827",
+      "1.843",
+      "Da",
+      "ALIAS, maximul la 1.357 Hz"
+     ]
+    ],
+    "rows": [
+     {
+      "label": "Turația fără sarcină (rot/min)",
+      "value": "49.140"
+     },
+     {
+      "label": "Turația maximă (rot/min)",
+      "value": "36.855"
+     },
+     {
+      "label": "Turația la ralanti (rot/min)",
+      "value": "3.000"
+     },
+     {
+      "label": "eRPM la maximum",
+      "value": "257.985"
+     },
+     {
+      "label": "Valoarea din telemetria DShot la maximum (eRPM / 100)",
+      "value": "2.580"
+     }
+    ],
+    "checks": [
+     "R1 Filtrul RPM este pornit. Setările de bază sunt în blocul CLI de mai jos.",
+     "R2 La ralanti, fundamentala este sub 100 Hz, unde filtrul RPM nu acționează. Filtrul începe să lucreze la 6.000 rot/min și ajunge la putere maximă la 9.000 rot/min. Este normal pentru cele mai multe drone.",
+     "R3 Atenție: Partea de sus a benzii 3× depășește limita Nyquist de 1.600 Hz. La turația maximă se reflectă la aproximativ 1357 Hz, unde filtrul nu o caută. O rată mai mare a buclei PID ridică limita, dacă giroscopul și controlerul de zbor permit."
+    ],
+    "cli": "set dshot_bidir = ON\nset motor_poles = 14\nset rpm_filter_harmonics = 3\nsave"
+   }
+  },
+  {
+   "id": "noise-whoop",
+   "locale": "en",
+   "input": {
+    "kv": "25000",
+    "cells": "1",
+    "loop": 3200,
+    "poles": "12"
+   },
+   "shown": {
+    "table": [
+     [
+      "1× (fundamental)",
+      "50",
+      "555",
+      "1,313",
+      "Yes",
+      "OK"
+     ],
+     [
+      "2×",
+      "100",
+      "1,110",
+      "2,625",
+      "Yes",
+      "ALIAS, max at 575 Hz"
+     ],
+     [
+      "3× · blade pass",
+      "150",
+      "1,665",
+      "3,938",
+      "Yes",
+      "ALIAS, max at 738 Hz"
+     ]
+    ],
+    "rows": [
+     {
+      "label": "No-load RPM",
+      "value": "105,000"
+     },
+     {
+      "label": "Max RPM",
+      "value": "78,750"
+     },
+     {
+      "label": "Idle RPM",
+      "value": "3,000"
+     },
+     {
+      "label": "eRPM at max",
+      "value": "472,500"
+     },
+     {
+      "label": "DShot telemetry value at max (eRPM / 100)",
+      "value": "4,725"
+     }
+    ],
+    "checks": [
+     "R1 RPM filter is on. The base settings are in the CLI block below.",
+     "R2 At idle the fundamental is below 100 Hz, where the RPM filter does not act. The notch starts at 6,000 RPM and reaches full strength at 9,000 RPM. This is normal for most builds.",
+     "R3 Warning: The top of 2× and 3× goes above the Nyquist limit of 1,600 Hz. At max RPM it is reflected to about 575 and 738 Hz, where the notch does not look for it. A higher PID loop rate moves the limit up, if your gyro and flight controller support it.",
+     "R4 Warning: Reflected noise from 3× can reach 0 Hz, inside or next to the control band. Check a blackbox log before you tune."
+    ],
+    "cli": "set dshot_bidir = ON\nset motor_poles = 12\nset rpm_filter_harmonics = 3\nsave"
+   }
+  },
+  {
+   "id": "noise-whoop",
+   "locale": "ro",
+   "input": {
+    "kv": "25000",
+    "cells": "1",
+    "loop": 3200,
+    "poles": "12"
+   },
+   "shown": {
+    "table": [
+     [
+      "1× (fundamentala)",
+      "50",
+      "555",
+      "1.313",
+      "Da",
+      "OK"
+     ],
+     [
+      "2×",
+      "100",
+      "1.110",
+      "2.625",
+      "Da",
+      "ALIAS, maximul la 575 Hz"
+     ],
+     [
+      "3× · trecerea palelor",
+      "150",
+      "1.665",
+      "3.938",
+      "Da",
+      "ALIAS, maximul la 738 Hz"
+     ]
+    ],
+    "rows": [
+     {
+      "label": "Turația fără sarcină (rot/min)",
+      "value": "105.000"
+     },
+     {
+      "label": "Turația maximă (rot/min)",
+      "value": "78.750"
+     },
+     {
+      "label": "Turația la ralanti (rot/min)",
+      "value": "3.000"
+     },
+     {
+      "label": "eRPM la maximum",
+      "value": "472.500"
+     },
+     {
+      "label": "Valoarea din telemetria DShot la maximum (eRPM / 100)",
+      "value": "4.725"
+     }
+    ],
+    "checks": [
+     "R1 Filtrul RPM este pornit. Setările de bază sunt în blocul CLI de mai jos.",
+     "R2 La ralanti, fundamentala este sub 100 Hz, unde filtrul RPM nu acționează. Filtrul începe să lucreze la 6.000 rot/min și ajunge la putere maximă la 9.000 rot/min. Este normal pentru cele mai multe drone.",
+     "R3 Atenție: Partea de sus a benzii 2× și 3× depășește limita Nyquist de 1.600 Hz. La turația maximă se reflectă la aproximativ 575 și 738 Hz, unde filtrul nu o caută. O rată mai mare a buclei PID ridică limita, dacă giroscopul și controlerul de zbor permit.",
+     "R4 Atenție: Zgomotul reflectat de la 3× poate ajunge la 0 Hz, în banda de control sau lângă ea. Verifică un log blackbox înainte de reglaje."
+    ],
+    "cli": "set dshot_bidir = ON\nset motor_poles = 12\nset rpm_filter_harmonics = 3\nsave"
+   }
+  },
+  {
+   "id": "noise-filter-off",
+   "locale": "en",
+   "input": {
+    "rpmFilter": false,
+    "blades": 2
+   },
+   "shown": {
+    "table": [
+     [
+      "1× (fundamental)",
+      "50",
+      "276",
+      "614",
+      "No",
+      "OK"
+     ],
+     [
+      "2× · blade pass",
+      "100",
+      "551",
+      "1,229",
+      "No",
+      "OK"
+     ],
+     [
+      "3×",
+      "150",
+      "827",
+      "1,843",
+      "No",
+      "OK"
+     ]
+    ],
+    "rows": [
+     {
+      "label": "No-load RPM",
+      "value": "49,140"
+     },
+     {
+      "label": "Max RPM",
+      "value": "36,855"
+     },
+     {
+      "label": "Idle RPM",
+      "value": "3,000"
+     },
+     {
+      "label": "eRPM at max",
+      "value": "257,985"
+     },
+     {
+      "label": "DShot telemetry value at max (eRPM / 100)",
+      "value": "2,580"
+     }
+    ],
+    "checks": [
+     "R5 Warning: RPM filter is off, so only the general filters remove motor noise. Turn on bidirectional DShot and the RPM filter if your ESCs support it."
+    ],
+    "cli": null
+   }
+  },
+  {
+   "id": "noise-filter-off",
+   "locale": "ro",
+   "input": {
+    "rpmFilter": false,
+    "blades": 2
+   },
+   "shown": {
+    "table": [
+     [
+      "1× (fundamentala)",
+      "50",
+      "276",
+      "614",
+      "Nu",
+      "OK"
+     ],
+     [
+      "2× · trecerea palelor",
+      "100",
+      "551",
+      "1.229",
+      "Nu",
+      "OK"
+     ],
+     [
+      "3×",
+      "150",
+      "827",
+      "1.843",
+      "Nu",
+      "OK"
+     ]
+    ],
+    "rows": [
+     {
+      "label": "Turația fără sarcină (rot/min)",
+      "value": "49.140"
+     },
+     {
+      "label": "Turația maximă (rot/min)",
+      "value": "36.855"
+     },
+     {
+      "label": "Turația la ralanti (rot/min)",
+      "value": "3.000"
+     },
+     {
+      "label": "eRPM la maximum",
+      "value": "257.985"
+     },
+     {
+      "label": "Valoarea din telemetria DShot la maximum (eRPM / 100)",
+      "value": "2.580"
+     }
+    ],
+    "checks": [
+     "R5 Atenție: Filtrul RPM este oprit, deci zgomotul motoarelor este redus doar de filtrele generale. Pornește DShot bidirecțional și filtrul RPM dacă ESC-urile permit."
+    ],
+    "cli": null
+   }
+  },
+  {
+   "id": "noise-max-rpm",
+   "locale": "en",
+   "input": {
+    "maxRpm": "12000",
+    "idle": "1500",
+    "harmonics": 2,
+    "throttle": 55
+   },
+   "shown": {
+    "table": [
+     [
+      "1× (fundamental)",
+      "25",
+      "121",
+      "200",
+      "Yes",
+      "OK"
+     ],
+     [
+      "2×",
+      "50",
+      "243",
+      "400",
+      "Yes",
+      "OK"
+     ],
+     [
+      "3× · blade pass",
+      "75",
+      "364",
+      "600",
+      "No",
+      "OK"
+     ]
+    ],
+    "rows": [
+     {
+      "label": "Max RPM",
+      "value": "12,000"
+     },
+     {
+      "label": "Idle RPM",
+      "value": "1,500"
+     },
+     {
+      "label": "eRPM at max",
+      "value": "84,000"
+     },
+     {
+      "label": "DShot telemetry value at max (eRPM / 100)",
+      "value": "840"
+     }
+    ],
+    "checks": [
+     "R1 RPM filter is on. The base settings are in the CLI block below.",
+     "R2 At idle the fundamental is below 100 Hz, where the RPM filter does not act. The notch starts at 6,000 RPM and reaches full strength at 9,000 RPM. This is normal for most builds.",
+     "R6 Warning: Motor noise stays below 200 Hz, close to the control band. This is typical for large props. Set filters only from a blackbox log."
+    ],
+    "cli": "set dshot_bidir = ON\nset motor_poles = 14\nset rpm_filter_harmonics = 2\nsave"
+   }
+  },
+  {
+   "id": "noise-max-rpm",
+   "locale": "ro",
+   "input": {
+    "maxRpm": "12000",
+    "idle": "1500",
+    "harmonics": 2,
+    "throttle": 55
+   },
+   "shown": {
+    "table": [
+     [
+      "1× (fundamentala)",
+      "25",
+      "121",
+      "200",
+      "Da",
+      "OK"
+     ],
+     [
+      "2×",
+      "50",
+      "243",
+      "400",
+      "Da",
+      "OK"
+     ],
+     [
+      "3× · trecerea palelor",
+      "75",
+      "364",
+      "600",
+      "Nu",
+      "OK"
+     ]
+    ],
+    "rows": [
+     {
+      "label": "Turația maximă (rot/min)",
+      "value": "12.000"
+     },
+     {
+      "label": "Turația la ralanti (rot/min)",
+      "value": "1.500"
+     },
+     {
+      "label": "eRPM la maximum",
+      "value": "84.000"
+     },
+     {
+      "label": "Valoarea din telemetria DShot la maximum (eRPM / 100)",
+      "value": "840"
+     }
+    ],
+    "checks": [
+     "R1 Filtrul RPM este pornit. Setările de bază sunt în blocul CLI de mai jos.",
+     "R2 La ralanti, fundamentala este sub 100 Hz, unde filtrul RPM nu acționează. Filtrul începe să lucreze la 6.000 rot/min și ajunge la putere maximă la 9.000 rot/min. Este normal pentru cele mai multe drone.",
+     "R6 Atenție: Zgomotul motoarelor rămâne sub 200 Hz, aproape de banda de control. Este tipic pentru elice mari. Reglează filtrele doar după un log blackbox."
+    ],
+    "cli": "set dshot_bidir = ON\nset motor_poles = 14\nset rpm_filter_harmonics = 2\nsave"
+   }
+  },
+  {
+   "id": "noise-invalid",
+   "locale": "en",
+   "input": {
+    "poles": "13"
+   },
+   "shown": {
+    "message": "Correct the marked fields to see the result.",
+    "fields": [
+     "Pole count must be an even number."
+    ]
+   }
+  },
+  {
+   "id": "noise-invalid",
+   "locale": "ro",
+   "input": {
+    "poles": "13"
+   },
+   "shown": {
+    "message": "Corectează câmpurile marcate ca să vezi rezultatul.",
+    "fields": [
+     "Numărul de poli trebuie să fie par."
+    ]
+   }
+  }
+ ]
+}

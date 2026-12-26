@@ -188,3 +188,133 @@ Sources:
 
 - [Oscar Liang: how to choose FPV drone motors (thrust requirements)](https://oscarliang.com/motors/)
 - [Thrust-to-weight ratio (Wikipedia)](https://en.wikipedia.org/wiki/Thrust-to-weight_ratio)
+
+## FPV Frequency & IMD Calculator
+
+Code: [`imd/imd.ts`](../packages/core/src/imd/imd.ts) and the files next to it. Online: <https://fpvdrone.racing/tools/fpv-imd-calculator>
+
+### How to read the result
+
+- **CLEAN**: no channels overlap, no pair is closer than the minimum spacing and no third-order product comes near a channel in use.
+- **RISK**: a product lands within 35 MHz of an analog channel, covers 1–49% of a digital channel, or two channels are too close.
+- **CONFLICT**: two channels share part of the band, a product falls inside an analog channel, or a product covers at least half of a digital channel.
+- **Score**: the IMDTabler rating, for analog-only sets. 100 means that no product comes within 35 MHz of a channel. A six-pilot set scores low by nature: the well-known IMD6C set gets 29.
+- **Harmonics**: HIT means the bands cross, NEAR means the gap is within the guard. Harmonics 2 and 3 are marked strong, 4 and 5 weak.
+
+### What is IMD
+
+When two transmitters work close to each other, their signals mix in the output stages and in the receivers. The strongest extra signals next to the band appear at 2 × f1 − f2 and 2 × f2 − f1. These are third-order intermodulation products.
+
+Example: R1 is 5658 MHz and R2 is 5695 MHz. Their products are 5621 and 5732 MHz. The second one is exactly R3, so a third pilot on R3 gets noise although nobody else uses that channel.
+
+Equal spacing between channels always gives this result. Good sets use uneven gaps.
+
+### Analog vs digital
+
+An analog transmitter is treated as a 20 MHz channel with a strong carrier in the middle, so its products are points. A digital system fills its whole channel, which is 17 to 40 MHz wide here. Products that involve a digital system are bands wider than the channels themselves, and the calculator reports how much of the victim's channel they cover.
+
+A digital signal over an analog channel looks like wideband noise and brings snow into the picture. An analog carrier inside a digital channel removes a narrow part of it. The table “Who affects whom” names the cause for every pair.
+
+The limits of 1% and 50% for digital systems are working values of this calculator. No manufacturer publishes such limits.
+
+### Limitations
+
+- Only frequencies are compared. A pilot 300 m away and a pilot next to you count the same.
+- Products of three transmitters (f1 + f2 − f3) and fifth-order products are not calculated.
+- Digital channels were checked on 2026-12-26. DJI O3 and O4 standard channels, HDZero channels and Walksnail channels come from the manufacturers. Channel widths of HDZero and the race channels of DJI O4 and Walksnail come from the itsFPV community map.
+- Channels that are available only after a firmware unlock, and the L band, are not listed.
+- The calculator does not know which channels are legal in your country.
+
+This calculator checks frequencies only. Transmit power, distance between pilots, antenna and filter quality change the real result. Allowed channels and power limits differ by country: check the rules where you fly. We accept no liability for interference, loss of video or damage that follows from using this result.
+
+Sources:
+
+- [IMDTabler source code (rating formula)](https://github.com/ethomas997/IMDTabler)
+- [DJI O4 Air Unit Series user manual](https://dl.djicdn.com/downloads/DJI_O4_Air_Unit_Series/UM/DJI_O4_Air_Unit_Series_User_Manual_v1.0_en.pdf)
+- [DJI O3 Air Unit support](https://www.dji.com/support/product/o3-air-unit)
+- [HDZero VTX user manual](https://hd-zero.github.io/hdzero-vtx-docs/latest/vtx_user_manual/)
+- [Walksnail Goggles L manual](https://cdn.shopify.com/s/files/1/0036/3921/4169/files/Goggles_L_manual_V1.1.pdf)
+- [itsFPV channel map (community data)](https://itsfpv.de/pages/channel-map)
+
+## Motor Noise & RPM Filter Calculator
+
+Code: [`motor-noise/spectrum.ts`](../packages/core/src/motor-noise/spectrum.ts) and the files next to it. Online: <https://fpvdrone.racing/tools/motor-noise-filter-calculator>
+
+### How to read the chart
+
+- **Blue bars**: the range of each harmonic from idle to max RPM. A filled bar is followed by the RPM filter, an outlined bar is not.
+- **Hatched part**: noise above the Nyquist limit. The dashed mark shows where noise at max RPM appears after reflection.
+- **White triangle**: the frequency at the chosen throttle. RPM does not grow evenly with throttle on a real motor, so read it as approximate.
+- **Grey strips**: the control band up to 100 Hz (a working value of this calculator) and the default cutoff ranges of the first D-term and gyro lowpass filters in Betaflight 2026.12.
+
+### Where motor noise comes from
+
+A motor and prop that are slightly out of balance shake the frame once per turn. At 30 000 RPM that is 500 times per second, or 500 Hz. This is the fundamental, 1×.
+
+The same motor also makes noise at two and three times that frequency. Each blade adds a push of its own, so a three-blade prop is felt at 3×. The calculator marks that harmonic as blade pass.
+
+Max RPM is KV × cells × cell voltage × load factor. The load factor is the share of no-load RPM the motor reaches with a prop. The default of 0.75 is on the high side, so the bars show the upper limit. If you have a thrust test or a log, enter max RPM directly.
+
+### RPM filter basics
+
+With bidirectional DShot the ESC reports the speed of every motor, and Betaflight puts narrow notches exactly on the noise. It needs the right pole count: with a wrong number the notches sit at the wrong frequency.
+
+The notch does not act below 100 Hz (rpm_filter_min_hz) and fades in up to 150 Hz. That is 6000 and 9000 RPM for the fundamental. Many quads idle below that, and it is normal.
+
+The filter also stops following a motor above 48% of the PID loop rate: 3840 Hz at 8 kHz, 1920 Hz at 4 kHz.
+
+### Aliasing explained
+
+Filters see the gyro signal at the PID loop rate. Anything above half that rate, the Nyquist limit, folds back and looks like a lower frequency. At 3.2 kHz a 1843 Hz harmonic appears at 1357 Hz.
+
+It becomes a problem when the noise reaches the loop rate itself, because it then folds back close to 0 Hz, where the controller works. Small motors with very high KV can get there with the third harmonic.
+
+Betaflight filters the gyro before it reduces the rate, so part of this noise is removed earlier. The calculator shows the worst case.
+
+### Limitations
+
+- The calculator does not suggest lowpass cutoffs and never tells you to turn a filter off. A wrong change there can overheat motors.
+- Frame resonance, worn bearings, bent shafts and prop wash are not included.
+- Names and defaults are read from the source code of Betaflight 2026.12.2. The RPM filter settings are the same in 4.5.2; other versions can differ. INAV and ArduPilot are not covered.
+- The limits of 100, 150 and 250 Hz in the warnings are working values of this calculator.
+
+This calculator estimates where motor noise sits from KV, voltage and a load factor. Real RPM depends on the propeller, battery sag and airspeed. Use it as a starting point, confirm with a blackbox log, and check motor temperature after a short hover whenever you change filters. We accept no liability for damage that follows from using this result.
+
+Sources:
+
+- [Betaflight 2026.12.2: RPM filter code](https://github.com/betaflight/betaflight/blob/2026.12.2/src/main/flight/rpm_filter.c)
+- [Betaflight 2026.12.2: RPM filter defaults](https://github.com/betaflight/betaflight/blob/2026.12.2/src/main/pg/rpm_filter.c)
+- [Betaflight 2026.12.2: gyro filter defaults](https://github.com/betaflight/betaflight/blob/2026.12.2/src/main/sensors/gyro.h)
+- [Betaflight 2026.12.2: D-term filter defaults](https://github.com/betaflight/betaflight/blob/2026.12.2/src/main/flight/pid.h)
+- [Mini Quad Test Bench: motor test data](https://www.miniquadtestbench.com/)
+
+## FPV Line of Sight Map
+
+Code: [`los/viewshed.ts`](../packages/core/src/los/viewshed.ts) and the files next to it. Online: <https://fpvdrone.racing/tools/fpv-line-of-sight-map>
+
+- Terrain. The map loads open elevation tiles for the area around the pin and builds a grid with cells of about 27 m. For every cell inside the radius it checks the straight line from your antenna to a drone above that cell, one sample per cell along the way.
+- Drone altitude. Above takeoff point keeps the drone at a fixed height over the spot where you stand, which is what the OSD shows. Above ground keeps it at the same height over the terrain below it, which is closer to how terrain-following flights and the 120 m rule work.
+- Fresnel zone. Radio waves need more room than a thin line. The radius of 60% of the first Fresnel zone is r = 0.6 × √(λ × d1 × d2 ÷ D), where λ is the wavelength and d1 and d2 are the distances from each end. In the middle of a 5 km path that is about 4.8 m at 5.8 GHz, 7.5 m at 2.4 GHz and 12.2 m at 900 MHz.
+- Earth curvature. Over distance the ground bulges into the path by d1 × d2 ÷ (2 × k × R), with R = 6,371 km and k = 4/3 for standard atmospheric refraction. In the middle of a 10 km path that is 1.5 m.
+- Obstacle margin. The value you enter is added to the terrain everywhere between you and the drone. It is a simple way to account for forest or buildings that the elevation data does not contain.
+
+### Limitations
+
+- The elevation data has a resolution of roughly 30 m and height errors of a few metres. Small ridges, embankments and cuttings can be missing.
+- It is a terrain model: trees, buildings, power lines and other structures are not in it. In forest or in a town the real coverage is smaller than the shaded area. Use the obstacle margin: 15–25 m for forest, 10–20 m for buildings.
+- Radio interference, antenna pattern, transmitter power and receiver sensitivity are not part of the map. A clear cell means the path is open, not that the link will hold at that distance.
+- Refraction changes with weather, so the Earth curvature correction is an average.
+- The scale is taken at the pin and kept constant, which adds an error of about 0.15% at the edge of a 10 km radius.
+
+This map is an estimate based on roughly 30 m terrain data. It does not include trees, buildings, power lines or radio interference, and it does not replace a site check. Radio line of sight is not the same as the legal visual line of sight (VLOS) requirement: follow the drone rules that apply where you fly. fpvdrone.racing accepts no liability for decisions or results based on this map.
+
+Sources:
+
+- [Terrain Tiles on AWS (Mapzen / Tilezen), Terrarium format](https://registry.opendata.aws/terrain-tiles/)
+- [Terrain data attribution (Tilezen Joerd)](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)
+- [OpenFreeMap: map tiles from OpenStreetMap data](https://openfreemap.org/)
+- [Fresnel zone (Wikipedia)](https://en.wikipedia.org/wiki/Fresnel_zone)
+- [Line-of-sight propagation and the 4/3 Earth radius (Wikipedia)](https://en.wikipedia.org/wiki/Line-of-sight_propagation)
+- [Regulation (EU) 2019/947, UAS.OPEN.010: 120 m height limit](https://eur-lex.europa.eu/eli/reg_impl/2019/947/oj)
+
+Elevation data: Mapzen Terrain Tiles hosted on AWS. Europe terrain data produced using Copernicus data and information funded by the European Union (EU-DEM layers). United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data: U.S. National Oceanic and Atmospheric Administration. Other regional sources are listed in the Tilezen attribution. Map: OpenFreeMap © OpenMapTiles, data from OpenStreetMap.

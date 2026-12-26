@@ -1,7 +1,7 @@
 {
   "name": "fpv-calculators",
-  "version": "1.1.0",
-  "description": "Seven drone calculators as pure functions: ND filter, GSD and mapping mission, FPV range, flight time, motor KV, LiPo battery and thrust-to-weight. The same maths as fpvdrone.racing/tools.",
+  "version": "1.2.0",
+  "description": "Nine drone calculators as pure functions: ND filter, GSD and mapping mission, FPV range, flight time, motor KV, LiPo battery, thrust-to-weight, FPV channels and intermodulation, motor noise and RPM filter. The same maths as fpvdrone.racing/tools.",
   "type": "module",
   "license": "MIT",
   "author": "fpvdrone.racing (https://fpvdrone.racing/)",
@@ -13,11 +13,13 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./imd": { "types": "./dist/imd/index.d.ts", "import": "./dist/imd/index.js" },
+    "./motor-noise": { "types": "./dist/motor-noise/index.d.ts", "import": "./dist/motor-noise/index.js" },
     "./los": { "types": "./dist/los/index.d.ts", "import": "./dist/los/index.js" }
   },
   "files": ["dist", "README.md", "LICENSE"],
   "engines": { "node": ">=20" },
-  "keywords": ["fpv", "drone", "calculator", "nd-filter", "gsd", "link-budget", "flight-time", "motor-kv"],
+  "keywords": ["fpv", "drone", "calculator", "nd-filter", "gsd", "link-budget", "flight-time", "motor-kv", "intermodulation", "betaflight"],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "vitest run",
