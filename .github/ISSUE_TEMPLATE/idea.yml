@@ -1,0 +1,14 @@
+name: Idea or new calculator
+description: Suggest a calculator or a change to an existing one
+labels: [enhancement]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What do you need to work out, and when?
+    validations:
+      required: true
+  - type: textarea
+    id: formula
+    attributes:
+      label: Formula or source, if you have one

@@ -14,7 +14,7 @@ if (!existsSync(join(dist, 'index.js'))) {
 }
 rmSync(lib, { recursive: true, force: true });
 mkdirSync(lib, { recursive: true });
-// Top level: the seven calculators with a shared form. imd and motor-noise: their panels. los: texts for the link only.
+// Top level: the ten calculators with a shared form. imd and motor-noise: their panels. los: texts for the link only.
 const files = ['', 'imd', 'motor-noise'].flatMap((dir) => readdirSync(join(dist, dir)).filter((f) => f.endsWith('.js')).map((f) => join(dir, f)));
 files.push('los/page.js');
 for (const f of files) cpSync(join(dist, f), join(lib, f));

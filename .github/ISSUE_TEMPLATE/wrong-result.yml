@@ -1,0 +1,28 @@
+name: Wrong result
+description: A calculator returned a number you believe is wrong
+title: "[calculator] "
+labels: [bug]
+body:
+  - type: input
+    id: calculator
+    attributes:
+      label: Calculator
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Input values
+      description: Do not include locations or personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result you got, result you expected
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source for the expected value (link, book, measurement)

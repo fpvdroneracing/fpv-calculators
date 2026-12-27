@@ -1,6 +1,10 @@
 # FPV and drone calculators
 
-Twelve calculators for drone pilots, as plain TypeScript functions with tests. This is the maths behind the free calculators at [fpvdrone.racing/tools](https://fpvdrone.racing/tools), published so anyone can read it, check it and reuse it.
+Twelve calculators for drone pilots, as plain TypeScript functions with tests. This is the maths behind the free tools at [fpvdrone.racing/tools](https://fpvdrone.racing/tools), published so anyone can read it, check it and reuse it.
+
+**[Try it online](https://fpvdrone.racing/tools)**: no account, English and Romanian.
+
+**[Use the code](#use-it)**: clone, build and run the example.
 
 | Calculator | What it answers | Online version |
 |---|---|---|
@@ -61,7 +65,7 @@ This calculator gives an estimate for comparison and planning only, not a measur
 
 The lower layers are exported too:
 
-- `computeNd`, `computeGsd`, `computeRange`, `computeFlight`, `computeKv`, `computeLipo`, `computeThrust` return raw values without rounding.
+- `computeNd`, `computeGsd`, `computeRange`, `computeFlight`, `computeKv`, `computeLipo`, `computeThrust`, `computeFresnel`, `computeAntenna`, `computeVswr` return raw values without rounding.
 - The single formulas (`targetShutter`, `pickNd`, `gsdCm`, `heightForGsd`, `flightPlan`, `fsplDb`, `maxRangeKm`, `fresnelMidRadiusM`, `eirpMw`, `flightMinutes`, `hoverCurrentA`, `noLoadRpm`, `tipSpeedMs` and others) are pure functions with no dependencies.
 - `cameraPresets` holds four DJI cameras for the GSD calculator. Three of them carry `approximate: true`: DJI does not publish their real focal length, so the value comes from photo metadata in published tests. Check your own camera.
 
@@ -93,7 +97,7 @@ npm test
 ```
 
 - `src/calculators.test.ts` checks the formulas against published reference values: the Pix4D worked example for GSD, free-space path loss figures including a Campbell Scientific example, the Sunny 16 rule and others.
-- `test/site.test.ts` compares the package with the live calculators. `test/site-fixtures.json` holds the result lines that fpvdrone.racing showed for 24 inputs in each language; the package must return the same lines, character for character.
+- `test/site.test.ts` compares the package with a saved snapshot of the live calculators (captured 25–27 December 2026). It does not open the site. `test/site-fixtures.json` holds the result lines that fpvdrone.racing showed for 24 inputs in each language, and `test/rf-fixtures.json` holds 12 more for the Fresnel, antenna and VSWR calculators. The package must return the same lines, character for character.
 - `test/imd.site.test.ts` and `test/motor-noise.site.test.ts` do the same for 15 inputs of the channel and motor noise calculators in each language.
 - `src/imd` and `src/motor-noise` have their own tests with published values, for example the IMDTabler score 29 of the IMD6C set.
 - `test/compute.test.ts` covers the input checks.
@@ -110,11 +114,11 @@ It is a terrain-only estimate. Trees, buildings and interference are not include
 
 ## Chrome extension
 
-[`integrations/chrome-extension`](integrations/chrome-extension) puts the twelve calculators in the browser toolbar. It works offline and asks for no permissions. Install steps are in its [README](integrations/chrome-extension/README.md).
+[`integrations/chrome-extension`](integrations/chrome-extension) puts the twelve calculators in the browser toolbar. It works offline and asks for no permissions. The version in the Chrome Web Store may be older than this folder. Install steps are in its [README](integrations/chrome-extension/README.md).
 
 ## Each calculator on its own
 
-The same code is also published as one small repository per calculator:
+The same code is also published as small repositories. The Fresnel, antenna and VSWR calculators are only here for now:
 
 - [nd-filter-calculator](https://github.com/fpvdroneracing/nd-filter-calculator)
 - [gsd-calculator](https://github.com/fpvdroneracing/gsd-calculator)
@@ -137,6 +141,10 @@ examples/                        one script that runs all twelve
 docs/                            formulas and sources
 ```
 
+## Found a wrong number?
+
+[Open an issue](https://github.com/fpvdroneracing/fpv-calculators/issues) with the calculator, your input, the result you expected and a source for it. Please leave out locations and personal data. Formula changes also have to match the site, so read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+
 ## Privacy
 
 The code runs where you run it. The core makes no network requests, reads no files and stores nothing. The MCP server logs counters only, never tool arguments. The extension keeps your language and last opened calculator on your computer and sends nothing.
@@ -144,3 +152,5 @@ The code runs where you run it. The core makes no network requests, reads no fil
 ## Licence
 
 [MIT](LICENSE). The regulatory notes for radio bands were checked on 12 December 2026 against CEPT ERC/REC 70-03 and ANCOM RO-IR 01; rules change and differ by country, so check the ones that apply where you fly.
+
+Made by [FPV Drone Racing](https://fpvdrone.racing), a drone filming studio in Sibiu, Romania.
