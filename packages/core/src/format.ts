@@ -9,6 +9,8 @@ import {
   type Computed, type FlightInput, type FlightResult, type GsdInput, type GsdResult, type KvInput, type KvResult,
   type LipoInput, type LipoResult, type NdInput, type NdResult, type RangeInput, type RangeResult, type ThrustInput, type ThrustResult,
 } from "./compute.js";
+import { computeAntenna, computeFresnel, computeVswr, type AntennaInput, type AntennaResult, type FresnelInput, type FresnelResult, type VswrInput, type VswrResult } from "./compute-rf.js";
+import { antennaLines, fresnelLines, vswrLines } from "./format-rf.js";
 
 export interface Row { label: string; value: string }
 export interface Lines { rows: Row[]; notes: string[] }
@@ -154,8 +156,8 @@ export function thrustLines(r: ThrustResult, l: Locale): Lines {
   };
 }
 
-export interface InputMap { nd: NdInput; gsd: GsdInput; range: RangeInput; flight: FlightInput; kv: KvInput; lipo: LipoInput; thrust: ThrustInput }
-export interface ResultMap { nd: NdResult; gsd: GsdResult; range: RangeResult; flight: FlightResult; kv: KvResult; lipo: LipoResult; thrust: ThrustResult }
+export interface InputMap { nd: NdInput; gsd: GsdInput; range: RangeInput; flight: FlightInput; kv: KvInput; lipo: LipoInput; thrust: ThrustInput; fresnel: FresnelInput; antenna: AntennaInput; vswr: VswrInput }
+export interface ResultMap { nd: NdResult; gsd: GsdResult; range: RangeResult; flight: FlightResult; kv: KvResult; lipo: LipoResult; thrust: ThrustResult; fresnel: FresnelResult; antenna: AntennaResult; vswr: VswrResult }
 
 export interface Report<K extends ToolKey = ToolKey> {
   tool: K;
@@ -173,10 +175,10 @@ export interface Report<K extends ToolKey = ToolKey> {
 }
 
 const RUN: { [K in ToolKey]: (i: InputMap[K]) => Computed<ResultMap[K]> } = {
-  nd: computeNd, gsd: computeGsd, range: computeRange, flight: computeFlight, kv: computeKv, lipo: computeLipo, thrust: computeThrust,
+  nd: computeNd, gsd: computeGsd, range: computeRange, flight: computeFlight, kv: computeKv, lipo: computeLipo, thrust: computeThrust, fresnel: computeFresnel, antenna: computeAntenna, vswr: computeVswr,
 };
 const LINES: { [K in ToolKey]: (r: ResultMap[K], l: Locale) => Lines } = {
-  nd: ndLines, gsd: gsdLines, range: rangeLines, flight: flightLines, kv: kvLines, lipo: lipoLines, thrust: thrustLines,
+  nd: ndLines, gsd: gsdLines, range: rangeLines, flight: flightLines, kv: kvLines, lipo: lipoLines, thrust: thrustLines, fresnel: fresnelLines, antenna: antennaLines, vswr: vswrLines,
 };
 
 /** One call per calculator: values, formatted lines, the factors that change real results and the no-liability note. */

@@ -440,6 +440,183 @@ export const TOOL_TEXTS = {
       ],
       "disclaimer": "Calculatorul oferă o estimare doar pentru planificare. Testează cu grijă o construcție nouă într-un loc sigur și deschis, înainte să zbori aproape de oameni sau bunuri. fpvdrone.racing nu își asumă răspunderea pentru decizii sau rezultate bazate pe aceste cifre."
     }
+  },
+  "fresnel": {
+    "slug": "fresnel-zone-calculator",
+    "url": {
+      "en": "https://fpvdrone.racing/tools/fresnel-zone-calculator",
+      "ro": "https://fpvdrone.racing/ro/tools/fresnel-zone-calculator"
+    },
+    "sources": [
+      {
+        "label": "ITU-R P.526: propagation by diffraction (Fresnel zones)",
+        "url": "https://www.itu.int/rec/R-REC-P.526"
+      },
+      {
+        "label": "ITU-R P.530: path clearance",
+        "url": "https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.530-16-201507-S!!PDF-E.pdf"
+      },
+      {
+        "label": "Fresnel zone (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Fresnel_zone"
+      }
+    ],
+    "en": {
+      "title": "Fresnel Zone Calculator for FPV",
+      "intro": "Enter the frequency, the distance to the drone and the obstacle in between. The calculator shows the size of the Fresnel zone, whether the obstacle gets into it and how high the drone or your antenna has to be to keep the link clear.",
+      "howItWorks": [
+        "A radio link needs more than a thin straight line: it uses an oval space around it, the Fresnel zone. The radius of the first zone at any point is √(λ × d1 × d2 ÷ (d1 + d2)), where λ is the wavelength and d1 and d2 are the distances to each end (ITU-R P.526).",
+        "A link is normally treated as clear when at least 60 % of the first zone is free (ITU-R P.530). The calculator compares that with the height of the straight line above your obstacle.",
+        "Over longer distances the ground itself rises into the path. That Earth bulge is d1 × d2 ÷ (2 × k × R), with R = 6,371 km and k = 4/3 for normal atmospheric refraction. The calculator subtracts it from the clearance."
+      ],
+      "factorsTitle": "Real results can differ. They depend on:",
+      "factors": [
+        "Terrain: the calculator assumes flat ground with one obstacle. Hills between you and the drone change everything; check them on the line-of-sight map.",
+        "More than one obstacle: trees and buildings along the path add their own losses.",
+        "The real height of trees and roofs, which is easy to underestimate.",
+        "Reflections from water, snow, wet ground or metal, which can weaken the signal even with a clear zone.",
+        "Weather: refraction changes through the day, so the Earth bulge is an average.",
+        "Antennas, transmitter power, receiver sensitivity and interference, which this calculator does not include."
+      ],
+      "disclaimer": "This calculator gives a geometric estimate only. It does not promise a working link or a safe distance. Keep visual line of sight and follow the drone rules where you fly. fpvdrone.racing accepts no liability for decisions or results based on these numbers."
+    },
+    "ro": {
+      "title": "Calculator zona Fresnel pentru FPV",
+      "intro": "Introdu frecvența, distanța până la dronă și obstacolul dintre voi. Calculatorul arată cât de mare este zona Fresnel, dacă obstacolul intră în ea și la ce înălțime trebuie să fie drona sau antena ca legătura să rămână liberă.",
+      "howItWorks": [
+        "O legătură radio are nevoie de mai mult decât o linie dreaptă subțire: folosește un spațiu oval în jurul ei, zona Fresnel. Raza primei zone într-un punct este √(λ × d1 × d2 ÷ (d1 + d2)), unde λ este lungimea de undă, iar d1 și d2 sunt distanțele până la cele două capete (ITU-R P.526).",
+        "O legătură este considerată de obicei liberă când cel puțin 60 % din prima zonă este neobstrucționată (ITU-R P.530). Calculatorul compară această valoare cu înălțimea liniei drepte deasupra obstacolului.",
+        "Pe distanțe mai mari, chiar solul urcă în traseu. Această curbură este d1 × d2 ÷ (2 × k × R), cu R = 6.371 km și k = 4/3 pentru refracția atmosferică obișnuită. Calculatorul o scade din spațiul liber."
+      ],
+      "factorsTitle": "Rezultatele reale pot fi diferite. Ele depind de:",
+      "factors": [
+        "Relief: calculatorul presupune teren plat cu un singur obstacol. Dealurile dintre tine și dronă schimbă totul; verifică-le pe harta de vizibilitate radio.",
+        "Mai multe obstacole: copacii și clădirile de pe traseu adaugă pierderi proprii.",
+        "Înălțimea reală a copacilor și acoperișurilor, ușor de subestimat.",
+        "Reflexii de la apă, zăpadă, sol ud sau metal, care pot slăbi semnalul chiar cu zona liberă.",
+        "Vremea: refracția se schimbă în timpul zilei, deci curbura este o medie.",
+        "Antenele, puterea emițătorului, sensibilitatea receptorului și interferențele, care nu sunt incluse."
+      ],
+      "disclaimer": "Calculatorul oferă doar o estimare geometrică. Nu garantează o legătură funcțională sau o distanță sigură. Păstrează drona în raza vizuală și respectă regulile de zbor. fpvdrone.racing nu își asumă răspunderea pentru decizii sau rezultate bazate pe aceste cifre."
+    }
+  },
+  "antenna": {
+    "slug": "antenna-length-calculator",
+    "url": {
+      "en": "https://fpvdrone.racing/tools/antenna-length-calculator",
+      "ro": "https://fpvdrone.racing/ro/tools/antenna-length-calculator"
+    },
+    "sources": [
+      {
+        "label": "Dipole antenna (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Dipole_antenna"
+      },
+      {
+        "label": "Monopole antenna (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Monopole_antenna"
+      },
+      {
+        "label": "ARRL: antennas",
+        "url": "https://www.arrl.org/antennas"
+      }
+    ],
+    "en": {
+      "title": "FPV Antenna Length Calculator: Dipole and Quarter Wave",
+      "intro": "Choose your band and get the length of a dipole leg or a quarter-wave antenna in millimetres. It also works the other way: measure an existing wire and see which frequency it was cut for.",
+      "howItWorks": [
+        "The wavelength is the speed of light divided by the frequency. A half-wave dipole is half of it from tip to tip; each leg, and a quarter-wave monopole, is a quarter.",
+        "A real wire resonates a little shorter than in free space. The shortening factor covers this: 0.95 is the usual starting value for thin bare wire, and insulation usually asks for a slightly shorter piece.",
+        "The reverse mode solves the same formula for frequency, so you can check a replacement antenna or an unmarked receiver wire."
+      ],
+      "factorsTitle": "The best length on your drone can differ. It depends on:",
+      "factors": [
+        "Wire thickness and insulation, which change the shortening factor.",
+        "The frame: carbon fibre, motors, battery and nearby wires detune an antenna.",
+        "The mounting: angle, distance from the carbon and the shape of the feed point.",
+        "The exact frequency range your radio hops over.",
+        "Cutting accuracy: at 2.4 GHz one millimetre shifts the resonance by about 80 MHz.",
+        "Circularly polarised video antennas, which cannot be built from these numbers."
+      ],
+      "disclaimer": "This calculator gives a starting length, not a tuned antenna. Cut slightly long, then check with an antenna analyzer or VNA before you transmit, and never power a transmitter without an antenna. fpvdrone.racing accepts no liability for decisions or results based on these numbers."
+    },
+    "ro": {
+      "title": "Calculator lungime antenă FPV: dipol și sfert de undă",
+      "intro": "Alege banda și afli lungimea unui braț de dipol sau a unei antene în sfert de undă, în milimetri. Merge și invers: măsori o sârmă existentă și vezi pentru ce frecvență a fost tăiată.",
+      "howItWorks": [
+        "Lungimea de undă este viteza luminii împărțită la frecvență. Un dipol în semiundă are jumătate din ea de la vârf la vârf; fiecare braț, la fel ca monopolul în sfert de undă, are un sfert.",
+        "O sârmă reală intră în rezonanță puțin mai scurtă decât în spațiu liber. Factorul de scurtare acoperă acest lucru: 0,95 este valoarea de pornire obișnuită pentru sârmă subțire neizolată, iar izolația cere de obicei o bucată puțin mai scurtă.",
+        "Modul invers rezolvă aceeași formulă pentru frecvență, ca să poți verifica o antenă de schimb sau o sârmă de receptor fără marcaj."
+      ],
+      "factorsTitle": "Lungimea optimă pe drona ta poate fi diferită. Ea depinde de:",
+      "factors": [
+        "Grosimea sârmei și izolația, care schimbă factorul de scurtare.",
+        "Cadrul: fibra de carbon, motoarele, bateria și firele din apropiere dezacordează antena.",
+        "Montajul: unghiul, distanța față de carbon și forma punctului de alimentare.",
+        "Intervalul exact de frecvențe pe care sare radioul.",
+        "Precizia tăierii: la 2,4 GHz, un milimetru mută rezonanța cu circa 80 MHz.",
+        "Antenele video cu polarizare circulară, care nu se pot construi după aceste cifre."
+      ],
+      "disclaimer": "Calculatorul oferă o lungime de pornire, nu o antenă acordată. Taie puțin mai lung, apoi verifică cu un analizor de antenă sau VNA înainte să emiți și nu alimenta niciodată un emițător fără antenă. fpvdrone.racing nu își asumă răspunderea pentru decizii sau rezultate bazate pe aceste cifre."
+    }
+  },
+  "vswr": {
+    "slug": "vswr-calculator",
+    "url": {
+      "en": "https://fpvdrone.racing/tools/vswr-calculator",
+      "ro": "https://fpvdrone.racing/ro/tools/vswr-calculator"
+    },
+    "sources": [
+      {
+        "label": "Standing wave ratio (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Standing_wave_ratio"
+      },
+      {
+        "label": "Return loss (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Return_loss"
+      },
+      {
+        "label": "Mismatch loss (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Mismatch_loss"
+      }
+    ],
+    "en": {
+      "title": "VSWR Calculator for FPV Antennas",
+      "intro": "Enter what your analyzer shows: VSWR, return loss or forward and reflected power. You get the other values, the share of power that reaches the antenna and the video channels closest to the frequency where the antenna measures best.",
+      "howItWorks": [
+        "The reflection coefficient is (VSWR − 1) ÷ (VSWR + 1). Return loss is −20 × log10 of it, and the share of power reflected back is its square.",
+        "Mismatch loss is −10 × log10 of (1 − reflected share). Free-space range changes with the square root of the power, so the calculator also shows the approximate range lost.",
+        "Antennas are rarely best exactly on a channel. Enter the frequency of the lowest VSWR and the list shows the nearest analog and digital channels, using the same channel tables as our channel calculator."
+      ],
+      "factorsTitle": "Real results can differ. They depend on:",
+      "factors": [
+        "The analyzer or VNA: calibration, cables and adapters change the reading.",
+        "The surroundings during the test: hands, metal and carbon near the antenna move the result.",
+        "Cable loss, which hides a mismatch and makes VSWR look better than it is.",
+        "Efficiency and radiation pattern: a low VSWR does not prove a good antenna.",
+        "Temperature and damage to the antenna or connector.",
+        "Local rules on which channels and how much power you may use."
+      ],
+      "disclaimer": "This calculator converts your measurements; it cannot check the antenna itself. Do not transmit with a damaged or missing antenna, and use only legal channels and power. fpvdrone.racing accepts no liability for decisions or results based on these numbers."
+    },
+    "ro": {
+      "title": "Calculator VSWR pentru antene FPV",
+      "intro": "Introdu ce arată analizorul: VSWR, pierderea de întoarcere sau puterea directă și reflectată. Primești celelalte valori, cât din putere ajunge în antenă și canalele video cele mai apropiate de frecvența la care antena măsoară cel mai bine.",
+      "howItWorks": [
+        "Coeficientul de reflexie este (VSWR − 1) ÷ (VSWR + 1). Pierderea de întoarcere este −20 × log10 din el, iar partea de putere reflectată este pătratul lui.",
+        "Pierderea prin dezadaptare este −10 × log10 din (1 − partea reflectată). Raza în spațiu liber se schimbă cu rădăcina pătrată a puterii, așa că vezi și raza pierdută, aproximativ.",
+        "O antenă este rar optimă exact pe un canal. Introdu frecvența cu cel mai mic VSWR și lista arată cele mai apropiate canale analog și digitale, din aceleași tabele ca în calculatorul nostru de canale."
+      ],
+      "factorsTitle": "Rezultatele reale pot fi diferite. Ele depind de:",
+      "factors": [
+        "Analizorul sau VNA: calibrarea, cablurile și adaptoarele schimbă citirea.",
+        "Mediul în timpul testului: mâinile, metalul și carbonul de lângă antenă mută rezultatul.",
+        "Pierderea din cablu, care ascunde dezadaptarea și face VSWR să pară mai bun.",
+        "Eficiența și diagrama de radiație: un VSWR mic nu dovedește o antenă bună.",
+        "Temperatura și deteriorarea antenei sau a conectorului.",
+        "Regulile locale privind canalele și puterea permise."
+      ],
+      "disclaimer": "Calculatorul transformă măsurătorile tale; nu poate verifica antena în sine. Nu emite cu o antenă deteriorată sau lipsă și folosește doar canale și puteri legale. fpvdrone.racing nu își asumă răspunderea pentru decizii sau rezultate bazate pe aceste cifre."
+    }
   }
 } as const;
 

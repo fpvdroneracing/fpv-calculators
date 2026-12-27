@@ -11,6 +11,9 @@ const runs = [
   ["kv", { kv: 1950, cells: 6, propInch: 5 }],
   ["lipo", { capacityMah: 1500, cells: 6, cRating: 100, packs: 3 }],
   ["thrust", { thrustPerMotorG: 1500, motors: 4, weightG: 650 }],
+  ["fresnel", { freqMhz: 5800, distanceKm: 2, obstacleAtKm: 1, antennaHeightM: 2, droneHeightM: 60, obstacleHeightM: 20 }],
+  ["antenna", { mode: "length", freqMhz: 868 }],
+  ["vswr", { mode: "vswr", vswr: 1.5, bestMhz: 5800 }],
 ];
 
 for (const [tool, input] of runs) {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 (2026-12-27)
+
+- New calculators: Fresnel zone and antenna height, antenna length (dipole and quarter wave), VSWR and return loss with the closest video channels.
+- MCP server 1.2.0: ten tools.
+- Chrome extension 1.3.0: twelve calculators in four rows of tabs.
+
 ## 1.2.0 (2026-12-26)
 
 - New: FPV channels and intermodulation as `fpv-calculators/imd`: IMDTabler score, overlap of analog and digital channels, harmonics, search for the best channel sets.

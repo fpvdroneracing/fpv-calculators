@@ -1,6 +1,6 @@
 # FPV & Drone Calculators, Chrome extension
 
-The nine calculators from [fpvdrone.racing/tools](https://fpvdrone.racing/tools) in the browser toolbar: ND filter, GSD and mapping mission, FPV range, flight time, motor KV, LiPo battery, thrust-to-weight ratio, FPV channels with intermodulation, and motor noise with the Betaflight RPM filter. English and Romanian.
+The twelve calculators from [fpvdrone.racing/tools](https://fpvdrone.racing/tools) in the browser toolbar: ND filter, GSD and mapping mission, FPV range, flight time, motor KV, LiPo battery, thrust-to-weight ratio, Fresnel zone, antenna length, VSWR, FPV channels with intermodulation, and motor noise with the Betaflight RPM filter. English and Romanian.
 
 - Works offline. The maths runs inside the popup.
 - Asks for no permissions and makes no network requests.
@@ -25,7 +25,7 @@ Then open `chrome://extensions`, turn on Developer mode, choose "Load unpacked" 
 manifest.json   Manifest V3, a popup and icons, nothing else
 popup.html      markup
 popup.css       styles
-popup.js        tabs and the seven calculators with a simple form; all numbers come from lib/
+popup.js        tabs and the ten calculators with a simple form; all numbers come from lib/
 panel-imd.js    FPV channels and intermodulation
 panel-noise.js  motor noise and RPM filter
 search-worker.js  search for the best channel sets, off the main thread

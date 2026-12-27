@@ -12,9 +12,9 @@ import { startHttpServer } from '../src/http.js';
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 // Result lines that the calculators on fpvdrone.racing showed for these inputs.
-const { cases } = JSON.parse(readFileSync(here('../../core/test/site-fixtures.json'), 'utf8'));
-const NAMES = ['calculate_nd_filter', 'calculate_gsd', 'calculate_fpv_range', 'calculate_flight_time', 'calculate_motor_kv', 'calculate_lipo_battery', 'calculate_thrust_to_weight'];
-const NAME_OF = { nd: NAMES[0], gsd: NAMES[1], range: NAMES[2], flight: NAMES[3], kv: NAMES[4], lipo: NAMES[5], thrust: NAMES[6] };
+const cases = ['site', 'rf'].flatMap((n) => JSON.parse(readFileSync(here(`../../core/test/${n}-fixtures.json`), 'utf8')).cases);
+const NAMES = ['calculate_nd_filter', 'calculate_gsd', 'calculate_fpv_range', 'calculate_flight_time', 'calculate_motor_kv', 'calculate_lipo_battery', 'calculate_thrust_to_weight', 'calculate_fresnel_zone', 'calculate_antenna_length', 'calculate_vswr'];
+const NAME_OF = { nd: NAMES[0], gsd: NAMES[1], range: NAMES[2], flight: NAMES[3], kv: NAMES[4], lipo: NAMES[5], thrust: NAMES[6], fresnel: NAMES[7], antenna: NAMES[8], vswr: NAMES[9] };
 
 /** Core input of a fixture case, written as the flat arguments of the MCP tool. */
 const ARGS = {
@@ -25,6 +25,9 @@ const ARGS = {
   kv: (i) => ({ kv: i.kv, cells: i.cells, cell_voltage: i.cellVoltage, prop_inch: i.propInch }),
   lipo: (i) => ({ capacity_mah: i.capacityMah, cells: i.cells, chemistry: i.chemistry, c_rating: i.cRating, charge_rate_c: i.chargeRateC, packs: i.packs }),
   thrust: (i) => ({ thrust_per_motor_g: i.thrustPerMotorG, motors: i.motors, weight_g: i.weightG }),
+  fresnel: (i) => ({ frequency_mhz: i.freqMhz, distance_km: i.distanceKm, obstacle_at_km: i.obstacleAtKm, antenna_height_m: i.antennaHeightM, drone_height_m: i.droneHeightM, obstacle_height_m: i.obstacleHeightM }),
+  antenna: (i) => ({ mode: i.mode, frequency_mhz: i.freqMhz, leg_mm: i.legMm, shortening_factor: i.factor }),
+  vswr: (i) => ({ mode: i.mode, vswr: i.vswr, return_loss_db: i.returnLossDb, forward_mw: i.forwardMw, reflected_mw: i.reflectedMw, best_frequency_mhz: i.bestMhz }),
 };
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
 
@@ -53,7 +56,7 @@ before(async () => {
 after(async () => { await stdio?.close(); await viaHttp?.close(); await http?.close(); });
 const clients = () => [['stdio', stdio], ['http', viaHttp]];
 
-test('both transports list the seven read-only tools with closed schemas', async () => {
+test('both transports list the ten read-only tools with closed schemas', async () => {
   for (const [label, client] of clients()) {
     assert.equal(client.getServerVersion().name, 'fpv-calculators', label);
     const { tools } = await client.listTools();
@@ -70,7 +73,7 @@ test('both transports list the seven read-only tools with closed schemas', async
 });
 
 test('every site case returns the same lines as the live calculator, with the note and factors', async () => {
-  assert.equal(cases.length, 48);
+  assert.equal(cases.length, 72);
   for (const [label, client] of clients()) {
     for (const c of cases) {
       const res = await client.callTool({ name: NAME_OF[c.tool], arguments: clean({ ...ARGS[c.tool](c.input), locale: c.locale }) });
@@ -115,7 +118,7 @@ test('HTTP: health, method, host, origin and size checks', async () => {
   const port = http.port, host = `127.0.0.1:${port}`;
   const health = await raw(port, { method: 'GET', path: '/healthz', headers: { host } });
   assert.equal(health.status, 200);
-  assert.deepEqual(health.json, { status: 'ok', name: 'fpv-calculators', version: '1.1.0', tools: 7 });
+  assert.deepEqual(health.json, { status: 'ok', name: 'fpv-calculators', version: '1.2.0', tools: 10 });
   assert.equal((await raw(port, { method: 'GET', headers: { host } })).status, 405);
   assert.equal((await raw(port, { method: 'GET', path: '/other', headers: { host } })).status, 404);
   assert.equal((await raw(port, { headers: { host: 'evil.example' }, body: rpc(1, 'tools/list') })).status, 403);
@@ -124,7 +127,7 @@ test('HTTP: health, method, host, origin and size checks', async () => {
   assert.equal((await raw(port, { headers: { host }, body: '{not json' })).status, 400);
   assert.equal((await raw(port, { headers: { host }, body: JSON.stringify({ pad: 'x'.repeat(70000) }) })).status, 413);
   const list = await raw(port, { headers: { host }, body: rpc(7, 'tools/list') });
-  assert.equal(list.json.result.tools.length, 7);
+  assert.equal(list.json.result.tools.length, 10);
   assert.equal(list.headers['cache-control'], 'no-store');
 });
 

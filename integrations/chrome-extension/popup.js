@@ -8,16 +8,18 @@ import { el } from './ui.js';
 
 /** Calculators with a form of their own; the others share the field list below. */
 const PANELS = { imd, noise };
-const TOOLS = ['nd', 'gsd', 'range', 'flight', 'kv', 'lipo', 'thrust', 'imd', 'noise'];
+const TOOLS = ['nd', 'gsd', 'range', 'flight', 'kv', 'lipo', 'thrust', 'fresnel', 'antenna', 'vswr', 'imd', 'noise'];
 const TAB = {
-  en: { nd: 'ND', gsd: 'GSD', range: 'Range', flight: 'Time', kv: 'KV', lipo: 'LiPo', thrust: 'Thrust', imd: 'Channels', noise: 'Noise' },
-  ro: { nd: 'ND', gsd: 'GSD', range: 'Rază', flight: 'Timp', kv: 'KV', lipo: 'LiPo', thrust: 'Tracțiune', imd: 'Canale', noise: 'Zgomot' },
+  en: { nd: 'ND', gsd: 'GSD', range: 'Range', flight: 'Time', kv: 'KV', lipo: 'LiPo', thrust: 'Thrust', fresnel: 'Fresnel', antenna: 'Antenna', vswr: 'VSWR', imd: 'Channels', noise: 'Noise' },
+  ro: { nd: 'ND', gsd: 'GSD', range: 'Rază', flight: 'Timp', kv: 'KV', lipo: 'LiPo', thrust: 'Tracțiune', fresnel: 'Fresnel', antenna: 'Antenă', vswr: 'VSWR', imd: 'Canale', noise: 'Zgomot' },
 };
 const STRONG = {
   nd: ['recommended'], gsd: ['gsdResult', 'heightResult', 'missionTime', 'batteries'], range: ['range'], flight: ['time', 'timeClock'], kv: ['rpm', 'tipMs'],
   lipo: ['chargeCurrent', 'maxCurrent', 'storageVoltage', 'energy'], thrust: ['ratio', 'verdict'],
+  fresnel: ['midRadius', 'minDrone'], antenna: ['quarter', 'resonant'], vswr: [],
 };
 const CUSTOM = 'custom';
+const VERDICT_FIRST = ['fresnel', 'vswr'];
 const UTM = '?utm_source=chrome_extension&utm_medium=referral';
 
 /** Typed number; a decimal comma is accepted. NaN when empty or not a number. */
@@ -25,6 +27,10 @@ const num = (raw) => { const s = String(raw ?? '').trim().replace(',', '.'); ret
 const opts = (values, label = String) => values.map((v) => ({ value: String(v), label: label(v) }));
 const cells = opts([1, 2, 3, 4, 5, 6, 7, 8], (n) => `${n}S`);
 const first = cameraPresets[0];
+const ANTENNA_PRESETS = [
+  { value: '868', label: 'ELRS / Crossfire 868 MHz' }, { value: '915', label: 'ELRS / Crossfire 915 MHz' }, { value: '2440', label: 'ELRS / control 2.4 GHz' },
+  { value: '5800', label: 'FPV video 5.8 GHz' }, { value: '433', label: '433 MHz' }, { value: '1280', label: '1.2 / 1.3 GHz (1280 MHz)' },
+];
 
 /** Form fields per calculator: the same fields, options and defaults as on the web pages. */
 const FORMS = {
@@ -145,6 +151,50 @@ const FORMS = {
     ],
     input: (s) => ({ thrustPerMotorG: num(s.thrust), motors: Number(s.motors), weightG: num(s.weight) }),
   },
+  fresnel: {
+    defaults: { freq: '5800', freqCustom: '5800', distance: '2', at: '1', antenna: '2', drone: '60', obstacle: '20' },
+    fields: (t) => [
+      { key: 'freq', label: t.frequency, wide: true, select: [{ value: '5800', label: '5.8 GHz' }, { value: '2400', label: '2.4 GHz' }, { value: '915', label: '915 MHz' }, { value: '868', label: '868 MHz' }, { value: CUSTOM, label: t.custom }] },
+      { key: 'freqCustom', label: t.frequencyCustom, wide: true, show: (s) => s.freq === CUSTOM },
+      { key: 'distance', label: t.distance },
+      { key: 'at', label: t.obstacleAt, hint: t.obstacleAtHint },
+      { key: 'antenna', label: t.antennaHeight },
+      { key: 'drone', label: t.droneHeight },
+      { key: 'obstacle', label: t.obstacleHeight, hint: t.obstacleHeightHint, wide: true },
+    ],
+    input: (s) => ({
+      freqMhz: s.freq === CUSTOM ? num(s.freqCustom) : Number(s.freq), distanceKm: num(s.distance), obstacleAtKm: num(s.at),
+      antennaHeightM: num(s.antenna), droneHeightM: num(s.drone), obstacleHeightM: num(s.obstacle),
+    }),
+  },
+  antenna: {
+    defaults: { mode: 'length', preset: '868', freq: '868', leg: '82', factor: '0.95' },
+    fields: (t) => [
+      { key: 'mode', label: t.mode, modes: [{ value: 'length', label: t.modeLength }, { value: 'frequency', label: t.modeFrequency }] },
+      { key: 'preset', label: t.preset, wide: true, show: (s) => s.mode === 'length', select: [...ANTENNA_PRESETS, { value: CUSTOM, label: t.custom }] },
+      { key: 'freq', label: t.frequency, wide: true, show: (s) => s.mode === 'length' && s.preset === CUSTOM },
+      { key: 'leg', label: t.leg, hint: t.legHint, wide: true, show: (s) => s.mode === 'frequency' },
+      { key: 'factor', label: t.factor, hint: t.factorHint, wide: true },
+    ],
+    input: (s) => (s.mode === 'length'
+      ? { mode: 'length', freqMhz: s.preset === CUSTOM ? num(s.freq) : Number(s.preset), factor: num(s.factor) }
+      : { mode: 'frequency', legMm: num(s.leg), factor: num(s.factor) }),
+  },
+  vswr: {
+    defaults: { mode: 'vswr', vswr: '1.5', rl: '14', forward: '400', reflected: '16', best: '5800' },
+    fields: (t) => [
+      { key: 'mode', label: t.mode, modes: [{ value: 'vswr', label: t.modeVswr }, { value: 'rl', label: t.modeRl }, { value: 'power', label: t.modePower }] },
+      { key: 'vswr', label: t.vswr, hint: t.vswrHint, wide: true, show: (s) => s.mode === 'vswr' },
+      { key: 'rl', label: t.returnLoss, wide: true, show: (s) => s.mode === 'rl' },
+      { key: 'forward', label: t.forward, show: (s) => s.mode === 'power' },
+      { key: 'reflected', label: t.reflected, show: (s) => s.mode === 'power' },
+      { key: 'best', label: t.bestFrequency, hint: t.bestFrequencyHint, wide: true },
+    ],
+    input: (s) => ({
+      ...(s.mode === 'vswr' ? { mode: 'vswr', vswr: num(s.vswr) } : s.mode === 'rl' ? { mode: 'rl', returnLossDb: num(s.rl) } : { mode: 'power', forwardMw: num(s.forward), reflectedMw: num(s.reflected) }),
+      bestMhz: num(s.best),
+    }),
+  },
 };
 
 const stored = (k, allowed, fallback) => { try { const v = localStorage.getItem(k); return allowed.includes(v) ? v : fallback; } catch { return fallback; } };
@@ -246,8 +296,10 @@ function refresh() {
   const parts = [el('h2', { textContent: t.resultsHeading })];
   if (!r.ok) parts.push(el('p', { className: 'message', textContent: r.message }));
   else {
-    parts.push(el('dl', {}, ...r.rows.map((row) => el('div', { className: `row${strong.has(row.label) ? ' strong' : ''}` }, el('dt', { textContent: row.label }), el('dd', { textContent: row.value })))));
-    parts.push(...r.notes.map((n) => el('p', { className: 'note', textContent: n })));
+    const list = el('dl', {}, ...r.rows.map((row) => el('div', { className: `row${strong.has(row.label) ? ' strong' : ''}${row.value.includes('; ') ? ' list' : ''}` }, el('dt', { textContent: row.label }), el('dd', { textContent: row.value }))));
+    const notes = r.notes.map((n, i) => el('p', { className: `note${i === 0 && VERDICT_FIRST.includes(tool) ? ' verdict' : ''}`, textContent: n }));
+    // For these the first note is the answer itself (clear or blocked, good or bad match): it goes above the numbers.
+    if (VERDICT_FIRST.includes(tool)) parts.push(notes.shift(), list, ...notes); else parts.push(list, ...notes);
   }
   $('result').replaceChildren(...parts);
   for (const chip of $('form').querySelectorAll('[data-chip]')) chip.setAttribute('aria-pressed', String(num(s.prop) === Number(chip.dataset.chip)));

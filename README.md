@@ -1,6 +1,6 @@
 # FPV and drone calculators
 
-Nine calculators for drone pilots, as plain TypeScript functions with tests. This is the maths behind the free calculators at [fpvdrone.racing/tools](https://fpvdrone.racing/tools), published so anyone can read it, check it and reuse it.
+Twelve calculators for drone pilots, as plain TypeScript functions with tests. This is the maths behind the free calculators at [fpvdrone.racing/tools](https://fpvdrone.racing/tools), published so anyone can read it, check it and reuse it.
 
 | Calculator | What it answers | Online version |
 |---|---|---|
@@ -11,6 +11,9 @@ Nine calculators for drone pilots, as plain TypeScript functions with tests. Thi
 | Motor KV | No-load RPM from KV and voltage, propeller tip speed and its share of the speed of sound | [open](https://fpvdrone.racing/tools/motor-kv-calculator) |
 | LiPo battery | Charge current at a C rate, also for packs in parallel, maximum current by C rating, full, nominal and storage voltage, watt-hours and the air travel class | [open](https://fpvdrone.racing/tools/lipo-battery-calculator) |
 | Thrust to weight | Thrust-to-weight ratio from motor thrust and all-up weight, the share of thrust needed to hover, the flying style it suits and the thrust per motor for other styles | [open](https://fpvdrone.racing/tools/thrust-to-weight-calculator) |
+| Fresnel zone | Size of the Fresnel zone, whether an obstacle gets into it and how high the drone or the antenna has to be | [open](https://fpvdrone.racing/tools/fresnel-zone-calculator) |
+| Antenna length | Dipole and quarter-wave lengths for a frequency, or the resonant frequency of a wire | [open](https://fpvdrone.racing/tools/antenna-length-calculator) |
+| VSWR | VSWR, return loss and power lost from an analyzer reading, and the video channels closest to the best frequency of the antenna | [open](https://fpvdrone.racing/tools/vswr-calculator) |
 | FPV channels and IMD | Which video channels of a group disturb each other: third-order intermodulation with the 0–100 score for analog sets, overlap between analog, DJI, HDZero and Walksnail channels, harmonics of control links and 1.2/1.3 GHz video, and the best sets for 2 to 6 pilots | [open](https://fpvdrone.racing/tools/fpv-imd-calculator) |
 | Motor noise and RPM filter | At which frequencies the motors make noise from idle to full throttle, which part the Betaflight RPM filter follows, where aliasing starts, eRPM to RPM and the CLI lines | [open](https://fpvdrone.racing/tools/motor-noise-filter-calculator) |
 
@@ -54,7 +57,7 @@ Share of the speed of sound: 95.3 %
 This calculator gives an estimate for comparison and planning only, not a measured value. Check your motor and propeller makers' limits. fpvdrone.racing accepts no liability for decisions or results based on these numbers.
 ```
 
-`report(tool, input, locale)` checks the input, runs the maths and returns the values, the formatted lines, the factors and the note. `tool` is `"nd"`, `"gsd"`, `"range"`, `"flight"`, `"kv"`, `"lipo"` or `"thrust"`; `locale` is `"en"` (default) or `"ro"`. If the input is not valid, `ok` is `false` and `message` says what to fix; no number is returned.
+`report(tool, input, locale)` checks the input, runs the maths and returns the values, the formatted lines, the factors and the note. `tool` is `"nd"`, `"gsd"`, `"range"`, `"flight"`, `"kv"`, `"lipo"`, `"thrust"`, `"fresnel"`, `"antenna"` or `"vswr"`; `locale` is `"en"` (default) or `"ro"`. If the input is not valid, `ok` is `false` and `message` says what to fix; no number is returned.
 
 The lower layers are exported too:
 
@@ -103,11 +106,11 @@ It is a terrain-only estimate. Trees, buildings and interference are not include
 
 ## MCP server
 
-[`packages/mcp`](packages/mcp) lets an AI assistant (Claude, Cursor and other MCP clients) run seven of the calculators (all except FPV channels and motor noise). Read-only tools, stdio and Streamable HTTP. Setup is in its [README](packages/mcp/README.md).
+[`packages/mcp`](packages/mcp) lets an AI assistant (Claude, Cursor and other MCP clients) run ten of the calculators (all except FPV channels and motor noise). Read-only tools, stdio and Streamable HTTP. Setup is in its [README](packages/mcp/README.md).
 
 ## Chrome extension
 
-[`integrations/chrome-extension`](integrations/chrome-extension) puts the nine calculators in the browser toolbar. It works offline and asks for no permissions. Install steps are in its [README](integrations/chrome-extension/README.md).
+[`integrations/chrome-extension`](integrations/chrome-extension) puts the twelve calculators in the browser toolbar. It works offline and asks for no permissions. Install steps are in its [README](integrations/chrome-extension/README.md).
 
 ## Each calculator on its own
 
@@ -130,7 +133,7 @@ The same code is also published as one small repository per calculator:
 packages/core/                   the calculators (TypeScript, no runtime dependencies)
 packages/mcp/                    MCP server built on the core
 integrations/chrome-extension/   Chrome extension built on the core
-examples/                        one script that runs all nine
+examples/                        one script that runs all twelve
 docs/                            formulas and sources
 ```
 

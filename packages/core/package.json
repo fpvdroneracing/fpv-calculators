@@ -1,7 +1,7 @@
 {
   "name": "fpv-calculators",
-  "version": "1.2.0",
-  "description": "Nine drone calculators as pure functions: ND filter, GSD and mapping mission, FPV range, flight time, motor KV, LiPo battery, thrust-to-weight, FPV channels and intermodulation, motor noise and RPM filter. The same maths as fpvdrone.racing/tools.",
+  "version": "1.3.0",
+  "description": "Twelve drone calculators as pure functions: ND filter, GSD and mapping mission, FPV range, flight time, motor KV, LiPo battery, thrust-to-weight, Fresnel zone, antenna length, VSWR, FPV channels and intermodulation, motor noise and RPM filter. The same maths as fpvdrone.racing/tools.",
   "type": "module",
   "license": "MIT",
   "author": "fpvdrone.racing (https://fpvdrone.racing/)",

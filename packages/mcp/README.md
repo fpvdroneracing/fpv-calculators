@@ -1,6 +1,6 @@
 # FPV calculators MCP server
 
-An MCP server that gives an AI assistant seven drone calculators: ND filter, GSD and mapping mission, FPV range, flight time, motor KV, LiPo battery and thrust-to-weight ratio. The numbers come from the same code as the calculators at [fpvdrone.racing/tools](https://fpvdrone.racing/tools).
+An MCP server that gives an AI assistant ten drone calculators: ND filter, GSD and mapping mission, FPV range, flight time, motor KV, LiPo battery, thrust-to-weight ratio, Fresnel zone, antenna length and VSWR. The numbers come from the same code as the calculators at [fpvdrone.racing/tools](https://fpvdrone.racing/tools).
 
 The tools only calculate. They read no files, call no other service and keep nothing between calls.
 
@@ -15,6 +15,9 @@ The tools only calculate. They read no files, call no other service and keep not
 | `calculate_motor_kv` | No-load RPM, propeller tip speed and its share of the speed of sound |
 | `calculate_lipo_battery` | Charge current (also for packs in parallel), maximum current by C rating, full, nominal and storage voltage, watt-hours and the air travel class |
 | `calculate_thrust_to_weight` | Thrust-to-weight ratio, share of thrust needed to hover, the flying style it suits and the thrust per motor for other styles |
+| `calculate_fresnel_zone` | Fresnel zone radius, clearance over an obstacle and the drone or antenna height needed |
+| `calculate_antenna_length` | Dipole and quarter-wave lengths, or the resonant frequency for a length |
+| `calculate_vswr` | VSWR, return loss, reflected power, mismatch loss and the closest video channels |
 
 Every tool takes `locale` (`"en"` or `"ro"`). Every answer carries the result lines, the list of factors that change the real result, a no-liability note and the link to the online calculator. If the input is not valid, the answer is an error with a message and no numbers.
 

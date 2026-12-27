@@ -1,0 +1,846 @@
+{
+  "source": "Result lines shown by the calculators on fpvdrone.racing/tools for these inputs",
+  "captured": "2026-12-27",
+  "cases": [
+    {
+      "id": "fresnel-default",
+      "tool": "fresnel",
+      "locale": "en",
+      "input": {
+        "freqMhz": 5800,
+        "distanceKm": 2,
+        "obstacleAtKm": 1,
+        "antennaHeightM": 2,
+        "droneHeightM": 60,
+        "obstacleHeightM": 20
+      },
+      "rows": [
+        {
+          "label": "Fresnel zone radius at mid-path",
+          "value": "5.1 m"
+        },
+        {
+          "label": "60 % of that radius",
+          "value": "3.1 m"
+        },
+        {
+          "label": "Zone radius at the obstacle",
+          "value": "5.1 m"
+        },
+        {
+          "label": "Earth bulge at the obstacle",
+          "value": "0.06 m"
+        },
+        {
+          "label": "Height of the line of sight there",
+          "value": "31.0 m"
+        },
+        {
+          "label": "Clearance above the obstacle",
+          "value": "10.9 m"
+        },
+        {
+          "label": "Fly at least this high",
+          "value": "44.2 m"
+        },
+        {
+          "label": "Or raise your antenna to",
+          "value": "0.0 m"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Clear: at least 60 % of the Fresnel zone is free"
+      ]
+    },
+    {
+      "id": "fresnel-2400-marginal",
+      "tool": "fresnel",
+      "locale": "en",
+      "input": {
+        "freqMhz": 2400,
+        "distanceKm": 2,
+        "obstacleAtKm": 1,
+        "antennaHeightM": 2,
+        "droneHeightM": 60,
+        "obstacleHeightM": 30
+      },
+      "rows": [
+        {
+          "label": "Fresnel zone radius at mid-path",
+          "value": "7.9 m"
+        },
+        {
+          "label": "60 % of that radius",
+          "value": "4.7 m"
+        },
+        {
+          "label": "Zone radius at the obstacle",
+          "value": "7.9 m"
+        },
+        {
+          "label": "Earth bulge at the obstacle",
+          "value": "0.06 m"
+        },
+        {
+          "label": "Height of the line of sight there",
+          "value": "31.0 m"
+        },
+        {
+          "label": "Clearance above the obstacle",
+          "value": "0.9 m"
+        },
+        {
+          "label": "Fly at least this high",
+          "value": "67.6 m"
+        },
+        {
+          "label": "Or raise your antenna to",
+          "value": "9.6 m"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Marginal: you can see past the obstacle, but it sits inside the Fresnel zone"
+      ]
+    },
+    {
+      "id": "fresnel-custom-blocked",
+      "tool": "fresnel",
+      "locale": "en",
+      "input": {
+        "freqMhz": 1280,
+        "distanceKm": 10,
+        "obstacleAtKm": 3,
+        "antennaHeightM": 2,
+        "droneHeightM": 60,
+        "obstacleHeightM": 80
+      },
+      "rows": [
+        {
+          "label": "Fresnel zone radius at mid-path",
+          "value": "24.2 m"
+        },
+        {
+          "label": "60 % of that radius",
+          "value": "14.5 m"
+        },
+        {
+          "label": "Zone radius at the obstacle",
+          "value": "22.2 m"
+        },
+        {
+          "label": "Earth bulge at the obstacle",
+          "value": "1.24 m"
+        },
+        {
+          "label": "Height of the line of sight there",
+          "value": "19.4 m"
+        },
+        {
+          "label": "Clearance above the obstacle",
+          "value": "-61.8 m"
+        },
+        {
+          "label": "Fly at least this high",
+          "value": "310.5 m"
+        },
+        {
+          "label": "Or raise your antenna to",
+          "value": "109.3 m"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Blocked: the obstacle cuts the straight line"
+      ]
+    },
+    {
+      "id": "fresnel-invalid",
+      "tool": "fresnel",
+      "locale": "en",
+      "input": {
+        "freqMhz": 5800,
+        "distanceKm": 2,
+        "obstacleAtKm": 5,
+        "antennaHeightM": 2,
+        "droneHeightM": 60,
+        "obstacleHeightM": 20
+      },
+      "rows": [],
+      "message": "Enter valid numbers in all fields to see the result.",
+      "notes": []
+    },
+    {
+      "id": "antenna-default",
+      "tool": "antenna",
+      "locale": "en",
+      "input": {
+        "mode": "length",
+        "freqMhz": 868,
+        "factor": 0.95
+      },
+      "rows": [
+        {
+          "label": "One dipole leg / quarter-wave monopole",
+          "value": "82.0 mm"
+        },
+        {
+          "label": "Half-wave dipole, tip to tip",
+          "value": "164.1 mm"
+        },
+        {
+          "label": "Wavelength in free space",
+          "value": "345.4 mm"
+        },
+        {
+          "label": "Cut first at (then trim)",
+          "value": "84 mm"
+        }
+      ],
+      "message": null,
+      "notes": []
+    },
+    {
+      "id": "antenna-5800",
+      "tool": "antenna",
+      "locale": "en",
+      "input": {
+        "mode": "length",
+        "freqMhz": 5800,
+        "factor": 0.95
+      },
+      "rows": [
+        {
+          "label": "One dipole leg / quarter-wave monopole",
+          "value": "12.3 mm"
+        },
+        {
+          "label": "Half-wave dipole, tip to tip",
+          "value": "24.6 mm"
+        },
+        {
+          "label": "Wavelength in free space",
+          "value": "51.7 mm"
+        },
+        {
+          "label": "Cut first at (then trim)",
+          "value": "14 mm"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "5.8 GHz video normally uses circularly polarised antennas. Do not cut or bend them by these numbers; this is for simple linear antennas."
+      ]
+    },
+    {
+      "id": "antenna-frequency",
+      "tool": "antenna",
+      "locale": "en",
+      "input": {
+        "mode": "frequency",
+        "legMm": 31,
+        "factor": 0.95
+      },
+      "rows": [
+        {
+          "label": "Resonant frequency (quarter wave)",
+          "value": "2,297 MHz"
+        }
+      ],
+      "message": null,
+      "notes": []
+    },
+    {
+      "id": "antenna-factor-invalid",
+      "tool": "antenna",
+      "locale": "en",
+      "input": {
+        "mode": "length",
+        "freqMhz": 868,
+        "factor": 1.2
+      },
+      "rows": [],
+      "message": "Enter valid numbers in all fields to see the result.",
+      "notes": []
+    },
+    {
+      "id": "vswr-default",
+      "tool": "vswr",
+      "locale": "en",
+      "input": {
+        "mode": "vswr",
+        "vswr": 1.5,
+        "bestMhz": 5800
+      },
+      "rows": [
+        {
+          "label": "VSWR",
+          "value": "1.50 : 1"
+        },
+        {
+          "label": "Return loss",
+          "value": "14.0 dB"
+        },
+        {
+          "label": "Power reflected back",
+          "value": "4.0 %"
+        },
+        {
+          "label": "Power that reaches the antenna",
+          "value": "96.0 %"
+        },
+        {
+          "label": "Mismatch loss",
+          "value": "0.18 dB"
+        },
+        {
+          "label": "Range lost compared with a perfect match",
+          "value": "2.0 %"
+        },
+        {
+          "label": "Analog",
+          "value": "F4 5800 MHz (0); A4 5805 MHz (+5); R5 5806 MHz (+6); B5 5809 MHz (+9); B4 5790 MHz (-10); A5 5785 MHz (-15)"
+        },
+        {
+          "label": "Digital",
+          "value": "HDZero wide F4 5800 MHz (0); HDZero narrow F4 5800 MHz (0); DJI O3, 20 MHz CH2 5804.5 MHz (+4.5); Walksnail Avatar CH5 5805 MHz (+5); DJI O4, 40 MHz CH1 5794.5 MHz (-5.5); DJI O3, 40 MHz CH1 5794.5 MHz (-5.5)"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Excellent match"
+      ]
+    },
+    {
+      "id": "vswr-return-loss-2450",
+      "tool": "vswr",
+      "locale": "en",
+      "input": {
+        "mode": "rl",
+        "returnLossDb": 9.5,
+        "bestMhz": 2450
+      },
+      "rows": [
+        {
+          "label": "VSWR",
+          "value": "2.01 : 1"
+        },
+        {
+          "label": "Return loss",
+          "value": "9.5 dB"
+        },
+        {
+          "label": "Power reflected back",
+          "value": "11.2 %"
+        },
+        {
+          "label": "Power that reaches the antenna",
+          "value": "88.8 %"
+        },
+        {
+          "label": "Mismatch loss",
+          "value": "0.52 dB"
+        },
+        {
+          "label": "Range lost compared with a perfect match",
+          "value": "5.8 %"
+        },
+        {
+          "label": "Analog",
+          "value": "E4 5645 MHz (+3,195); R1 5658 MHz (+3,208); E3 5665 MHz (+3,215); E2 5685 MHz (+3,235); R2 5695 MHz (+3,245); E1 5705 MHz (+3,255)"
+        },
+        {
+          "label": "Digital",
+          "value": "DJI O4 racing, 20 MHz R1 5658 MHz (+3,208); DJI O4 racing, 40 MHz R1 5658 MHz (+3,208); HDZero wide R1 5658 MHz (+3,208); HDZero narrow R1 5658 MHz (+3,208); Walksnail Avatar race R1 5658 MHz (+3,208); Walksnail Avatar CH1 5660 MHz (+3,210)"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Poor match: check the antenna and connectors"
+      ]
+    },
+    {
+      "id": "vswr-power-bad",
+      "tool": "vswr",
+      "locale": "en",
+      "input": {
+        "mode": "power",
+        "forwardMw": 200,
+        "reflectedMw": 60,
+        "bestMhz": 5800
+      },
+      "rows": [
+        {
+          "label": "VSWR",
+          "value": "3.42 : 1"
+        },
+        {
+          "label": "Return loss",
+          "value": "5.2 dB"
+        },
+        {
+          "label": "Power reflected back",
+          "value": "30.0 %"
+        },
+        {
+          "label": "Power that reaches the antenna",
+          "value": "70.0 %"
+        },
+        {
+          "label": "Mismatch loss",
+          "value": "1.55 dB"
+        },
+        {
+          "label": "Range lost compared with a perfect match",
+          "value": "16.3 %"
+        },
+        {
+          "label": "Analog",
+          "value": "F4 5800 MHz (0); A4 5805 MHz (+5); R5 5806 MHz (+6); B5 5809 MHz (+9); B4 5790 MHz (-10); A5 5785 MHz (-15)"
+        },
+        {
+          "label": "Digital",
+          "value": "HDZero wide F4 5800 MHz (0); HDZero narrow F4 5800 MHz (0); DJI O3, 20 MHz CH2 5804.5 MHz (+4.5); Walksnail Avatar CH5 5805 MHz (+5); DJI O4, 40 MHz CH1 5794.5 MHz (-5.5); DJI O3, 40 MHz CH1 5794.5 MHz (-5.5)"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Bad match: do not transmit at high power before you fix it"
+      ]
+    },
+    {
+      "id": "vswr-invalid",
+      "tool": "vswr",
+      "locale": "en",
+      "input": {
+        "mode": "vswr",
+        "vswr": 0.5,
+        "bestMhz": 5800
+      },
+      "rows": [],
+      "message": "Enter valid numbers in all fields to see the result.",
+      "notes": []
+    },
+    {
+      "id": "fresnel-default",
+      "tool": "fresnel",
+      "locale": "ro",
+      "input": {
+        "freqMhz": 5800,
+        "distanceKm": 2,
+        "obstacleAtKm": 1,
+        "antennaHeightM": 2,
+        "droneHeightM": 60,
+        "obstacleHeightM": 20
+      },
+      "rows": [
+        {
+          "label": "Raza zonei Fresnel la mijlocul traseului",
+          "value": "5,1 m"
+        },
+        {
+          "label": "60 % din această rază",
+          "value": "3,1 m"
+        },
+        {
+          "label": "Raza zonei în dreptul obstacolului",
+          "value": "5,1 m"
+        },
+        {
+          "label": "Curbura Pământului în dreptul obstacolului",
+          "value": "0,06 m"
+        },
+        {
+          "label": "Înălțimea liniei de vedere acolo",
+          "value": "31,0 m"
+        },
+        {
+          "label": "Spațiu liber deasupra obstacolului",
+          "value": "10,9 m"
+        },
+        {
+          "label": "Zboară cel puțin la",
+          "value": "44,2 m"
+        },
+        {
+          "label": "Sau ridică antena la",
+          "value": "0,0 m"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Liber: cel puțin 60 % din zona Fresnel este liberă"
+      ]
+    },
+    {
+      "id": "fresnel-2400-marginal",
+      "tool": "fresnel",
+      "locale": "ro",
+      "input": {
+        "freqMhz": 2400,
+        "distanceKm": 2,
+        "obstacleAtKm": 1,
+        "antennaHeightM": 2,
+        "droneHeightM": 60,
+        "obstacleHeightM": 30
+      },
+      "rows": [
+        {
+          "label": "Raza zonei Fresnel la mijlocul traseului",
+          "value": "7,9 m"
+        },
+        {
+          "label": "60 % din această rază",
+          "value": "4,7 m"
+        },
+        {
+          "label": "Raza zonei în dreptul obstacolului",
+          "value": "7,9 m"
+        },
+        {
+          "label": "Curbura Pământului în dreptul obstacolului",
+          "value": "0,06 m"
+        },
+        {
+          "label": "Înălțimea liniei de vedere acolo",
+          "value": "31,0 m"
+        },
+        {
+          "label": "Spațiu liber deasupra obstacolului",
+          "value": "0,9 m"
+        },
+        {
+          "label": "Zboară cel puțin la",
+          "value": "67,6 m"
+        },
+        {
+          "label": "Sau ridică antena la",
+          "value": "9,6 m"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "La limită: vezi peste obstacol, dar el intră în zona Fresnel"
+      ]
+    },
+    {
+      "id": "fresnel-custom-blocked",
+      "tool": "fresnel",
+      "locale": "ro",
+      "input": {
+        "freqMhz": 1280,
+        "distanceKm": 10,
+        "obstacleAtKm": 3,
+        "antennaHeightM": 2,
+        "droneHeightM": 60,
+        "obstacleHeightM": 80
+      },
+      "rows": [
+        {
+          "label": "Raza zonei Fresnel la mijlocul traseului",
+          "value": "24,2 m"
+        },
+        {
+          "label": "60 % din această rază",
+          "value": "14,5 m"
+        },
+        {
+          "label": "Raza zonei în dreptul obstacolului",
+          "value": "22,2 m"
+        },
+        {
+          "label": "Curbura Pământului în dreptul obstacolului",
+          "value": "1,24 m"
+        },
+        {
+          "label": "Înălțimea liniei de vedere acolo",
+          "value": "19,4 m"
+        },
+        {
+          "label": "Spațiu liber deasupra obstacolului",
+          "value": "-61,8 m"
+        },
+        {
+          "label": "Zboară cel puțin la",
+          "value": "310,5 m"
+        },
+        {
+          "label": "Sau ridică antena la",
+          "value": "109,3 m"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Blocat: obstacolul taie linia dreaptă"
+      ]
+    },
+    {
+      "id": "fresnel-invalid",
+      "tool": "fresnel",
+      "locale": "ro",
+      "input": {
+        "freqMhz": 5800,
+        "distanceKm": 2,
+        "obstacleAtKm": 5,
+        "antennaHeightM": 2,
+        "droneHeightM": 60,
+        "obstacleHeightM": 20
+      },
+      "rows": [],
+      "message": "Introdu valori valide în toate câmpurile pentru a vedea rezultatul.",
+      "notes": []
+    },
+    {
+      "id": "antenna-default",
+      "tool": "antenna",
+      "locale": "ro",
+      "input": {
+        "mode": "length",
+        "freqMhz": 868,
+        "factor": 0.95
+      },
+      "rows": [
+        {
+          "label": "Un braț de dipol / monopol în sfert de undă",
+          "value": "82,0 mm"
+        },
+        {
+          "label": "Dipol în semiundă, de la vârf la vârf",
+          "value": "164,1 mm"
+        },
+        {
+          "label": "Lungimea de undă în spațiu liber",
+          "value": "345,4 mm"
+        },
+        {
+          "label": "Taie întâi la (apoi ajustează)",
+          "value": "84 mm"
+        }
+      ],
+      "message": null,
+      "notes": []
+    },
+    {
+      "id": "antenna-5800",
+      "tool": "antenna",
+      "locale": "ro",
+      "input": {
+        "mode": "length",
+        "freqMhz": 5800,
+        "factor": 0.95
+      },
+      "rows": [
+        {
+          "label": "Un braț de dipol / monopol în sfert de undă",
+          "value": "12,3 mm"
+        },
+        {
+          "label": "Dipol în semiundă, de la vârf la vârf",
+          "value": "24,6 mm"
+        },
+        {
+          "label": "Lungimea de undă în spațiu liber",
+          "value": "51,7 mm"
+        },
+        {
+          "label": "Taie întâi la (apoi ajustează)",
+          "value": "14 mm"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Video pe 5,8 GHz folosește de obicei antene cu polarizare circulară. Nu le tăia și nu le îndoi după aceste cifre; calculul e pentru antene liniare simple."
+      ]
+    },
+    {
+      "id": "antenna-frequency",
+      "tool": "antenna",
+      "locale": "ro",
+      "input": {
+        "mode": "frequency",
+        "legMm": 31,
+        "factor": 0.95
+      },
+      "rows": [
+        {
+          "label": "Frecvența de rezonanță (sfert de undă)",
+          "value": "2.297 MHz"
+        }
+      ],
+      "message": null,
+      "notes": []
+    },
+    {
+      "id": "antenna-factor-invalid",
+      "tool": "antenna",
+      "locale": "ro",
+      "input": {
+        "mode": "length",
+        "freqMhz": 868,
+        "factor": 1.2
+      },
+      "rows": [],
+      "message": "Introdu valori valide în toate câmpurile pentru a vedea rezultatul.",
+      "notes": []
+    },
+    {
+      "id": "vswr-default",
+      "tool": "vswr",
+      "locale": "ro",
+      "input": {
+        "mode": "vswr",
+        "vswr": 1.5,
+        "bestMhz": 5800
+      },
+      "rows": [
+        {
+          "label": "VSWR",
+          "value": "1,50 : 1"
+        },
+        {
+          "label": "Pierdere de întoarcere",
+          "value": "14,0 dB"
+        },
+        {
+          "label": "Putere reflectată înapoi",
+          "value": "4,0 %"
+        },
+        {
+          "label": "Putere care ajunge în antenă",
+          "value": "96,0 %"
+        },
+        {
+          "label": "Pierdere prin dezadaptare",
+          "value": "0,18 dB"
+        },
+        {
+          "label": "Rază pierdută față de o adaptare perfectă",
+          "value": "2,0 %"
+        },
+        {
+          "label": "Analog",
+          "value": "F4 5800 MHz (0); A4 5805 MHz (+5); R5 5806 MHz (+6); B5 5809 MHz (+9); B4 5790 MHz (-10); A5 5785 MHz (-15)"
+        },
+        {
+          "label": "Digital",
+          "value": "HDZero wide F4 5800 MHz (0); HDZero narrow F4 5800 MHz (0); DJI O3, 20 MHz CH2 5804.5 MHz (+4,5); Walksnail Avatar CH5 5805 MHz (+5); DJI O4, 40 MHz CH1 5794.5 MHz (-5,5); DJI O3, 40 MHz CH1 5794.5 MHz (-5,5)"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Adaptare excelentă"
+      ]
+    },
+    {
+      "id": "vswr-return-loss-2450",
+      "tool": "vswr",
+      "locale": "ro",
+      "input": {
+        "mode": "rl",
+        "returnLossDb": 9.5,
+        "bestMhz": 2450
+      },
+      "rows": [
+        {
+          "label": "VSWR",
+          "value": "2,01 : 1"
+        },
+        {
+          "label": "Pierdere de întoarcere",
+          "value": "9,5 dB"
+        },
+        {
+          "label": "Putere reflectată înapoi",
+          "value": "11,2 %"
+        },
+        {
+          "label": "Putere care ajunge în antenă",
+          "value": "88,8 %"
+        },
+        {
+          "label": "Pierdere prin dezadaptare",
+          "value": "0,52 dB"
+        },
+        {
+          "label": "Rază pierdută față de o adaptare perfectă",
+          "value": "5,8 %"
+        },
+        {
+          "label": "Analog",
+          "value": "E4 5645 MHz (+3.195); R1 5658 MHz (+3.208); E3 5665 MHz (+3.215); E2 5685 MHz (+3.235); R2 5695 MHz (+3.245); E1 5705 MHz (+3.255)"
+        },
+        {
+          "label": "Digital",
+          "value": "DJI O4 racing, 20 MHz R1 5658 MHz (+3.208); DJI O4 racing, 40 MHz R1 5658 MHz (+3.208); HDZero wide R1 5658 MHz (+3.208); HDZero narrow R1 5658 MHz (+3.208); Walksnail Avatar race R1 5658 MHz (+3.208); Walksnail Avatar CH1 5660 MHz (+3.210)"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Adaptare slabă: verifică antena și conectorii"
+      ]
+    },
+    {
+      "id": "vswr-power-bad",
+      "tool": "vswr",
+      "locale": "ro",
+      "input": {
+        "mode": "power",
+        "forwardMw": 200,
+        "reflectedMw": 60,
+        "bestMhz": 5800
+      },
+      "rows": [
+        {
+          "label": "VSWR",
+          "value": "3,42 : 1"
+        },
+        {
+          "label": "Pierdere de întoarcere",
+          "value": "5,2 dB"
+        },
+        {
+          "label": "Putere reflectată înapoi",
+          "value": "30,0 %"
+        },
+        {
+          "label": "Putere care ajunge în antenă",
+          "value": "70,0 %"
+        },
+        {
+          "label": "Pierdere prin dezadaptare",
+          "value": "1,55 dB"
+        },
+        {
+          "label": "Rază pierdută față de o adaptare perfectă",
+          "value": "16,3 %"
+        },
+        {
+          "label": "Analog",
+          "value": "F4 5800 MHz (0); A4 5805 MHz (+5); R5 5806 MHz (+6); B5 5809 MHz (+9); B4 5790 MHz (-10); A5 5785 MHz (-15)"
+        },
+        {
+          "label": "Digital",
+          "value": "HDZero wide F4 5800 MHz (0); HDZero narrow F4 5800 MHz (0); DJI O3, 20 MHz CH2 5804.5 MHz (+4,5); Walksnail Avatar CH5 5805 MHz (+5); DJI O4, 40 MHz CH1 5794.5 MHz (-5,5); DJI O3, 40 MHz CH1 5794.5 MHz (-5,5)"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Adaptare proastă: nu emite la putere mare până nu o repari"
+      ]
+    },
+    {
+      "id": "vswr-invalid",
+      "tool": "vswr",
+      "locale": "ro",
+      "input": {
+        "mode": "vswr",
+        "vswr": 0.5,
+        "bestMhz": 5800
+      },
+      "rows": [],
+      "message": "Introdu valori valide în toate câmpurile pentru a vedea rezultatul.",
+      "notes": []
+    }
+  ]
+}

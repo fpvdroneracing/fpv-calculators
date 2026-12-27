@@ -189,6 +189,81 @@ Sources:
 - [Oscar Liang: how to choose FPV drone motors (thrust requirements)](https://oscarliang.com/motors/)
 - [Thrust-to-weight ratio (Wikipedia)](https://en.wikipedia.org/wiki/Thrust-to-weight_ratio)
 
+## Fresnel Zone Calculator for FPV
+
+Code: [`fresnel.ts`](../packages/core/src/fresnel.ts). Online: <https://fpvdrone.racing/tools/fresnel-zone-calculator>
+
+- A radio link needs more than a thin straight line: it uses an oval space around it, the Fresnel zone. The radius of the first zone at any point is √(λ × d1 × d2 ÷ (d1 + d2)), where λ is the wavelength and d1 and d2 are the distances to each end (ITU-R P.526).
+- A link is normally treated as clear when at least 60 % of the first zone is free (ITU-R P.530). The calculator compares that with the height of the straight line above your obstacle.
+- Over longer distances the ground itself rises into the path. That Earth bulge is d1 × d2 ÷ (2 × k × R), with R = 6,371 km and k = 4/3 for normal atmospheric refraction. The calculator subtracts it from the clearance.
+
+Real results can differ. They depend on:
+
+- Terrain: the calculator assumes flat ground with one obstacle. Hills between you and the drone change everything; check them on the line-of-sight map.
+- More than one obstacle: trees and buildings along the path add their own losses.
+- The real height of trees and roofs, which is easy to underestimate.
+- Reflections from water, snow, wet ground or metal, which can weaken the signal even with a clear zone.
+- Weather: refraction changes through the day, so the Earth bulge is an average.
+- Antennas, transmitter power, receiver sensitivity and interference, which this calculator does not include.
+
+This calculator gives a geometric estimate only. It does not promise a working link or a safe distance. Keep visual line of sight and follow the drone rules where you fly. fpvdrone.racing accepts no liability for decisions or results based on these numbers.
+
+Sources:
+
+- [ITU-R P.526: propagation by diffraction (Fresnel zones)](https://www.itu.int/rec/R-REC-P.526)
+- [ITU-R P.530: path clearance](https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.530-16-201507-S!!PDF-E.pdf)
+- [Fresnel zone (Wikipedia)](https://en.wikipedia.org/wiki/Fresnel_zone)
+
+## FPV Antenna Length Calculator: Dipole and Quarter Wave
+
+Code: [`antenna.ts`](../packages/core/src/antenna.ts). Online: <https://fpvdrone.racing/tools/antenna-length-calculator>
+
+- The wavelength is the speed of light divided by the frequency. A half-wave dipole is half of it from tip to tip; each leg, and a quarter-wave monopole, is a quarter.
+- A real wire resonates a little shorter than in free space. The shortening factor covers this: 0.95 is the usual starting value for thin bare wire, and insulation usually asks for a slightly shorter piece.
+- The reverse mode solves the same formula for frequency, so you can check a replacement antenna or an unmarked receiver wire.
+
+The best length on your drone can differ. It depends on:
+
+- Wire thickness and insulation, which change the shortening factor.
+- The frame: carbon fibre, motors, battery and nearby wires detune an antenna.
+- The mounting: angle, distance from the carbon and the shape of the feed point.
+- The exact frequency range your radio hops over.
+- Cutting accuracy: at 2.4 GHz one millimetre shifts the resonance by about 80 MHz.
+- Circularly polarised video antennas, which cannot be built from these numbers.
+
+This calculator gives a starting length, not a tuned antenna. Cut slightly long, then check with an antenna analyzer or VNA before you transmit, and never power a transmitter without an antenna. fpvdrone.racing accepts no liability for decisions or results based on these numbers.
+
+Sources:
+
+- [Dipole antenna (Wikipedia)](https://en.wikipedia.org/wiki/Dipole_antenna)
+- [Monopole antenna (Wikipedia)](https://en.wikipedia.org/wiki/Monopole_antenna)
+- [ARRL: antennas](https://www.arrl.org/antennas)
+
+## VSWR Calculator for FPV Antennas
+
+Code: [`vswr.ts`](../packages/core/src/vswr.ts). Online: <https://fpvdrone.racing/tools/vswr-calculator>
+
+- The reflection coefficient is (VSWR − 1) ÷ (VSWR + 1). Return loss is −20 × log10 of it, and the share of power reflected back is its square.
+- Mismatch loss is −10 × log10 of (1 − reflected share). Free-space range changes with the square root of the power, so the calculator also shows the approximate range lost.
+- Antennas are rarely best exactly on a channel. Enter the frequency of the lowest VSWR and the list shows the nearest analog and digital channels, using the same channel tables as our channel calculator.
+
+Real results can differ. They depend on:
+
+- The analyzer or VNA: calibration, cables and adapters change the reading.
+- The surroundings during the test: hands, metal and carbon near the antenna move the result.
+- Cable loss, which hides a mismatch and makes VSWR look better than it is.
+- Efficiency and radiation pattern: a low VSWR does not prove a good antenna.
+- Temperature and damage to the antenna or connector.
+- Local rules on which channels and how much power you may use.
+
+This calculator converts your measurements; it cannot check the antenna itself. Do not transmit with a damaged or missing antenna, and use only legal channels and power. fpvdrone.racing accepts no liability for decisions or results based on these numbers.
+
+Sources:
+
+- [Standing wave ratio (Wikipedia)](https://en.wikipedia.org/wiki/Standing_wave_ratio)
+- [Return loss (Wikipedia)](https://en.wikipedia.org/wiki/Return_loss)
+- [Mismatch loss (Wikipedia)](https://en.wikipedia.org/wiki/Mismatch_loss)
+
 ## FPV Frequency & IMD Calculator
 
 Code: [`imd/imd.ts`](../packages/core/src/imd/imd.ts) and the files next to it. Online: <https://fpvdrone.racing/tools/fpv-imd-calculator>

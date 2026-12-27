@@ -1,11 +1,11 @@
 // MCP server for the drone calculators of fpvdrone.racing: https://fpvdrone.racing/tools
-// Seven read-only tools. Every number comes from the core package; this file holds no formulas.
+// Ten read-only tools. Every number comes from the core package; this file holds no formulas.
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { CallToolRequestSchema, ErrorCode, ListToolsRequestSchema, McpError } from '@modelcontextprotocol/sdk/types.js';
 import { cameraPresets, report, LIGHT_EV100, CELL_NOMINAL_V, LIPO_CELL } from 'fpv-calculators';
 
 export const SERVER_NAME = 'fpv-calculators';
-export const SERVER_VERSION = '1.1.0';
+export const SERVER_VERSION = '1.2.0';
 export const CATALOG_URL = 'https://fpvdrone.racing/tools';
 
 const number = (description, extra = {}) => ({ type: 'number', description, ...extra });
@@ -145,6 +145,57 @@ const TOOLS = [
     required: ['thrust_per_motor_g', 'weight_g'],
     toInput: (a) => ({ thrustPerMotorG: a.thrust_per_motor_g, motors: a.motors, weightG: a.weight_g }),
   },
+  {
+    name: 'calculate_fresnel_zone',
+    key: 'fresnel',
+    title: 'Fresnel zone calculator for FPV',
+    when: 'Use when someone asks how large the Fresnel zone of a radio link is, whether trees or a building between the pilot and the drone get into it, or how high the drone or the antenna has to be.',
+    limits: 'One obstacle over flat ground: obstacle height is measured from the same ground level as the pilot and the drone, and real terrain is not modelled. A clear result does not guarantee a working link.',
+    properties: {
+      frequency_mhz: number('Frequency in MHz, for example 5800, 2400, 915 or 868.', { exclusiveMinimum: 0 }),
+      distance_km: number('Distance from the pilot to the drone in kilometres, at most 100.', { exclusiveMinimum: 0, maximum: 100 }),
+      obstacle_at_km: number('Distance of the obstacle from the pilot in kilometres, smaller than distance_km.', { exclusiveMinimum: 0 }),
+      antenna_height_m: number('Height of the pilot antenna above the ground in metres.', { minimum: 0 }),
+      drone_height_m: number('Height of the drone above the ground in metres.', { minimum: 0 }),
+      obstacle_height_m: number('Height of the obstacle in metres.', { minimum: 0 }),
+    },
+    required: ['frequency_mhz', 'distance_km', 'obstacle_at_km', 'antenna_height_m', 'drone_height_m', 'obstacle_height_m'],
+    toInput: (a) => ({ freqMhz: a.frequency_mhz, distanceKm: a.distance_km, obstacleAtKm: a.obstacle_at_km, antennaHeightM: a.antenna_height_m, droneHeightM: a.drone_height_m, obstacleHeightM: a.obstacle_height_m }),
+  },
+  {
+    name: 'calculate_antenna_length',
+    key: 'antenna',
+    title: 'Antenna length calculator (dipole and quarter wave)',
+    when: 'Use when someone asks how long a dipole leg or a quarter-wave antenna is for a frequency, or what frequency a wire of a given length is resonant at.',
+    limits: 'Simple linear wire antennas only. Do not use it to cut or bend circularly polarised 5.8 GHz video antennas. The real resonance depends on the wire, the insulation and the frame, so measure and trim.',
+    properties: {
+      mode: { type: 'string', enum: ['length', 'frequency'], description: 'length: lengths for a frequency. frequency: resonant frequency for a length.' },
+      frequency_mhz: number('Mode length. Frequency in MHz.', { exclusiveMinimum: 0 }),
+      leg_mm: number('Mode frequency. Length of one leg or of the monopole in millimetres.', { exclusiveMinimum: 0 }),
+      shortening_factor: number('Shortening factor, 0.6 to 1. Default 0.95.', { minimum: 0.6, maximum: 1 }),
+    },
+    required: ['mode'],
+    toInput: (a) => (a.mode === 'frequency'
+      ? { mode: 'frequency', legMm: a.leg_mm, factor: a.shortening_factor }
+      : { mode: a.mode, freqMhz: a.frequency_mhz, factor: a.shortening_factor }),
+  },
+  {
+    name: 'calculate_vswr',
+    key: 'vswr',
+    title: 'VSWR and return loss calculator',
+    when: 'Use when someone has a VSWR, return loss or forward and reflected power reading of an antenna and asks how good the match is, how much power is lost, or which video channels are closest to where the antenna measures best.',
+    limits: 'The numbers describe the match at the point of measurement only: they say nothing about radiation pattern, gain or polarisation, and a lossy cable makes the reading look better than the antenna is.',
+    properties: {
+      mode: { type: 'string', enum: ['vswr', 'rl', 'power'], description: 'What was measured: vswr, rl (return loss) or power (forward and reflected).' },
+      vswr: number('Mode vswr. The x in x:1, 1 or more.', { minimum: 1 }),
+      return_loss_db: number('Mode rl. Return loss in dB, above 0.', { exclusiveMinimum: 0 }),
+      forward_mw: number('Mode power. Forward power in mW.', { exclusiveMinimum: 0 }),
+      reflected_mw: number('Mode power. Reflected power in mW, less than forward.', { minimum: 0 }),
+      best_frequency_mhz: number('Optional. Where the antenna measures best, 900 to 6200 MHz; adds the closest analog and digital video channels.', { minimum: 900, maximum: 6200 }),
+    },
+    required: ['mode'],
+    toInput: (a) => ({ mode: a.mode, vswr: a.vswr, returnLossDb: a.return_loss_db, forwardMw: a.forward_mw, reflectedMw: a.reflected_mw, bestMhz: a.best_frequency_mhz }),
+  },
 ];
 
 const RESULT_NOTE = 'Returns the result lines rounded as on the web calculator, the unrounded values, the factors that make real results differ and a no-liability note. '
@@ -219,7 +270,7 @@ export function callTool(name, args) {
 }
 
 /**
- * Creates a server with the seven tools. It keeps no state between calls.
+ * Creates a server with the ten tools. It keeps no state between calls.
  * @param {{ onCall?: (event: { tool: string, status: 'ok' | 'error', ms: number }) => void }} [options]
  *   onCall receives the tool name, status and duration only. Arguments and results are never passed to it.
  */
@@ -228,7 +279,7 @@ export function createServer(options = {}) {
     { name: SERVER_NAME, title: 'FPV and drone calculators by fpvdrone.racing', version: SERVER_VERSION, websiteUrl: CATALOG_URL },
     {
       capabilities: { tools: {} },
-      instructions: 'Seven deterministic drone calculators: ND filter, GSD and mapping mission, FPV range, flight time, motor KV, LiPo battery and thrust-to-weight ratio. Each call only computes numbers from its arguments: nothing is stored, fetched or sent anywhere else. '
+      instructions: 'Ten deterministic drone calculators: ND filter, GSD and mapping mission, FPV range, flight time, motor KV, LiPo battery, thrust-to-weight ratio, Fresnel zone, antenna length and VSWR. Each call only computes numbers from its arguments: nothing is stored, fetched or sent anywhere else. '
         + 'Pass the numbers the user gave and ask for missing required values instead of inventing them. Every result is an estimate for planning: show the user the no-liability note and the factors that apply. '
         + `The same calculators are available as web pages at ${CATALOG_URL}`,
     },
