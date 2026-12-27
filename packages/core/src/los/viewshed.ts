@@ -9,15 +9,12 @@ import { EARTH_RADIUS_M } from "./geo.js";
 export const BLOCKED = 0;
 export const MARGINAL = 1;
 export const CLEAR = 2;
-export const BELOW_GROUND = 3;
 /** Outside the radius: not part of the result. */
 export const OUTSIDE = 255;
 
 export const REFRACTION_K = 4 / 3;
 export const SPEED_OF_LIGHT = 299_792_458;
 export const FRESNEL_SHARE = 0.6;
-
-export type AltitudeReference = "takeoff" | "ground";
 
 export interface ViewshedParams {
   /** Pilot position in grid cells (fractional), relative to cell [0, 0]. */
@@ -26,8 +23,8 @@ export interface ViewshedParams {
   metersPerPixel: number;
   radiusM: number;
   antennaHeightM: number;
+  /** Height of the drone above the terrain directly under it. */
   droneAltitudeM: number;
-  reference: AltitudeReference;
   /** Hz, or null to skip the Fresnel check. */
   frequencyHz: number | null;
   obstacleMarginM: number;
@@ -44,7 +41,6 @@ export interface ViewshedStats {
   clearPct: number;
   marginalPct: number;
   blockedPct: number;
-  belowGroundPct: number;
   farthestClearM: number;
   pilotGroundM: number;
 }
@@ -96,7 +92,7 @@ export class Viewshed {
   readonly total: number;
   private readonly pilotGround: number;
   private readonly radiusPx: number;
-  private readonly counts = [0, 0, 0, 0];
+  private readonly counts = [0, 0, 0];
   private farthestClearPx = 0;
 
   constructor(
@@ -134,13 +130,9 @@ export class Viewshed {
     const { p, grid } = this;
     const cellGround = grid.data[gy * grid.width + gx];
     const zo = this.pilotGround + p.antennaHeightM;
-    let zt: number;
-    if (p.reference === "takeoff") {
-      zt = this.pilotGround + p.droneAltitudeM;
-      if (zt < cellGround) return BELOW_GROUND;
-    } else {
-      zt = cellGround + p.droneAltitudeM;
-    }
+    // The drone keeps the same height over the terrain under it (owner decision 27.12.2026:
+    // the "above take-off point" mode was removed).
+    const zt = cellGround + p.droneAltitudeM;
 
     const steps = Math.ceil(distPx);
     if (steps < 2) return CLEAR;
@@ -161,7 +153,7 @@ export class Viewshed {
   }
 
   result(): ViewshedResult {
-    const cells = this.counts[0] + this.counts[1] + this.counts[2] + this.counts[3];
+    const cells = this.counts[0] + this.counts[1] + this.counts[2];
     const pct = (n: number) => (cells ? (n / cells) * 100 : 0);
     return {
       states: this.states,
@@ -174,7 +166,6 @@ export class Viewshed {
         blockedPct: pct(this.counts[BLOCKED]),
         marginalPct: pct(this.counts[MARGINAL]),
         clearPct: pct(this.counts[CLEAR]),
-        belowGroundPct: pct(this.counts[BELOW_GROUND]),
         farthestClearM: this.farthestClearPx * this.p.metersPerPixel,
         pilotGroundM: this.pilotGround,
       },

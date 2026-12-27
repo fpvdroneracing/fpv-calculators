@@ -1,7 +1,6 @@
 // Inputs of the line-of-sight map: defaults, limits, validation and the share link.
 // The link keeps everything in the URL hash, so no parameter ever reaches the server.
-
-import type { AltitudeReference } from "./viewshed.js";
+// Drone altitude is always measured above the ground under the drone.
 
 export type FrequencyKey = "5.8" | "2.4" | "0.9" | "off";
 export const FREQUENCY_HZ: Record<FrequencyKey, number | null> = { "5.8": 5.8e9, "2.4": 2.4e9, "0.9": 0.9e9, off: null };
@@ -11,7 +10,6 @@ export interface LosInputs {
   lon: number | null;
   antennaHeight: string;
   droneAltitude: string;
-  reference: AltitudeReference;
   radiusKm: number;
   frequency: FrequencyKey;
   obstacleMargin: string;
@@ -32,7 +30,6 @@ export const DEFAULTS: LosInputs = {
   lon: null,
   antennaHeight: "2",
   droneAltitude: "60",
-  reference: "takeoff",
   radiusKm: 5,
   frequency: "5.8",
   obstacleMargin: "0",
@@ -63,16 +60,13 @@ export function isComputable(inputs: LosInputs): boolean {
   return validCoordinates(inputs.lat, inputs.lon) && !bad.antennaHeight && !bad.droneAltitude && !bad.obstacleMargin;
 }
 
-const REF_CODE: Record<AltitudeReference, string> = { takeoff: "ato", ground: "agl" };
-
-/** `lat=..&lon=..&ah=..&da=..&ref=..&r=..&f=..&om=..`; coordinates with 5 decimals. */
+/** `lat=..&lon=..&ah=..&da=..&r=..&f=..&om=..`; coordinates with 5 decimals. Old links with `ref=` still open. */
 export function toHash(inputs: LosInputs): string {
   const parts: string[] = [];
   if (validCoordinates(inputs.lat, inputs.lon)) parts.push(`lat=${inputs.lat.toFixed(5)}`, `lon=${(inputs.lon as number).toFixed(5)}`);
   parts.push(
     `ah=${encodeURIComponent(inputs.antennaHeight.trim())}`,
     `da=${encodeURIComponent(inputs.droneAltitude.trim())}`,
-    `ref=${REF_CODE[inputs.reference]}`,
     `r=${inputs.radiusKm}`,
     `f=${inputs.frequency}`,
     `om=${encodeURIComponent(inputs.obstacleMargin.trim())}`,
@@ -99,9 +93,6 @@ export function fromHash(hash: string, base: LosInputs = DEFAULTS): LosInputs {
   numeric("ah", "antennaHeight");
   numeric("da", "droneAltitude");
   numeric("om", "obstacleMargin");
-  const ref = q.get("ref");
-  if (ref === "ato") out.reference = "takeoff";
-  if (ref === "agl") out.reference = "ground";
   const r = Number(q.get("r"));
   if (q.has("r") && Number.isInteger(r) && r >= LIMITS.radiusKm.min && r <= LIMITS.radiusKm.max) out.radiusKm = r;
   const f = q.get("f");

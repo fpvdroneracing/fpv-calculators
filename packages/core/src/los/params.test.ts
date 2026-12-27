@@ -1,18 +1,23 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULTS, formatDistance, formatHeight, fromHash, invalidFields, isComputable, toHash, type LosInputs } from "./params";
 
-const sample: LosInputs = { ...DEFAULTS, lat: 45.798312345, lon: 24.125678901, antennaHeight: "3", droneAltitude: "120", reference: "ground", radiusKm: 8, frequency: "0.9", obstacleMargin: "15" };
+const sample: LosInputs = { ...DEFAULTS, lat: 45.798312345, lon: 24.125678901, antennaHeight: "3", droneAltitude: "120", radiusKm: 8, frequency: "0.9", obstacleMargin: "15" };
 
 describe("los: inputs and share link", () => {
   it("writes the hash in the agreed format with 5-decimal coordinates", () => {
-    expect(toHash(sample)).toBe("lat=45.79831&lon=24.12568&ah=3&da=120&ref=agl&r=8&f=0.9&om=15");
-    expect(toHash(DEFAULTS)).toBe("ah=2&da=60&ref=ato&r=5&f=5.8&om=0");
+    expect(toHash(sample)).toBe("lat=45.79831&lon=24.12568&ah=3&da=120&r=8&f=0.9&om=15");
+    expect(toHash(DEFAULTS)).toBe("ah=2&da=60&r=5&f=5.8&om=0");
   });
 
   it("restores the same inputs from the hash", () => {
     const back = fromHash(`#${toHash(sample)}`);
     expect(back).toEqual({ ...sample, lat: 45.79831, lon: 24.12568 });
     expect(toHash(back)).toBe(toHash(sample));
+  });
+
+  it("opens old links that still carry ref=ato or ref=agl", () => {
+    expect(fromHash("#lat=45.79340&lon=24.15441&ah=2&da=60&ref=ato&r=5&f=5.8&om=0")).toEqual({ ...DEFAULTS, lat: 45.7934, lon: 24.15441 });
+    expect(fromHash("#ah=3&da=120&ref=agl")).toEqual({ ...DEFAULTS, antennaHeight: "3", droneAltitude: "120" });
   });
 
   it("ignores broken or out-of-range values", () => {

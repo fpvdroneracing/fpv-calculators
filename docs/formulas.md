@@ -293,7 +293,7 @@ Sources:
 Code: [`los/viewshed.ts`](../packages/core/src/los/viewshed.ts) and the files next to it. Online: <https://fpvdrone.racing/tools/fpv-line-of-sight-map>
 
 - Terrain. The map loads open elevation tiles for the area around the pin and builds a grid with cells of about 27 m. For every cell inside the radius it checks the straight line from your antenna to a drone above that cell, one sample per cell along the way.
-- Drone altitude. Above takeoff point keeps the drone at a fixed height over the spot where you stand, which is what the OSD shows. Above ground keeps it at the same height over the terrain below it, which is closer to how terrain-following flights and the 120 m rule work.
+- Drone altitude. The drone is kept at the same height over the terrain below it, so it rises over hills and drops into valleys. This matches terrain-following flights and the EU 120 m rule, which is measured from the closest point of the ground.
 - Fresnel zone. Radio waves need more room than a thin line. The radius of 60% of the first Fresnel zone is r = 0.6 × √(λ × d1 × d2 ÷ D), where λ is the wavelength and d1 and d2 are the distances from each end. In the middle of a 5 km path that is about 4.8 m at 5.8 GHz, 7.5 m at 2.4 GHz and 12.2 m at 900 MHz.
 - Earth curvature. Over distance the ground bulges into the path by d1 × d2 ÷ (2 × k × R), with R = 6,371 km and k = 4/3 for standard atmospheric refraction. In the middle of a 10 km path that is 1.5 m.
 - Obstacle margin. The value you enter is added to the terrain everywhere between you and the drone. It is a simple way to account for forest or buildings that the elevation data does not contain.

@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { lonLatToPixel, metersPerPixel, pixelToLonLat, tilesForRadius, TILE_SIZE } from "./geo";
 import { decodeTerrarium, decodeTile, loadGrid, TileCache, tileUrl } from "./dem";
 import {
-  BELOW_GROUND,
   BLOCKED,
   CLEAR,
   MARGINAL,
@@ -31,7 +30,6 @@ function params(over: Partial<ViewshedParams> = {}): ViewshedParams {
     radiusM: 5000,
     antennaHeightM: 2,
     droneAltitudeM: 60,
-    reference: "ground",
     frequencyHz: null,
     obstacleMarginM: 0,
     ...over,
@@ -177,7 +175,7 @@ describe("los: viewshed on synthetic terrain", () => {
     for (const cell of inside(res)) expect(cell.state, `east ${cell.east} south ${cell.south}`).toBe(CLEAR);
   });
 
-  it("8. above-takeoff mode: hill cells higher than the flight altitude are below ground", () => {
+  it("8. the drone follows the terrain: over a 200 m hill it stays 100 m above the slope and is visible", () => {
     const grid = flat();
     // Cone 200 m high, 2 km to the north, 1 km base radius.
     const cx = PILOT;
@@ -188,19 +186,11 @@ describe("los: viewshed on synthetic terrain", () => {
         if (d < 1000) grid.data[y * SIZE + x] = 200 * (1 - d / 1000);
       }
     }
-    const res = computeViewshed(grid, params({ reference: "takeoff", droneAltitudeM: 100 }));
-    let below = 0;
-    for (const cell of inside(res)) {
-      const h = grid.data[(PILOT + cell.south) * SIZE + PILOT + cell.east];
-      if (h > 100) {
-        expect(cell.state).toBe(BELOW_GROUND);
-        below++;
-      } else {
-        expect(cell.state).not.toBe(BELOW_GROUND);
-      }
-    }
-    expect(below).toBeGreaterThan(100);
-    expect(res.stats.belowGroundPct).toBeGreaterThan(0);
+    const res = computeViewshed(grid, params({ droneAltitudeM: 100 }));
+    // The peak and the slope facing the pilot are in sight; no cell has a fourth state any more.
+    expect(at(res, 0, -px(2000))).toBe(CLEAR);
+    expect(at(res, 0, -px(1500))).toBe(CLEAR);
+    for (const cell of inside(res)) expect([BLOCKED, MARGINAL, CLEAR]).toContain(cell.state);
   });
 
   it("9. Earth curvature: 1 m antenna and 1 m drone see each other at 7 km, not at 9.5 km", () => {
